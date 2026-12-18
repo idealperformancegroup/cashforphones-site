@@ -12,6 +12,6 @@ Single-page site for Cash for Phones Louisiana, served by GitHub Pages at https:
 3. `node tools/audit.js`, then `node tools/build_offers.js` to rebuild `offers/index.html` and `offers.txt`, the offer sheet the GoHighLevel chat bot reads (open > counter > max per condition, no buyer prices).
 4. Commit and push. GitHub Pages redeploys in about a minute.
 
-Offer = the higher buyer price for the grade the answers map to, minus cracked-back deductions, minus our margin (20% of the Grade B price, kept between $50 and $100), rounded down to $5.
+Offer = the higher buyer price for the grade the answers map to, minus cracked-back deductions, minus our margin (30% of the buyer price for that phone, at least $50), rounded down to $5. The chat bot offer sheet opens at that price and can go up to a 20% margin (at least $50).
 - `TEXT_TO` is the number that leads text. `LEAD_WEBHOOK` can be set to a GoHighLevel inbound webhook URL.
 - `CNAME` sets the custom domain.

@@ -570,6 +570,14 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
 .sr b { font-family: var(--f-display); font-size: 17px; color: var(--ink); }
 .sr small { font-size: 12.5px; color: var(--primary); font-weight: 700; }
 .pills.seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spots { display: grid; gap: 6px; }
+.spots button { display: grid; gap: 1px; text-align: left; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 9px 12px; }
+.spots button b { font-size: 14px; color: var(--ink); }
+.spots button small { font-size: 12px; color: var(--muted); }
+.spots button.on { border-color: var(--primary); background: var(--primary-soft); }
+.spots button.far { border-style: dashed; }
+.spot-times { margin-top: 6px; }
+.spots.need button:not(.far) { border-color: var(--bad); }
 @media (max-width: 560px) { .sr { padding: 12px 6px; } .sr b { font-size: 16px; } }
 </style>
 
@@ -717,8 +725,12 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
                     <div class="pills" data-for="f-pay" role="radiogroup" aria-label="Get paid by"><button type="button" class="on">Cash</button><button type="button">Cash App</button><button type="button">Zelle</button></div>
                     <input type="hidden" id="f-pay" name="pay" value="Cash"></div>
                   <div class="full"><p class="fld-l">How we meet</p>
-                    <div class="pills seg two" data-for="f-meet" role="radiogroup" aria-label="How we meet"><button type="button" class="on" data-val="Meet up (we text the meeting spot)"><b>Meet up</b><small>We text you the spot</small></button><button type="button" data-val="Mail it in (we inspect, then pay)"><b>Mail in</b><small>Anywhere in the US</small></button></div>
+                    <div class="pills seg two" data-for="f-meet" role="radiogroup" aria-label="How we meet"><button type="button" class="on" data-val="Meet up (we text the meeting spot)"><b>Meet up</b><small>Pick a spot below</small></button><button type="button" data-val="Mail it in (we inspect, then pay)"><b>Mail in</b><small>Anywhere in the US</small></button></div>
                     <input type="hidden" id="f-meet" name="meet" value="Meet up (we text the meeting spot)"></div>
+                  <div class="full" id="spotWrap"><p class="fld-l">Pick a meetup spot</p>
+                    <div class="spots" id="spotList" role="radiogroup" aria-label="Meetup spot"></div>
+                    <input type="hidden" id="f-spot" name="spot" value="">
+                    <p class="fineprint spot-times" id="spotTimes"></p></div>
                   <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Confirm my price</button>
                   <p class="fineprint">We reply within 5 minutes in business hours</p></div>
                 </form>
@@ -747,7 +759,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
       </div>
 
       <div class="qfoot">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Paid same day</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Reply in 5 minutes</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Data wiped with you</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Baton Rouge + 25 miles</span><span>Not affiliated with Apple or Samsung</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Paid same day</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Reply in 5 minutes</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Data wiped with you</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Baton Rouge + 15 miles</span><span>Not affiliated with Apple or Samsung</span>
       </div>
     </div>
   </section>
@@ -761,7 +773,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
       </div>
       <div class="process">
         <article class="pcard"><div class="n">1</div><h3>Get your offer</h3><p>Answer a few quick questions. Your price is guaranteed for 10 minutes, so lock it in.</p></article>
-        <article class="pcard"><div class="n">2</div><h3>Meet up or mail in</h3><p>We text you a safe public meeting spot in Baton Rouge or within about 25 miles. Not local? Mail it in from anywhere in the US.</p></article>
+        <article class="pcard"><div class="n">2</div><h3>Meet up or mail in</h3><p>Pick one of our meetup spots in Baton Rouge, like the police safe exchange zone. We meet within about 15 miles of the city. Farther out? Mail it in from anywhere in the US.</p></article>
         <article class="pcard"><div class="n">3</div><h3>Get paid</h3><p>We check the device in about two minutes, reset it with you there, and pay you before you leave.</p><div class="pays"><span class="chip">Cash</span><span class="chip">Cash App</span><span class="chip">Zelle</span></div></article>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
@@ -929,7 +941,8 @@ const BLACK_OPTS = [
 ];
 /* Offers come from the weekly buyer sheets in prices.js (built by tools/build_prices.py).
    Offer = the better buyer's price for that grade, minus add-on deductions, minus our margin. */
-const MARGIN = { pct: 0.2, min: 50, max: 100 }; // our profit per phone, on the standard (Grade B) price
+const MARGIN = { pct: 0.3, min: 50, max: Infinity }; // opening offer: 30% under the buyer price for that exact phone, never less than $50 profit
+const WALKAWAY_MARGIN = { pct: 0.2, min: 50, max: Infinity }; // the most the chat bot may go up to when haggling: 20% under, $50 floor
 const LOCKED_FALLBACK = 0.8; // no carrier-locked prices on the sheets (iPads): unlocked price x this
 const FINANCED_FACTOR = 0.8; // still being paid off: locked price x this, to cover the risk of it being blacklisted later
 const BLACKLIST_DED = 20; // blacklisted: only Device Buyers buys (unlocked iPhones only), at their price minus $20; anything else gets a text offer
@@ -937,6 +950,17 @@ const RISKY_MARGIN_MIN = 75; // higher profit floor on blacklisted phones: one b
 const ICLOUD_FLAT = { 16: 100, 15: 50, 14: 50, 13: 25 }; // iCloud-locked iPhones in good shape: flat offer by series (16 and newer = $100)
 const MIN_OFFER = 10; // anything lower becomes "we'll text you an offer"
 const HOLD_MIN = 10; // online price guarantee, in minutes
+/* Meetup spots: public, camera-covered places within about 15 miles of Baton Rouge.
+   Meetups run at set times at each spot so several sellers can be seen in one trip.
+   Edit this list to add, remove or change spots and times. */
+const MEETUP_SPOTS = [
+  { name: "BRPD Safe Exchange Zone", where: "Police headquarters, 9000 Airline Hwy · 24/7 cameras" },
+  { name: "Starbucks, Mid City", where: "College Dr at Bennington Ave" },
+  { name: "Starbucks, South Baton Rouge", where: "Siegen Ln at Perkins Rd" },
+  { name: "Starbucks, LSU / Highland", where: "Highland Rd at I-10" }
+];
+const MEETUP_TIMES = "Meetups run at set times: 12 PM, 3 PM and 6 PM, Monday to Saturday. Pick your time on the next screen.";
+const MEETUP_RADIUS = 15; // miles from Baton Rouge we drive for a meetup; farther sellers mail it in
 const TEXT_TO = "2253275717"; // leads text this number
 const BOOKING_URL = "book/"; // our page that embeds the GoHighLevel "Get Paid Meetup" calendar
 const META_PIXEL_ID = ""; // Meta Events Manager dataset id; visits and quote steps go to Meta when set
@@ -1155,11 +1179,11 @@ const GRADES = ["S", "O", "A", "B", "BC", "C", "D", "DOA"]; // sealed, open, A, 
 const worse = (g, h) => GRADES.indexOf(h) > GRADES.indexOf(g) ? h : g;
 const storagesFor = (brand = state.brand, model = state.model) => (window.PRICES?.[brand]?.[model]?.st || []);
 /* Price one device from the answers so far; unanswered questions assume the best case */
-function quote(brand, model, a) {
+function quote(brand, model, a, m = MARGIN) {
   const d = window.PRICES?.[brand]?.[model]; if (!d) return null;
   const row = d.P[d.st[a.storage ?? d.st.length - 1]], lockKey = a.lock == null || a.lock === 0 ? "U" : "L";
   const cracked = a.damage === 1 || a.damage === 3, backCracked = a.damage === 2 || a.damage === 3;
-  let g = row[lockKey] || (lockKey === "L" && row.U ? Object.fromEntries(Object.entries(row.U).map(([k, p]) => [k, p * LOCKED_FALLBACK])) : {}), std = g.B ?? g.A, deds = 0, minMargin = MARGIN.min;
+  let g = row[lockKey] || (lockKey === "L" && row.U ? Object.fromEntries(Object.entries(row.U).map(([k, p]) => [k, p * LOCKED_FALLBACK])) : {}), std = g.B ?? g.A, deds = 0, minMargin = m.min;
   if (a.black === 2) {
     const dbRow = PRICES.iphone_db?.[model]?.[d.st[a.storage ?? d.st.length - 1]];
     if (brand !== "iphone" || lockKey !== "U" || a.lock === 3 || !dbRow) return null;
@@ -1182,7 +1206,7 @@ function quote(brand, model, a) {
   if (p == null && grade === "BC") p = g.B != null && g.C != null ? (g.B + g.C) / 2 : g.C;
   if (p == null) return null;
   if (a.lock === 2) { p *= FINANCED_FACTOR; std = std && std * FINANCED_FACTOR; }
-  const margin = Math.min(MARGIN.max, Math.max(minMargin, (std ?? p) * MARGIN.pct));
+  const margin = Math.min(m.max, Math.max(minMargin, (p - deds) * m.pct)); // a share of what the buyer pays for this exact phone
   const v = Math.floor((p - deds - margin) / 5) * 5;
   return v >= MIN_OFFER ? v : null;
 }
@@ -1310,15 +1334,16 @@ $("#lockForm").addEventListener("submit", e => {
   const name = $("#f-name"), ph = $("#f-phone"); let ok = true;
   [name, ph].forEach(i => { const bad = !i.value.trim() || (i === ph && i.value.replace(/\D/g, "").length < 10); i.style.borderColor = bad ? "var(--bad)" : ""; if (bad) ok = false; });
   if (!ok) { (name.value.trim() ? ph : name).focus(); return; }
+  if (!$("#f-meet").value.startsWith("Mail") && !$("#f-spot").value) { $("#spotList").classList.add("need"); $("#spotList button")?.focus(); $("#spotTimes").textContent = "Pick a meetup spot, or choose Mail in."; return; }
   const ref = "CFP-" + Math.floor(1000 + Math.random() * 9000), v = estimate();
   $("#ref").textContent = ref;
   const firstName = name.value.trim().split(/\s+/)[0];
   $("#doneTitle").textContent = firstName ? `Your price is locked, ${firstName}.` : "Your price is locked.";
-  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? "up to " + fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
-  const body = `Hi! I want to lock in my price. ${ref}\n${lead.device}: ${lead.details}\nOffer: ${lead.offer}\nPaid by: ${lead.pay}\n${lead.meet.startsWith("Mail") ? "Mail in" : "Meet up"}\n${lead.name}, ${lead.phone}\nPhotos attached: front (screen on) and back.`;
+  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? "up to " + fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
+  const body = `Hi! I want to lock in my price. ${ref}\n${lead.device}: ${lead.details}\nOffer: ${lead.offer}\nPaid by: ${lead.pay}\n${lead.meet.startsWith("Mail") ? "Mail in" : "Meet up at " + lead.spot}\n${lead.name}, ${lead.phone}\nPhotos attached: front (screen on) and back.`;
   $("#smsBtn").href = `sms:+1${TEXT_TO}?&body=${encodeURIComponent(body)}`;
   const [first, ...rest] = lead.name.split(/\s+/), mailIn = lead.meet.startsWith("Mail");
-  $("#bookBtn").href = BOOKING_URL + "?" + new URLSearchParams({ first_name: first, last_name: rest.join(" "), phone: lead.phone });
+  $("#bookBtn").href = BOOKING_URL + "?" + new URLSearchParams({ first_name: first, last_name: rest.join(" "), phone: lead.phone, spot: lead.spot });
   $("#bookWrap").hidden = mailIn; $("#mailNote").hidden = !mailIn; // mail-ins don't need a meetup time
   $("#smsBtn").classList.toggle("btn-primary", mailIn); $("#smsBtn").classList.toggle("btn-ghost", !mailIn);
   $("#smsBtn").textContent = mailIn ? "Text my quote to lock it in" : "Text my quote instead";
@@ -1336,6 +1361,30 @@ $("#bookBtn").addEventListener("click", () => track("book", "Schedule", estimate
 $("#smsBtn").addEventListener("click", () => track("text", "Contact", estimate() || 0));
 $("#pausedBack").addEventListener("click", hidePaused);
 $("#toLock").addEventListener("click", () => go(10));
+/* Meetup spots: shown only for meetups. "Farther than 15 miles" switches the seller to mail-in. */
+function renderSpots() {
+  const box = $("#spotList"); box.innerHTML = "";
+  const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); $("#f-spot").value = val; box.classList.remove("need"); };
+  MEETUP_SPOTS.forEach(sp => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+    b.innerHTML = `<b></b><small></small>`; b.querySelector("b").textContent = sp.name; b.querySelector("small").textContent = sp.where;
+    b.addEventListener("click", () => { pick(b, `${sp.name} (${sp.where})`); $("#spotTimes").textContent = MEETUP_TIMES; });
+    box.appendChild(b);
+  });
+  const far = document.createElement("button"); far.type = "button"; far.className = "far";
+  far.innerHTML = `<b>I'm more than ${MEETUP_RADIUS} miles from Baton Rouge</b><small>No problem. Mail it in from anywhere in the US.</small>`;
+  far.addEventListener("click", () => document.querySelector('[data-for="f-meet"] button[data-val^="Mail"]').click());
+  box.appendChild(far);
+}
+function syncMeet() {
+  const mail = $("#f-meet").value.startsWith("Mail");
+  $("#spotWrap").hidden = mail;
+  if (mail) { $("#f-spot").value = ""; $("#spotList").querySelectorAll("button").forEach(x => x.classList.remove("on")); $("#spotTimes").textContent = ""; }
+}
+renderSpots();
+document.querySelector('[data-for="f-meet"]').addEventListener("click", () => setTimeout(syncMeet));
+/* Logo: back to the front page and a fresh quote */
+document.querySelector(".nav .brand").addEventListener("click", () => { setTimeout(() => { startOver(); window.scrollTo({ top: 0 }); }); });
 document.querySelectorAll(".pills").forEach(g => g.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   g.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });

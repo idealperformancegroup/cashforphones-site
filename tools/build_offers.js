@@ -5,9 +5,9 @@ Run it after every price refresh (the 12-hour price audit does), so the sheet al
 
 Every number comes from the page's own quote(), so the bot can never offer more than the site.
 Each condition shows three numbers, open -> counter -> max:
-  open     what the bot offers first
+  open     what the bot offers first: the site's quote, 30% under the buyer sheet
   counter  its one step up when the seller pushes back
-  max      the site's offer, the most the bot can ever say (keeps our $50+ margin)
+  max      walk-away price: 20% under the buyer sheet, never less than $50 profit
 Buyer sheet prices are left out on purpose, so the bot can't leak them.
 */
 const fs = require("fs"), path = require("path");
@@ -19,15 +19,16 @@ const PRICES = window.PRICES;
 // Same extraction as tools/audit.js: price with the page's live code
 const pick = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error("offers: can't find " + a); return html.slice(i, j); };
 const code = [pick("const MARGIN", "const TEXT_TO"), pick("const GRADES =", "function estimate()")].join("\n").replace(/^const /gm, "var ");
-const { quote } = new Function("PRICES", "window", code + "\nreturn { quote };")(PRICES, window);
+const { quote, WALKAWAY_MARGIN } = new Function("PRICES", "window", code + "\nreturn { quote, WALKAWAY_MARGIN };")(PRICES, window);
 
-// Haggle room under the max: about 10% of the offer, at least $10, at most $60
-const ladder = max => {
-  if (max == null) return "text offer";
-  if (max < 30) return `${max} (no haggle)`;
-  const gap = Math.min(60, Math.max(10, Math.floor(max * 0.1 / 5) * 5)), counter = max - Math.floor(gap / 2 / 5) * 5;
-  return `${max - gap} > ${counter} > ${max}`;
+// open = the site's quote (30% under the buyer), max = walk-away (20% under), counter = halfway
+const ladder = (open, max) => {
+  if (open == null) return "text offer";
+  if (max == null || max <= open + 5) return `${open} (no haggle)`;
+  const counter = open + Math.floor((max - open) / 2 / 5) * 5;
+  return `${open} > ${counter} > ${max}`;
 };
+const both = (brand, model, a) => ladder(quote(brand, model, a), quote(brand, model, a, WALKAWAY_MARGIN));
 const CONDS = [ // label, answers in the site's quote flow
   ["Sealed", { usage: 0 }], ["Open box", { usage: 1 }],
   ["Like new", { usage: 2, cond: 0, damage: 0 }], ["Good", { usage: 2, cond: 1, damage: 0 }], ["Fair", { usage: 2, cond: 2, damage: 0 }],
@@ -50,7 +51,7 @@ for (const [brand, title] of BRANDS) {
     d.st.forEach((st, si) => {
       const name = st === "*" ? `${model} (any storage)` : `${model} ${st}`;
       for (const [lockName, lock] of LOCKS) {
-        const parts = CONDS.map(([c, a]) => `${c} ${ladder(quote(brand, model, { storage: si, lock, black: 0, ...a }))}`);
+        const parts = CONDS.map(([c, a]) => `${c} ${both(brand, model, { storage: si, lock, black: 0, ...a })}`);
         lines.push(`${name} | ${lockName} | ${parts.join("; ")}; Won't turn on: hand off to Hen`);
       }
       if (brand === "iphone") {

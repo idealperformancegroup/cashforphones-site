@@ -4,7 +4,7 @@ Usage: node tools/audit.js [index.html] [prices.js]
 Exits 1 and prints each problem when a check fails, 0 when everything is clean.
 
 Checks:
-  margin       every standard quote leaves $50-$100 (plus $5 rounding) under the buyer price; blacklisted at least $75
+  margin       every standard quote leaves max($50, 30% of the buyer price) (plus $5 rounding) under the buyer price; blacklisted at least $75
   over-buyer   no quote of any kind pays more than the buyer pays us
   progression  the number shown never goes up as the seller answers (series -> model -> storage -> ... -> blacklist)
   labels       each model's "Up to" label equals the best quote that model can reach
@@ -16,7 +16,7 @@ const html = fs.readFileSync(process.argv[2] || path.join(root, "index.html"), "
 global.window = {}; eval(fs.readFileSync(process.argv[3] || path.join(root, "prices.js"), "utf8"));
 const PRICES = window.PRICES;
 // Hen's rules, written here on purpose (not read from the page) so a bad edit to the page gets caught
-const RULE = { min: 50, max: 100, blacklistMin: 75 };
+const RULE = { min: 50, pct: 0.3, blacklistMin: 75 };
 
 // Pull the pricing code straight out of the page so the audit always tests what is live
 const pick = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error("audit: can't find " + a); return html.slice(i, j); };
@@ -81,7 +81,10 @@ for (const k of ["iphone", "samsung", "ipad"]) {
         const margin = buyer - ded - v;
         const floor = black === 2 ? RULE.blacklistMin : RULE.min;
         if (margin < floor) add(margin < 0 ? "over-buyer" : "margin", `${m} ${d.st[st]} ${JSON.stringify(a)}: buyer $${Math.round(buyer - ded)}, offer $${v}, margin $${Math.round(margin)}`);
-        else if (black !== 2 && margin > RULE.max + 5) add("margin", `${m} ${d.st[st]} ${JSON.stringify(a)}: buyer $${Math.round(buyer - ded)}, offer $${v}, margin $${Math.round(margin)} (over $${RULE.max})`);
+        else if (black !== 2) {
+          const cap = Math.max(RULE.min, (buyer - ded) * RULE.pct);
+          if (margin > cap + 5) add("margin", `${m} ${d.st[st]} ${JSON.stringify(a)}: buyer $${Math.round(buyer - ded)}, offer $${v}, margin $${Math.round(margin)} (over $${Math.round(cap)})`);
+        }
       }
     // progression, as the seller answers in order
     for (let st = 0; st < d.st.length; st++) for (const u of [0, 1, 2]) for (const c of u === 2 ? [0, 1, 2] : [null]) for (const dm of u === 2 ? [0, 1, 2, 3, 4, 5] : [null]) for (const l of [0, 1, 2, 3]) for (const bl of [0, 1, 2]) {
