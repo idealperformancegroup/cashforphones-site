@@ -962,41 +962,47 @@ const HOLD_MIN = 10; // online price guarantee, in minutes
    location and see the closest spots. Meetups run at set times so several sellers fit one trip.
    Edit this list to add, remove or change spots; lat/lng are from the US Census geocoder. */
 const MEETUP_SPOTS = [
-  {type: "police", name: "BRPD Headquarters, Safe Exchange Zone", addr: "9000 Airline Hwy", lat: 30.447289, lng: -91.09203, note: "Official safe exchange zone, 24/7 cameras"},
-  {type: "police", name: "Port Allen Police, Safe Transaction Zone", addr: "375 Court St, Port Allen", lat: 30.452509, lng: -91.204221, note: "Official safe transaction zone, 24/7 cameras"},
-  {type: "police", name: "BRPD 1st District", addr: "4445 Plank Rd", lat: 30.490216, lng: -91.156493},
-  {type: "police", name: "BRPD 2nd District", addr: "2265 Highland Rd", lat: 30.426099, lng: -91.180102},
-  {type: "police", name: "BRPD 4th District", addr: "8227 Scenic Hwy", lat: 30.522025, lng: -91.180147},
-  {type: "library", name: "Main Library", addr: "7711 Goodwood Blvd", lat: 30.442425, lng: -91.108134},
-  {type: "library", name: "Baker Branch Library", addr: "3501 Groom Rd, Baker", lat: 30.587934, lng: -91.163636},
-  {type: "library", name: "Bluebonnet Regional Library", addr: "9200 Bluebonnet Blvd", lat: 30.366407, lng: -91.104429},
-  {type: "library", name: "Carver Branch Library", addr: "720 Terrace Ave", lat: 30.436202, lng: -91.183157},
-  {type: "library", name: "Central Branch Library", addr: "11260 Joor Rd", lat: 30.550147, lng: -91.053408},
-  {type: "library", name: "Delmont Gardens Library", addr: "3351 Lorraine St", lat: 30.496698, lng: -91.155978},
-  {type: "library", name: "Eden Park Library", addr: "5131 Greenwell Springs Rd", lat: 30.463131, lng: -91.138239},
-  {type: "library", name: "Fairwood Library", addr: "12910 Old Hammond Hwy", lat: 30.444315, lng: -91.03591},
-  {type: "library", name: "Greenwell Springs Regional Library", addr: "11300 Greenwell Springs Rd", lat: 30.494102, lng: -91.056544},
-  {type: "library", name: "Jones Creek Regional Library", addr: "6222 Jones Creek Rd", lat: 30.396341, lng: -91.017815},
-  {type: "library", name: "River Center Library", addr: "250 North Blvd", lat: 30.4492, lng: -91.188},
-  {type: "library", name: "Scotlandville Library", addr: "7373 Scenic Hwy", lat: 30.515299, lng: -91.176152},
-  {type: "library", name: "South Branch Library", addr: "2210 Glasgow Ave", lat: 30.413485, lng: -91.140727},
-  {type: "library", name: "Zachary Branch Library", addr: "1900 Church St, Zachary", lat: 30.65349, lng: -91.184449},
-  {type: "starbucks", name: "Starbucks, Florida Blvd", addr: "8871 Florida Blvd", lat: 30.453567, lng: -91.093003},
-  {type: "starbucks", name: "Starbucks, Downtown", addr: "260 Third St", lat: 30.44889, lng: -91.188156},
-  {type: "starbucks", name: "Starbucks, College Dr", addr: "3009 College Dr", lat: 30.420045, lng: -91.140886},
-  {type: "starbucks", name: "Starbucks, Bluebonnet", addr: "7777 Bluebonnet Blvd", lat: 30.37987, lng: -91.097301},
-  {type: "starbucks", name: "Starbucks, S Sherwood Forest", addr: "3888 S Sherwood Forest Blvd", lat: 30.417705, lng: -91.051675},
-  {type: "starbucks", name: "Starbucks, Siegen Ln", addr: "8865 Siegen Ln", lat: 30.369274, lng: -91.073803},
-  {type: "starbucks", name: "Starbucks, Corporate Blvd", addr: "7211 Corporate Blvd", lat: 30.426073, lng: -91.121364},
-  {type: "starbucks", name: "Starbucks, Sullivan Rd", addr: "9850 Sullivan Rd", lat: 30.538734, lng: -91.028365},
-  {type: "starbucks", name: "Starbucks, Nicholson Dr", addr: "3642 Nicholson Dr", lat: 30.414651, lng: -91.187397},
-  {type: "ccs", name: "CC's Coffee House, Jefferson Hwy", addr: "7960 Jefferson Hwy", lat: 30.425241, lng: -91.105578},
-  {type: "ccs", name: "CC's Coffee House, Airline Hwy", addr: "10330 Airline Hwy", lat: 30.413206, lng: -91.067637},
-  {type: "ccs", name: "CC's Coffee House, Siegen Ln", addr: "6971 Siegen Ln", lat: 30.386288, lng: -91.063566},
-  {type: "ccs", name: "CC's Coffee House, Perkins & Bluebonnet", addr: "9757 Perkins Rd", lat: 30.379042, lng: -91.097422},
-  {type: "ccs", name: "CC's Coffee House, Perkins Rd", addr: "4161 Perkins Rd", lat: 30.418319, lng: -91.147205},
-  {type: "ccs", name: "CC's Coffee House, Denham Springs", addr: "2200 S Range Ave, Denham Springs", lat: 30.456669, lng: -90.956404}
+  { type: "police", name: "BRPD Headquarters, Safe Exchange Zone", addr: "9000 Airline Hwy", lat: 30.447289, lng: -91.09203, note: "Official safe exchange zone, 24/7 cameras" },
+  { type: "police", name: "Port Allen Police, Safe Transaction Zone", addr: "375 Court St, Port Allen", lat: 30.452509, lng: -91.204221, note: "Official safe transaction zone, 24/7 cameras", side: "west" },
+  { type: "police", name: "BRPD 1st District", addr: "4445 Plank Rd", lat: 30.490216, lng: -91.156493 },
+  { type: "police", name: "BRPD 2nd District", addr: "2265 Highland Rd", lat: 30.426099, lng: -91.180102 },
+  { type: "police", name: "BRPD 4th District", addr: "8227 Scenic Hwy", lat: 30.522025, lng: -91.180147 },
+  { type: "police", name: "Brusly Police Department", addr: "150 E St Francis St, Brusly", lat: 30.386156, lng: -91.244117, side: "west" },
+  { type: "police", name: "L'Auberge Casino, Sheriff substation", addr: "777 L'Auberge Ave", lat: 30.345405, lng: -91.14909, note: "24/7 security on site" },
+  { type: "library", name: "Main Library", addr: "7711 Goodwood Blvd", lat: 30.442425, lng: -91.108134 },
+  { type: "library", name: "Baker Branch Library", addr: "3501 Groom Rd, Baker", lat: 30.587934, lng: -91.163636 },
+  { type: "library", name: "Bluebonnet Regional Library", addr: "9200 Bluebonnet Blvd", lat: 30.366407, lng: -91.104429 },
+  { type: "library", name: "Carver Branch Library", addr: "720 Terrace Ave", lat: 30.436202, lng: -91.183157 },
+  { type: "library", name: "Central Branch Library", addr: "11260 Joor Rd", lat: 30.550147, lng: -91.053408 },
+  { type: "library", name: "Delmont Gardens Library", addr: "3351 Lorraine St", lat: 30.496698, lng: -91.155978 },
+  { type: "library", name: "Eden Park Library", addr: "5131 Greenwell Springs Rd", lat: 30.463131, lng: -91.138239 },
+  { type: "library", name: "Fairwood Library", addr: "12910 Old Hammond Hwy", lat: 30.444315, lng: -91.03591 },
+  { type: "library", name: "Greenwell Springs Regional Library", addr: "11300 Greenwell Springs Rd", lat: 30.494102, lng: -91.056544 },
+  { type: "library", name: "Jones Creek Regional Library", addr: "6222 Jones Creek Rd", lat: 30.396341, lng: -91.017815 },
+  { type: "library", name: "River Center Library", addr: "250 North Blvd", lat: 30.4492, lng: -91.188 },
+  { type: "library", name: "Scotlandville Library", addr: "7373 Scenic Hwy", lat: 30.515299, lng: -91.176152 },
+  { type: "library", name: "South Branch Library", addr: "2210 Glasgow Ave", lat: 30.413485, lng: -91.140727 },
+  { type: "library", name: "Zachary Branch Library", addr: "1900 Church St, Zachary", lat: 30.65349, lng: -91.184449 },
+  { type: "library", name: "West Baton Rouge Library", addr: "830 N Alexander Ave, Port Allen", lat: 30.459632, lng: -91.21053, side: "west" },
+  { type: "starbucks", name: "Starbucks, Florida Blvd", addr: "8871 Florida Blvd", lat: 30.453567, lng: -91.093003 },
+  { type: "starbucks", name: "Starbucks, Downtown", addr: "260 Third St", lat: 30.44889, lng: -91.188156 },
+  { type: "starbucks", name: "Starbucks, College Dr", addr: "3009 College Dr", lat: 30.420045, lng: -91.140886 },
+  { type: "starbucks", name: "Starbucks, Bluebonnet", addr: "7777 Bluebonnet Blvd", lat: 30.37987, lng: -91.097301 },
+  { type: "starbucks", name: "Starbucks, S Sherwood Forest", addr: "3888 S Sherwood Forest Blvd", lat: 30.417705, lng: -91.051675 },
+  { type: "starbucks", name: "Starbucks, Siegen Ln", addr: "8865 Siegen Ln", lat: 30.369274, lng: -91.073803 },
+  { type: "starbucks", name: "Starbucks, Corporate Blvd", addr: "7211 Corporate Blvd", lat: 30.426073, lng: -91.121364 },
+  { type: "starbucks", name: "Starbucks, Sullivan Rd", addr: "9850 Sullivan Rd", lat: 30.538734, lng: -91.028365 },
+  { type: "starbucks", name: "Starbucks, Nicholson Dr", addr: "3642 Nicholson Dr", lat: 30.414651, lng: -91.187397 },
+  { type: "starbucks", name: "Starbucks, Highland Rd", addr: "18169 Highland Rd", lat: 30.349258, lng: -91.026624 },
+  { type: "ccs", name: "CC's Coffee House, Jefferson Hwy", addr: "7960 Jefferson Hwy", lat: 30.425241, lng: -91.105578 },
+  { type: "ccs", name: "CC's Coffee House, Airline Hwy", addr: "10330 Airline Hwy", lat: 30.413206, lng: -91.067637 },
+  { type: "ccs", name: "CC's Coffee House, Siegen Ln", addr: "6971 Siegen Ln", lat: 30.386288, lng: -91.063566 },
+  { type: "ccs", name: "CC's Coffee House, Perkins & Bluebonnet", addr: "9757 Perkins Rd", lat: 30.379042, lng: -91.097422 },
+  { type: "ccs", name: "CC's Coffee House, Perkins Rd", addr: "4161 Perkins Rd", lat: 30.418319, lng: -91.147205 },
+  { type: "ccs", name: "CC's Coffee House, Denham Springs", addr: "2200 S Range Ave, Denham Springs", lat: 30.456669, lng: -90.956404 },
+  { type: "ccs", name: "CC's Coffee House, Coursey Blvd", addr: "13759 Coursey Blvd", lat: 30.408603, lng: -91.025111 }
 ];
+const WEST_BANK_ZIPS = ["70767", "70719", "70710", "70729"]; // across the river: only suggest west-bank spots, and vice versa
 const ZIP_POINTS = {"70802":[30.4444,-91.1774],"70757":[30.4894,-91.5195],"70740":[30.3229,-91.4434],"70776":[30.2643,-91.0954],"70780":[30.2987,-91.1853],"70752":[30.5867,-91.4066],"70769":[30.3074,-90.9406],"70820":[30.365,-91.2041],"70809":[30.394,-91.071],"70814":[30.4852,-91.068],"70801":[30.4497,-91.186],"70818":[30.5425,-91.0499],"70817":[30.3751,-90.9804],"70836":[30.3912,-91.0903],"70764":[30.2169,-91.2828],"70719":[30.3774,-91.2982],"70739":[30.6011,-90.9653],"70714":[30.5872,-91.1276],"70788":[30.1322,-91.1778],"70721":[30.2237,-91.0843],"70783":[30.6855,-91.4038],"70736":[30.6322,-91.3384],"70767":[30.4811,-91.3307],"70737":[30.2224,-90.9222],"70807":[30.5437,-91.2197],"70808":[30.4041,-91.1391],"70770":[30.6438,-90.9969],"70785":[30.5571,-90.8192],"70706":[30.6072,-90.9074],"70733":[30.2997,-90.8127],"70762":[30.5783,-91.4647],"70806":[30.4488,-91.1248],"70810":[30.3324,-91.0915],"70815":[30.4555,-91.0663],"70805":[30.489,-91.1583],"70777":[30.7402,-91.0786],"70803":[30.4143,-91.1777],"70772":[30.437,-91.4687],"70726":[30.4256,-90.8861],"70755":[30.5933,-91.53],"70773":[30.6112,-91.3619],"70760":[30.7065,-91.4507],"70346":[30.1537,-91.0032],"70811":[30.5377,-91.1347],"70812":[30.5007,-91.1104],"70749":[30.6502,-91.3945],"70734":[30.2066,-90.997],"70816":[30.4318,-91.022],"70819":[30.4725,-91.0095],"70791":[30.652,-91.1544],"70729":[30.5877,-91.3449],"70710":[30.3529,-91.2622]}; // Census ZIP centers within 25 miles of Baton Rouge
 const BR_CENTER = [30.4515, -91.1871]; // downtown Baton Rouge
 const MEETUP_TIMES = "Meetups run at set times: 12 PM, 3 PM and 6 PM, Monday to Saturday. Pick your time on the next screen.";
@@ -1405,11 +1411,11 @@ $("#toLock").addEventListener("click", () => go(10));
    Farther than MEETUP_RADIUS miles from Baton Rouge: mail-in instead. */
 const miles = (a, b) => { const r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]), dLng = r(b[1] - a[1]); const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLng / 2) ** 2; return 7917.6 * Math.asin(Math.sqrt(h)); };
 const SPOT_KIND = { police: "Police lot", library: "Library", starbucks: "Starbucks", ccs: "CC's Coffee" };
-function renderSpots(from) {
+function renderSpots(from, west) {
   const box = $("#spotList"); box.innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
   const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); $("#f-spot").value = val; box.classList.remove("need"); $("#spotTimes").textContent = MEETUP_TIMES; };
   let list = MEETUP_SPOTS.map(sp => ({ ...sp, d: from ? miles(from, [sp.lat, sp.lng]) : null }));
-  if (from) list = list.sort((x, y) => x.d - y.d).slice(0, 4);
+  if (from) list = list.filter(sp => west == null || (sp.side === "west") === west).sort((x, y) => x.d - y.d).slice(0, 4); // by ZIP, don't send anyone across the river
   list.forEach(sp => {
     const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
     b.innerHTML = `<b></b><small></small>`; b.querySelector("b").textContent = sp.name;
@@ -1423,7 +1429,7 @@ function renderSpots(from) {
   far.addEventListener("click", () => document.querySelector('[data-for="f-meet"] button[data-val^="Mail"]').click());
   box.appendChild(far);
 }
-function placeSeller(pt, label) {
+function placeSeller(pt, label, zip) {
   const away = miles(BR_CENTER, pt);
   if (away > MEETUP_RADIUS) {
     $("#spotList").innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
@@ -1431,12 +1437,12 @@ function placeSeller(pt, label) {
     return;
   }
   $("#spotMsg").textContent = `Closest spots to ${label}:`;
-  renderSpots(pt);
+  renderSpots(pt, zip ? WEST_BANK_ZIPS.includes(zip) : null); // a ZIP tells us the river side; an exact location doesn't need it
 }
 $("#f-zip").addEventListener("input", e => {
   const z = e.target.value.replace(/\D/g, "").slice(0, 5); e.target.value = z;
   if (z.length < 5) return;
-  if (ZIP_POINTS[z]) placeSeller(ZIP_POINTS[z], z);
+  if (ZIP_POINTS[z]) placeSeller(ZIP_POINTS[z], z, z);
   else if (/^70[78]/.test(z)) { $("#spotMsg").textContent = "We couldn't place that ZIP. Pick any spot below, or choose Mail in."; renderSpots(); }
   else { $("#spotList").innerHTML = ""; $("#f-spot").value = ""; $("#spotMsg").textContent = `${z} is outside our ${MEETUP_RADIUS}-mile meetup area around Baton Rouge. You can still sell: choose Mail in above.`; }
 });
