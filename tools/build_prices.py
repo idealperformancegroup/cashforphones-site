@@ -12,6 +12,7 @@ from datetime import date
 GRADES = ["S", "O", "A", "B", "BC", "C", "D", "DOA"]  # sealed, open, A, B, B-/C+, C, D, DOA
 DB_ONLY = {}  # Device Buyers unlocked iPhone prices: the only buyer that takes blacklisted phones
 TOO_OLD = {"iPhone 8", "iPhone 8 Plus", "iPhone X"}  # we buy iPhone XR and newer
+ATT_ZERO = set()  # (model, storage) where Device Buyers pays $0 for AT&T-locked phones
 
 def money(x):
     x = x.strip().replace("$", "").replace(",", "")
@@ -62,6 +63,10 @@ def parse_db_iphones(secs, T):
     for line in secs.get("iPhones", []):
         m = re.match(r"Cracked Back = \$(\d+) off / Cracked Lens = \$(\d+)", line)
         if m: pending = {"back": int(m.group(1)), "lens": int(m.group(2))}; continue
+        m = re.match(r"^((?:iPhone )?(?:\d+|XS Max|XS|XR|SE)[^,]*?)\s+(\d+\s*(?:GB|TB))\s+AT&T Locked,(.*)$", line)
+        if m:  # the site doesn't ask which carrier, so an AT&T phone must not get Device Buyers' locked price
+            if not any(money(c) for c in split_money(m.group(3))): ATT_ZERO.add((iphone_name(m.group(1)), storage_norm(m.group(2))))
+            continue
         m = re.match(r"^((?:iPhone )?(?:\d+|XS Max|XS|XR|SE)[^,]*?)\s+(\d+\s*(?:GB|TB))\s+(Unlocked|Carrier Locked),(.*)$", line)
         if not m: continue
         model = iphone_name(m.group(1)); st = storage_norm(m.group(2)); lock = "U" if m.group(3) == "Unlocked" else "L"
@@ -75,7 +80,7 @@ def parse_db_iphones(secs, T):
                 if lock == "U" and DB_ONLY is not None: put(DB_ONLY, model, st, "U", g, money(c))
 
 def parse_bdp_iphones(secs, T):
-    cur, lock = None, "U"
+    cur, lock, grades = None, "U", ["A", "B", "C", "D", "DOA"]
     for line in secs.get("-USED iPhone-", []):
         m = re.match(r"USED IPHONE ([^,]+),", line)
         if m:
@@ -84,13 +89,16 @@ def parse_bdp_iphones(secs, T):
         mb = re.search(r"Crack Back -\s?\$?(\d+)", line); ml = re.search(r"Crack Cam lens -\s?\$?(\d+)", line)
         if mb and (lock in (None, "U")): ded(T, cur, "back", int(mb.group(1)))
         if ml and (lock in (None, "U")): ded(T, cur, "lens", int(ml.group(1)))
-        if re.match(r"^[^,]+,HSO / SWAP", line):
-            lock = "U" if lock is None else "L"; continue
+        if re.match(r"^(?:[^,]*,)?[^,]+,HSO / SWAP", line):  # header row; the xlsx export keeps an empty first cell
+            lock = "U" if lock is None else "L"
+            # locked tables add a B- column (between B and C); unlocked ones leave it blank
+            grades = ["A", "B", "BC", "C", "D", "DOA"] if re.search(r",B-,", line) else ["A", "B", "C", "D", "DOA"]
+            continue
         cells = [c.strip() for c in line.split(",")]
         i = next((k for k, c in enumerate(cells) if re.fullmatch(r"\d+(GB|TB)", c)), None)
         if i is None or lock is None: continue
         st = cells[i]; vals = split_money(",".join(cells[i + 1:]))
-        for v, g in zip(vals, ["A", "B", "C", "D", "DOA"]):
+        for v, g in zip(vals, grades):
             put(T, cur, st, lock, g, money(v))
     cur, lock = None, "U"
     for line in secs.get("-NEW iPhone-", []):
@@ -124,6 +132,7 @@ def sam_name(raw):
     s = raw.upper().replace("GALAZY", "GALAXY").replace("GALAXY", "").strip()
     s = s.replace("PLUS", "+").replace(" +", "+")
     s = re.sub(r"^(FOLD|FLIP)", r"Z \1", s)
+    s = re.sub(r"(FOLD|FLIP)(\d)", r"\1 \2", s)  # "Fold8" and "Fold 8" are the same phone
     s = re.sub(r"\s+", " ", s).strip()
     s = s.title().replace("Fe", "FE").replace("S10E", "S10e")
     return "Galaxy " + s
@@ -133,9 +142,16 @@ def sam_ok(name):
     if "Fold" in name or "Flip" in name: return True
     return bool(m) and int(m.group(2)) >= 10
 
+def row_cols(cols, vals):
+    """In the 8-column layout some rows skip the two NEW columns and list only A, B, B/C, Cracked, Bad LCD, DOA."""
+    vals = [v for v in vals if v]
+    return ["A", "B", "BC", "C", "D", "DOA"] if len(cols) == 8 and len(vals) == 6 else cols
+
 def parse_db_samsung(secs, T):
     cols = ["S", "A", "B", "C", "D", "DOA"]; cur = None; back = None
     for line in secs.get("Samsung", []):
+        if "NEW / Open" in line and "Bad LCD" in line:  # Dec 2026 layout: Sealed, Open, A, B, B/C, Cracked/Good LCD, Bad LCD, DOA
+            cols = ["S", "O", "A", "B", "BC", "C", "D", "DOA"]
         mb = re.match(r"Cracked Back - \$(\d+) off", line)
         if mb: back = int(mb.group(1))
         m = re.match(r"^([^,]+),(Unlocked),(.*)$", line)
@@ -144,11 +160,12 @@ def parse_db_samsung(secs, T):
             if not sam_ok(cur): cur = None; continue
             if back: ded(T, cur, "back", back)
             back = None
-            for v, g in zip(split_money(m.group(3)), cols): put(T, cur, "*", "U", g, money(v))
+            vals = split_money(m.group(3))
+            for v, g in zip(vals, row_cols(cols, vals)): put(T, cur, "*", "U", g, money(v))
             continue
         if cur and re.match(r"^(Carrier Locked|AT&T|ATT|TM|SP|VZ|T-Mobile)[^,]*,", line):
             vals = split_money(line.split(",", 1)[1])
-            for v, g in zip(vals, cols):
+            for v, g in zip(vals, row_cols(cols, vals)):
                 p = money(v)
                 if p is None: continue
                 slot = T[cur]["P"].setdefault("*", {}).setdefault("L", {})
@@ -251,6 +268,10 @@ def finish(T):
         P = {st: locks for st, locks in d["P"].items() if any(len(g) for g in locks.values())}
         if not P: continue
         sts = sorted(P, key=st_key)
+        for locks in P.values():  # a sealed or open-box phone also sells as Grade A, so the better grade is worth at least that
+            for g in locks.values():
+                if "A" in g and g.get("O", 0) < g["A"]: g["O"] = g["A"]
+                if "O" in g and g.get("S", g["O"]) < g["O"]: g["S"] = g["O"]
         n = consistent(P, sts)
         if n: FIXES.append(f"{model} ({n})")
         out[model] = {"st": sts, "P": {st: P[st] for st in sts}}
@@ -267,7 +288,16 @@ if __name__ == "__main__":
     db, bdp = sections(sys.argv[1]), sections(sys.argv[2])
     out_path = sys.argv[3] if len(sys.argv) > 3 else "prices.js"
     iph, sam, ipd = {}, {}, {}
-    parse_db_iphones(db, iph); parse_bdp_iphones(bdp, iph)
+    parse_db_iphones(db, iph); bdp_iph = {}; parse_bdp_iphones(bdp, bdp_iph)
+    for model, d in bdp_iph.items():  # merge BestDealPhones in, keeping the higher price
+        for st, locks in d["P"].items():
+            for lock, g in locks.items():
+                for gr, p in g.items(): put(iph, model, st, lock, gr, p)
+        for k in ("back", "lens"): ded(iph, model, k, d[k])
+    for model, st in sorted(ATT_ZERO):  # Device Buyers pays $0 for AT&T-locked: price locked phones at BestDealPhones' locked price only
+        if model in iph and st in iph[model]["P"]:
+            iph[model]["P"][st]["L"] = dict(bdp_iph.get(model, {}).get("P", {}).get(st, {}).get("L", {}))
+    if ATT_ZERO: print("AT&T $0 at Device Buyers, locked price from BestDealPhones only:", ", ".join(f"{m} {s}" for m, s in sorted(ATT_ZERO)))
     parse_db_samsung(db, sam); parse_bdp_samsung(bdp, sam)
     parse_db_ipads(db, ipd); parse_bdp_ipads(bdp, ipd)
     data = {

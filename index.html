@@ -171,6 +171,8 @@ form.lock input:focus, form.lock select:focus { border-color: var(--primary); ou
 .done-card { text-align: center; padding: 8px 0; }
 .done-card .check { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: var(--good-soft); color: var(--good); display: grid; place-items: center; animation: pop .45s cubic-bezier(.2,1.4,.4,1) both; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.photo-ask { margin: 16px 0 4px; padding: 12px 14px; border-radius: 12px; background: var(--tint); text-align: left; }
+.photo-ask b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
 .done-card .ref { font-family: var(--f-display); font-weight: 800; font-size: 22px; color: var(--primary); margin: 10px 0; letter-spacing: .06em; }
 
 /* Device preview */
@@ -723,7 +725,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
               </div>
               <div class="done-card" id="doneView" hidden>
                 <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
-                <h3>Your price is locked, <span id="doneName">you</span>.</h3>
+                <h3 id="doneTitle">Your price is locked.</h3>
                 <div class="ref" id="ref">CFP-0000</div>
                 <div id="bookWrap">
                   <p class="fineprint">Last step: pick a time to meet and get paid. We'll call to confirm within minutes of your booking.</p>
@@ -731,6 +733,10 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
                   <p class="fineprint sms-alt">Rather text? Your quote is filled in for you.</p>
                 </div>
                 <p class="fineprint" id="mailNote" hidden>Last step: text us your quote. It's filled in for you, and we'll text back the shipping details.</p>
+                <div class="photo-ask" id="photoAsk">
+                  <b>Also text us 2 quick photos</b>
+                  <p class="fineprint">1. The front, with the screen on. 2. The back. It takes a minute, and it keeps your price from changing when we meet.</p>
+                </div>
                 <a class="btn btn-primary sms-btn" id="smsBtn" href="#">Text my quote to lock it in</a>
                 <p class="fineprint sms-alt">On a computer? Text <b id="smsNum"></b> with your code.</p>
                 <div style="margin-top:14px"><button class="btn btn-ghost" id="again" type="button">Quote another device</button></div>
@@ -1306,9 +1312,10 @@ $("#lockForm").addEventListener("submit", e => {
   if (!ok) { (name.value.trim() ? ph : name).focus(); return; }
   const ref = "CFP-" + Math.floor(1000 + Math.random() * 9000), v = estimate();
   $("#ref").textContent = ref;
-  $("#doneName").textContent = name.value.trim().split(" ")[0];
+  const firstName = name.value.trim().split(/\s+/)[0];
+  $("#doneTitle").textContent = firstName ? `Your price is locked, ${firstName}.` : "Your price is locked.";
   const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? "up to " + fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
-  const body = `Hi! I want to lock in my price. ${ref}\n${lead.device}: ${lead.details}\nOffer: ${lead.offer}\nPaid by: ${lead.pay}\n${lead.meet.startsWith("Mail") ? "Mail in" : "Meet up"}\n${lead.name}, ${lead.phone}`;
+  const body = `Hi! I want to lock in my price. ${ref}\n${lead.device}: ${lead.details}\nOffer: ${lead.offer}\nPaid by: ${lead.pay}\n${lead.meet.startsWith("Mail") ? "Mail in" : "Meet up"}\n${lead.name}, ${lead.phone}\nPhotos attached: front (screen on) and back.`;
   $("#smsBtn").href = `sms:+1${TEXT_TO}?&body=${encodeURIComponent(body)}`;
   const [first, ...rest] = lead.name.split(/\s+/), mailIn = lead.meet.startsWith("Mail");
   $("#bookBtn").href = BOOKING_URL + "?" + new URLSearchParams({ first_name: first, last_name: rest.join(" "), phone: lead.phone });

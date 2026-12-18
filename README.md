@@ -7,7 +7,7 @@ Single-page site for Cash for Phones Louisiana, served by GitHub Pages at https:
 
 ## Weekly price update
 
-1. Export the text of the Device Buyers and BestDealPhones sheets (Google Drive file metadata `contentSnippet`).
+1. Export the text of the Device Buyers and BestDealPhones sheets (Google Drive file metadata `contentSnippet`). If a sheet only exists as an .xlsx copy (BestDealPhones lately), download it and run `python3 tools/xlsx_to_text.py sheet.xlsx bestdealphones.txt` instead.
 2. `python3 tools/build_prices.py device-buyers.txt bestdealphones.txt prices.js`
 3. `node tools/audit.js`, then `node tools/build_offers.js` to rebuild `offers/index.html` and `offers.txt`, the offer sheet the GoHighLevel chat bot reads (open > counter > max per condition, no buyer prices).
 4. Commit and push. GitHub Pages redeploys in about a minute.
