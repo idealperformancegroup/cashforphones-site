@@ -577,6 +577,11 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
 .spots button.on { border-color: var(--primary); background: var(--primary-soft); }
 .spots button.far { border-style: dashed; }
 .spot-times { margin-top: 6px; }
+.spot-find { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.spot-find input { padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line); font: inherit; font-size: 15.5px; min-width: 0; }
+.spot-find .btn { padding: 10px 14px; font-size: 14px; }
+.spot-msg { margin: 6px 0; }
+.spots button .mi { float: right; font-weight: 700; color: var(--primary); font-size: 12.5px; }
 .spots.need button:not(.far) { border-color: var(--bad); }
 @media (max-width: 560px) { .sr { padding: 12px 6px; } .sr b { font-size: 16px; } }
 </style>
@@ -727,7 +732,9 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
                   <div class="full"><p class="fld-l">How we meet</p>
                     <div class="pills seg two" data-for="f-meet" role="radiogroup" aria-label="How we meet"><button type="button" class="on" data-val="Meet up (we text the meeting spot)"><b>Meet up</b><small>Pick a spot below</small></button><button type="button" data-val="Mail it in (we inspect, then pay)"><b>Mail in</b><small>Anywhere in the US</small></button></div>
                     <input type="hidden" id="f-meet" name="meet" value="Meet up (we text the meeting spot)"></div>
-                  <div class="full" id="spotWrap"><p class="fld-l">Pick a meetup spot</p>
+                  <div class="full" id="spotWrap"><p class="fld-l">Find a meetup spot near you</p>
+                    <div class="spot-find"><input id="f-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Your ZIP code" aria-label="Your ZIP code"><button type="button" class="btn btn-ghost" id="geoBtn">Use my location</button></div>
+                    <p class="fineprint spot-msg" id="spotMsg"></p>
                     <div class="spots" id="spotList" role="radiogroup" aria-label="Meetup spot"></div>
                     <input type="hidden" id="f-spot" name="spot" value="">
                     <p class="fineprint spot-times" id="spotTimes"></p></div>
@@ -773,7 +780,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
       </div>
       <div class="process">
         <article class="pcard"><div class="n">1</div><h3>Get your offer</h3><p>Answer a few quick questions. Your price is guaranteed for 10 minutes, so lock it in.</p></article>
-        <article class="pcard"><div class="n">2</div><h3>Meet up or mail in</h3><p>Pick one of our meetup spots in Baton Rouge, like the police safe exchange zone. We meet within about 15 miles of the city. Farther out? Mail it in from anywhere in the US.</p></article>
+        <article class="pcard"><div class="n">2</div><h3>Meet up or mail in</h3><p>Pick a meetup spot near you: police safe exchange zones, libraries and coffee shops all over Baton Rouge, usually within about 2 miles. We meet within about 15 miles of the city. Farther out? Mail it in from anywhere in the US.</p></article>
         <article class="pcard"><div class="n">3</div><h3>Get paid</h3><p>We check the device in about two minutes, reset it with you there, and pay you before you leave.</p><div class="pays"><span class="chip">Cash</span><span class="chip">Cash App</span><span class="chip">Zelle</span></div></article>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
@@ -950,15 +957,48 @@ const RISKY_MARGIN_MIN = 75; // higher profit floor on blacklisted phones: one b
 const ICLOUD_FLAT = { 16: 100, 15: 50, 14: 50, 13: 25 }; // iCloud-locked iPhones in good shape: flat offer by series (16 and newer = $100)
 const MIN_OFFER = 10; // anything lower becomes "we'll text you an offer"
 const HOLD_MIN = 10; // online price guarantee, in minutes
-/* Meetup spots: public, camera-covered places within about 15 miles of Baton Rouge.
-   Meetups run at set times at each spot so several sellers can be seen in one trip.
-   Edit this list to add, remove or change spots and times. */
+/* Meetup spots: public, camera-covered places (police lots, libraries, Starbucks, CC's Coffee House)
+   spread out so most sellers have one within about 2 miles. Sellers enter a ZIP or share their
+   location and see the closest spots. Meetups run at set times so several sellers fit one trip.
+   Edit this list to add, remove or change spots; lat/lng are from the US Census geocoder. */
 const MEETUP_SPOTS = [
-  { name: "BRPD Safe Exchange Zone", where: "Police headquarters, 9000 Airline Hwy · 24/7 cameras" },
-  { name: "Starbucks, Mid City", where: "College Dr at Bennington Ave" },
-  { name: "Starbucks, South Baton Rouge", where: "Siegen Ln at Perkins Rd" },
-  { name: "Starbucks, LSU / Highland", where: "Highland Rd at I-10" }
+  {type: "police", name: "BRPD Headquarters, Safe Exchange Zone", addr: "9000 Airline Hwy", lat: 30.447289, lng: -91.09203, note: "Official safe exchange zone, 24/7 cameras"},
+  {type: "police", name: "Port Allen Police, Safe Transaction Zone", addr: "375 Court St, Port Allen", lat: 30.452509, lng: -91.204221, note: "Official safe transaction zone, 24/7 cameras"},
+  {type: "police", name: "BRPD 1st District", addr: "4445 Plank Rd", lat: 30.490216, lng: -91.156493},
+  {type: "police", name: "BRPD 2nd District", addr: "2265 Highland Rd", lat: 30.426099, lng: -91.180102},
+  {type: "police", name: "BRPD 4th District", addr: "8227 Scenic Hwy", lat: 30.522025, lng: -91.180147},
+  {type: "library", name: "Main Library", addr: "7711 Goodwood Blvd", lat: 30.442425, lng: -91.108134},
+  {type: "library", name: "Baker Branch Library", addr: "3501 Groom Rd, Baker", lat: 30.587934, lng: -91.163636},
+  {type: "library", name: "Bluebonnet Regional Library", addr: "9200 Bluebonnet Blvd", lat: 30.366407, lng: -91.104429},
+  {type: "library", name: "Carver Branch Library", addr: "720 Terrace Ave", lat: 30.436202, lng: -91.183157},
+  {type: "library", name: "Central Branch Library", addr: "11260 Joor Rd", lat: 30.550147, lng: -91.053408},
+  {type: "library", name: "Delmont Gardens Library", addr: "3351 Lorraine St", lat: 30.496698, lng: -91.155978},
+  {type: "library", name: "Eden Park Library", addr: "5131 Greenwell Springs Rd", lat: 30.463131, lng: -91.138239},
+  {type: "library", name: "Fairwood Library", addr: "12910 Old Hammond Hwy", lat: 30.444315, lng: -91.03591},
+  {type: "library", name: "Greenwell Springs Regional Library", addr: "11300 Greenwell Springs Rd", lat: 30.494102, lng: -91.056544},
+  {type: "library", name: "Jones Creek Regional Library", addr: "6222 Jones Creek Rd", lat: 30.396341, lng: -91.017815},
+  {type: "library", name: "River Center Library", addr: "250 North Blvd", lat: 30.4492, lng: -91.188},
+  {type: "library", name: "Scotlandville Library", addr: "7373 Scenic Hwy", lat: 30.515299, lng: -91.176152},
+  {type: "library", name: "South Branch Library", addr: "2210 Glasgow Ave", lat: 30.413485, lng: -91.140727},
+  {type: "library", name: "Zachary Branch Library", addr: "1900 Church St, Zachary", lat: 30.65349, lng: -91.184449},
+  {type: "starbucks", name: "Starbucks, Florida Blvd", addr: "8871 Florida Blvd", lat: 30.453567, lng: -91.093003},
+  {type: "starbucks", name: "Starbucks, Downtown", addr: "260 Third St", lat: 30.44889, lng: -91.188156},
+  {type: "starbucks", name: "Starbucks, College Dr", addr: "3009 College Dr", lat: 30.420045, lng: -91.140886},
+  {type: "starbucks", name: "Starbucks, Bluebonnet", addr: "7777 Bluebonnet Blvd", lat: 30.37987, lng: -91.097301},
+  {type: "starbucks", name: "Starbucks, S Sherwood Forest", addr: "3888 S Sherwood Forest Blvd", lat: 30.417705, lng: -91.051675},
+  {type: "starbucks", name: "Starbucks, Siegen Ln", addr: "8865 Siegen Ln", lat: 30.369274, lng: -91.073803},
+  {type: "starbucks", name: "Starbucks, Corporate Blvd", addr: "7211 Corporate Blvd", lat: 30.426073, lng: -91.121364},
+  {type: "starbucks", name: "Starbucks, Sullivan Rd", addr: "9850 Sullivan Rd", lat: 30.538734, lng: -91.028365},
+  {type: "starbucks", name: "Starbucks, Nicholson Dr", addr: "3642 Nicholson Dr", lat: 30.414651, lng: -91.187397},
+  {type: "ccs", name: "CC's Coffee House, Jefferson Hwy", addr: "7960 Jefferson Hwy", lat: 30.425241, lng: -91.105578},
+  {type: "ccs", name: "CC's Coffee House, Airline Hwy", addr: "10330 Airline Hwy", lat: 30.413206, lng: -91.067637},
+  {type: "ccs", name: "CC's Coffee House, Siegen Ln", addr: "6971 Siegen Ln", lat: 30.386288, lng: -91.063566},
+  {type: "ccs", name: "CC's Coffee House, Perkins & Bluebonnet", addr: "9757 Perkins Rd", lat: 30.379042, lng: -91.097422},
+  {type: "ccs", name: "CC's Coffee House, Perkins Rd", addr: "4161 Perkins Rd", lat: 30.418319, lng: -91.147205},
+  {type: "ccs", name: "CC's Coffee House, Denham Springs", addr: "2200 S Range Ave, Denham Springs", lat: 30.456669, lng: -90.956404}
 ];
+const ZIP_POINTS = {"70802":[30.4444,-91.1774],"70757":[30.4894,-91.5195],"70740":[30.3229,-91.4434],"70776":[30.2643,-91.0954],"70780":[30.2987,-91.1853],"70752":[30.5867,-91.4066],"70769":[30.3074,-90.9406],"70820":[30.365,-91.2041],"70809":[30.394,-91.071],"70814":[30.4852,-91.068],"70801":[30.4497,-91.186],"70818":[30.5425,-91.0499],"70817":[30.3751,-90.9804],"70836":[30.3912,-91.0903],"70764":[30.2169,-91.2828],"70719":[30.3774,-91.2982],"70739":[30.6011,-90.9653],"70714":[30.5872,-91.1276],"70788":[30.1322,-91.1778],"70721":[30.2237,-91.0843],"70783":[30.6855,-91.4038],"70736":[30.6322,-91.3384],"70767":[30.4811,-91.3307],"70737":[30.2224,-90.9222],"70807":[30.5437,-91.2197],"70808":[30.4041,-91.1391],"70770":[30.6438,-90.9969],"70785":[30.5571,-90.8192],"70706":[30.6072,-90.9074],"70733":[30.2997,-90.8127],"70762":[30.5783,-91.4647],"70806":[30.4488,-91.1248],"70810":[30.3324,-91.0915],"70815":[30.4555,-91.0663],"70805":[30.489,-91.1583],"70777":[30.7402,-91.0786],"70803":[30.4143,-91.1777],"70772":[30.437,-91.4687],"70726":[30.4256,-90.8861],"70755":[30.5933,-91.53],"70773":[30.6112,-91.3619],"70760":[30.7065,-91.4507],"70346":[30.1537,-91.0032],"70811":[30.5377,-91.1347],"70812":[30.5007,-91.1104],"70749":[30.6502,-91.3945],"70734":[30.2066,-90.997],"70816":[30.4318,-91.022],"70819":[30.4725,-91.0095],"70791":[30.652,-91.1544],"70729":[30.5877,-91.3449],"70710":[30.3529,-91.2622]}; // Census ZIP centers within 25 miles of Baton Rouge
+const BR_CENTER = [30.4515, -91.1871]; // downtown Baton Rouge
 const MEETUP_TIMES = "Meetups run at set times: 12 PM, 3 PM and 6 PM, Monday to Saturday. Pick your time on the next screen.";
 const MEETUP_RADIUS = 15; // miles from Baton Rouge we drive for a meetup; farther sellers mail it in
 const TEXT_TO = "2253275717"; // leads text this number
@@ -1334,7 +1374,7 @@ $("#lockForm").addEventListener("submit", e => {
   const name = $("#f-name"), ph = $("#f-phone"); let ok = true;
   [name, ph].forEach(i => { const bad = !i.value.trim() || (i === ph && i.value.replace(/\D/g, "").length < 10); i.style.borderColor = bad ? "var(--bad)" : ""; if (bad) ok = false; });
   if (!ok) { (name.value.trim() ? ph : name).focus(); return; }
-  if (!$("#f-meet").value.startsWith("Mail") && !$("#f-spot").value) { $("#spotList").classList.add("need"); $("#spotList button")?.focus(); $("#spotTimes").textContent = "Pick a meetup spot, or choose Mail in."; return; }
+  if (!$("#f-meet").value.startsWith("Mail") && !$("#f-spot").value) { $("#spotList").classList.add("need"); $("#spotMsg").textContent = "Enter your ZIP to find a meetup spot near you, or choose Mail in."; $("#f-zip").focus(); return; }
   const ref = "CFP-" + Math.floor(1000 + Math.random() * 9000), v = estimate();
   $("#ref").textContent = ref;
   const firstName = name.value.trim().split(/\s+/)[0];
@@ -1361,27 +1401,55 @@ $("#bookBtn").addEventListener("click", () => track("book", "Schedule", estimate
 $("#smsBtn").addEventListener("click", () => track("text", "Contact", estimate() || 0));
 $("#pausedBack").addEventListener("click", hidePaused);
 $("#toLock").addEventListener("click", () => go(10));
-/* Meetup spots: shown only for meetups. "Farther than 15 miles" switches the seller to mail-in. */
-function renderSpots() {
-  const box = $("#spotList"); box.innerHTML = "";
-  const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); $("#f-spot").value = val; box.classList.remove("need"); };
-  MEETUP_SPOTS.forEach(sp => {
+/* Meetup spots: the seller gives a ZIP or their location, we list the closest spots.
+   Farther than MEETUP_RADIUS miles from Baton Rouge: mail-in instead. */
+const miles = (a, b) => { const r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]), dLng = r(b[1] - a[1]); const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLng / 2) ** 2; return 7917.6 * Math.asin(Math.sqrt(h)); };
+const SPOT_KIND = { police: "Police lot", library: "Library", starbucks: "Starbucks", ccs: "CC's Coffee" };
+function renderSpots(from) {
+  const box = $("#spotList"); box.innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
+  const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); $("#f-spot").value = val; box.classList.remove("need"); $("#spotTimes").textContent = MEETUP_TIMES; };
+  let list = MEETUP_SPOTS.map(sp => ({ ...sp, d: from ? miles(from, [sp.lat, sp.lng]) : null }));
+  if (from) list = list.sort((x, y) => x.d - y.d).slice(0, 4);
+  list.forEach(sp => {
     const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
-    b.innerHTML = `<b></b><small></small>`; b.querySelector("b").textContent = sp.name; b.querySelector("small").textContent = sp.where;
-    b.addEventListener("click", () => { pick(b, `${sp.name} (${sp.where})`); $("#spotTimes").textContent = MEETUP_TIMES; });
+    b.innerHTML = `<b></b><small></small>`; b.querySelector("b").textContent = sp.name;
+    b.querySelector("small").textContent = `${SPOT_KIND[sp.type]} · ${sp.addr}${sp.note ? " · " + sp.note : ""}`;
+    if (sp.d != null) { const m = document.createElement("span"); m.className = "mi"; m.textContent = `${sp.d < 1 ? sp.d.toFixed(1) : Math.round(sp.d * 10) / 10} mi`; b.querySelector("b").appendChild(m); }
+    b.addEventListener("click", () => pick(b, `${sp.name} (${sp.addr})`));
     box.appendChild(b);
   });
   const far = document.createElement("button"); far.type = "button"; far.className = "far";
-  far.innerHTML = `<b>I'm more than ${MEETUP_RADIUS} miles from Baton Rouge</b><small>No problem. Mail it in from anywhere in the US.</small>`;
+  far.innerHTML = `<b>None of these work for me</b><small>Mail it in from anywhere in the US instead.</small>`;
   far.addEventListener("click", () => document.querySelector('[data-for="f-meet"] button[data-val^="Mail"]').click());
   box.appendChild(far);
 }
+function placeSeller(pt, label) {
+  const away = miles(BR_CENTER, pt);
+  if (away > MEETUP_RADIUS) {
+    $("#spotList").innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
+    $("#spotMsg").textContent = `${label === "you" ? "You are" : label + " is"} about ${Math.round(away)} miles from Baton Rouge, outside our ${MEETUP_RADIUS}-mile meetup area. You can still sell: choose Mail in above.`;
+    return;
+  }
+  $("#spotMsg").textContent = `Closest spots to ${label}:`;
+  renderSpots(pt);
+}
+$("#f-zip").addEventListener("input", e => {
+  const z = e.target.value.replace(/\D/g, "").slice(0, 5); e.target.value = z;
+  if (z.length < 5) return;
+  if (ZIP_POINTS[z]) placeSeller(ZIP_POINTS[z], z);
+  else if (/^70[78]/.test(z)) { $("#spotMsg").textContent = "We couldn't place that ZIP. Pick any spot below, or choose Mail in."; renderSpots(); }
+  else { $("#spotList").innerHTML = ""; $("#f-spot").value = ""; $("#spotMsg").textContent = `${z} is outside our ${MEETUP_RADIUS}-mile meetup area around Baton Rouge. You can still sell: choose Mail in above.`; }
+});
+$("#geoBtn").addEventListener("click", () => {
+  if (!navigator.geolocation) { $("#spotMsg").textContent = "Location isn't available here. Enter your ZIP instead."; return; }
+  $("#spotMsg").textContent = "Finding spots near you…";
+  navigator.geolocation.getCurrentPosition(p => placeSeller([p.coords.latitude, p.coords.longitude], "you"), () => { $("#spotMsg").textContent = "We couldn't get your location. Enter your ZIP instead."; }, { timeout: 10000, maximumAge: 600000 });
+});
 function syncMeet() {
   const mail = $("#f-meet").value.startsWith("Mail");
   $("#spotWrap").hidden = mail;
   if (mail) { $("#f-spot").value = ""; $("#spotList").querySelectorAll("button").forEach(x => x.classList.remove("on")); $("#spotTimes").textContent = ""; }
 }
-renderSpots();
 document.querySelector('[data-for="f-meet"]').addEventListener("click", () => setTimeout(syncMeet));
 /* Logo: back to the front page and a fresh quote */
 document.querySelector(".nav .brand").addEventListener("click", () => { setTimeout(() => { startOver(); window.scrollTo({ top: 0 }); }); });
