@@ -9,6 +9,8 @@ Checks:
   progression  the number shown never goes up as the seller answers (series -> model -> storage -> ... -> blacklist)
   labels       each model's "Up to" label equals the best quote that model can reach
   sheet        no worse answer pays more than a better one in prices.js (grade, lock, storage)
+  att-zero     AT&T $0 models never quote a carrier-locked phone above the AT&T buy price
+  parts        aftermarket screens quote at Grade D; battery under 80% never pays more than the clean quote
 */
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
@@ -55,8 +57,8 @@ for (const k of ["iphone", "samsung", "ipad"]) {
     if ((best || 0) !== (shown || 0)) add("labels", `${m}: label $${best}, first number shown $${shown}`);
     // every answer path
     for (let st = 0; st < d.st.length; st++) for (const usage of [0, 1, 2]) for (const cond of usage === 2 ? [0, 1, 2] : [undefined])
-      for (const damage of usage === 2 ? [0, 1, 2, 3, 4, 5] : [undefined]) for (const lock of [0, 1, 2, 3]) for (const black of [0, 1, 2]) {
-        const a = { storage: st, usage, cond, damage, lock, black }, v = quote(k, m, a); quotes++;
+      for (const damage of usage === 2 ? [0, 1, 2, 3, 4, 5] : [undefined]) for (const parts of usage === 2 ? [0, 1, 2, 3] : [undefined]) for (const lock of [0, 1, 2, 3]) for (const black of [0, 1, 2]) {
+        const a = { storage: st, usage, cond, damage, parts, lock, black }, v = quote(k, m, a); quotes++;
         // the buyer price for exactly these answers
         const row = d.P[d.st[st]], lk = lock === 0 ? "U" : "L";
         let g = row[lk] || (lk === "L" && row.U ? Object.fromEntries(Object.entries(row.U).map(([x, p]) => [x, p * LOCKED_FALLBACK])) : null);
@@ -66,6 +68,12 @@ for (const k of ["iphone", "samsung", "ipad"]) {
         if (damage === 2 || damage === 3) { if (d.back) ded += d.back; else grade = worse(grade, "C"); }
         if (damage === 4) grade = worse(grade, "D");
         if (damage === 5) grade = "DOA";
+        if (parts === 1 || parts === 3) grade = worse(grade, "D");
+        if (parts === 2 || parts === 3) {
+          const batt = lk === "L" ? (d.batt_l ?? d.batt_u) : d.batt_u;
+          if (batt) ded += batt;
+          else grade = worse(grade, "BC");
+        }
         let buyer = g?.[grade];
         if (buyer == null && grade === "S") buyer = g?.O ?? g?.A;
         if (buyer == null && grade === "O") buyer = g?.A;
@@ -87,11 +95,11 @@ for (const k of ["iphone", "samsung", "ipad"]) {
         }
       }
     // progression, as the seller answers in order
-    for (let st = 0; st < d.st.length; st++) for (const u of [0, 1, 2]) for (const c of u === 2 ? [0, 1, 2] : [null]) for (const dm of u === 2 ? [0, 1, 2, 3, 4, 5] : [null]) for (const l of [0, 1, 2, 3]) for (const bl of [0, 1, 2]) {
+    for (let st = 0; st < d.st.length; st++) for (const u of [0, 1, 2]) for (const c of u === 2 ? [0, 1, 2] : [null]) for (const dm of u === 2 ? [0, 1, 2, 3, 4, 5] : [null]) for (const pt of u === 2 ? [0, 1, 2, 3] : [null]) for (const l of [0, 1, 2, 3]) for (const bl of [0, 1, 2]) {
       const s = {}, seq = [["series", fam[familyOf(k, m)]], ["model", best], ["picked", est(k, m, s)]];
       if (d.st.length > 1) { s.storage = st; seq.push(["storage", est(k, m, s)]); } else s.storage = 0;
       s.usage = u; seq.push(["new/used", est(k, m, s)]);
-      if (c != null) { s.cond = c; seq.push(["wear", est(k, m, s)]); s.damage = dm; seq.push(["damage", est(k, m, s)]); }
+      if (c != null) { s.cond = c; seq.push(["wear", est(k, m, s)]); s.damage = dm; seq.push(["damage", est(k, m, s)]); s.parts = pt; seq.push(["parts", est(k, m, s)]); }
       s.lock = l; seq.push(["lock", est(k, m, s)]); s.black = bl; seq.push(["blacklist", est(k, m, s)]);
       let prev = Infinity, pn = "";
       for (const [n, v] of seq) { if (v != null && v > prev) { add("progression", `${m} ${JSON.stringify(s)}: ${n} $${v} > ${pn} $${prev}`); break; } if (v != null) { prev = v; pn = n; } }
@@ -99,8 +107,31 @@ for (const k of ["iphone", "samsung", "ipad"]) {
   }
 }
 
+// AT&T $0 at Device Buyers: a carrier-locked quote must not beat the AT&T-safe locked price already stored in prices.js
+for (const m of Object.keys(PRICES.iphone || {})) {
+  const d = PRICES.iphone[m];
+  if (!d.att_zero) continue;
+  d.st.forEach((st, si) => {
+    const locked = quote("iphone", m, { storage: si, usage: 2, cond: 0, damage: 0, parts: 0, lock: 1, black: 0 });
+    const unlocked = quote("iphone", m, { storage: si, usage: 2, cond: 0, damage: 0, parts: 0, lock: 0, black: 0 });
+    if (locked != null && unlocked != null && locked > unlocked) add("att-zero", `${m} ${st}: locked $${locked} > unlocked $${unlocked}`);
+    if (locked != null && !d.P[st].L) add("att-zero", `${m} ${st}: locked quote $${locked} but no safe locked price`);
+  });
+}
+// Aftermarket / battery answers must not raise the offer
+for (const m of ["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 13"]) {
+  if (!PRICES.iphone[m]) continue;
+  const clean = quote("iphone", m, { storage: 0, usage: 2, cond: 0, damage: 0, parts: 0, lock: 0, black: 0 });
+  const am = quote("iphone", m, { storage: 0, usage: 2, cond: 0, damage: 0, parts: 1, lock: 0, black: 0 });
+  const bat = quote("iphone", m, { storage: 0, usage: 2, cond: 0, damage: 0, parts: 2, lock: 0, black: 0 });
+  if (am != null && clean != null && am > clean) add("parts", `${m}: aftermarket $${am} > clean $${clean}`);
+  if (bat != null && clean != null && bat > clean) add("parts", `${m}: weak battery $${bat} > clean $${clean}`);
+}
+if (!/Your price is locked\."/.test(html) || /Your price is locked, you/.test(html)) add("copy", "blank-name confirmation copy is wrong");
+if (!html.includes("id=\"partsOpts\"")) add("copy", "parts and battery step is missing");
+
 const names = Object.keys(problems);
 console.log(`Audited ${quotes.toLocaleString()} quotes across ${Object.values(PRICES).filter(x => typeof x === "object").length} price tables (prices updated ${PRICES.updated}).`);
-if (!names.length) { console.log("All checks passed: margin, over-buyer, progression, labels, sheet."); process.exit(0); }
+if (!names.length) { console.log("All checks passed: margin, over-buyer, progression, labels, sheet, att-zero, parts, copy."); process.exit(0); }
 for (const n of names) { console.log(`\n${n}: ${problems[n].length} problem(s)`); console.log(problems[n].slice(0, 15).map(x => "  " + x).join("\n")); }
 process.exit(1);

@@ -696,9 +696,14 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
               <p class="hint">Pick the biggest issue. Damaged phones still get paid.</p>
               <div class="opts" id="damageOpts"></div>
             </div>
+            <div class="step" data-step="11">
+              <h3>Any replaced parts or weak battery?</h3>
+              <p class="hint">Buyers grade an aftermarket screen as a bad LCD, and they deduct for a battery under 80%.</p>
+              <div class="opts" id="partsOpts"></div>
+            </div>
             <div class="step" data-step="7">
               <h3>Is it paid off and unlocked?</h3>
-              <p class="hint">An accurate answer keeps your offer the same when we meet.</p>
+              <p class="hint">An accurate answer keeps your offer the same when we meet. Carrier-locked offers use the lowest price a buyer pays for that lock, including AT&amp;T.</p>
               <div class="opts" id="lockOpts"></div>
             </div>
             <div class="step" data-step="8">
@@ -931,7 +936,7 @@ const USAGE_OPTS = [
 const COND_OPTS = [
   { b: "Like new", s: "No visible scratches", tag: ["Best", "g"], c: "Like new" },
   { b: "Good", s: "Light scratches or wear", c: "Good" },
-  { b: "Fair", s: "Heavy scratches, dents or a weak battery", c: "Fair" }
+  { b: "Fair", s: "Heavy scratches or dents", c: "Fair" }
 ];
 const DAMAGE_OPTS = [
   { b: "No damage", s: "Everything works, no cracks", tag: ["Best", "g"], c: "No damage" },
@@ -940,6 +945,12 @@ const DAMAGE_OPTS = [
   { b: "Screen and back cracked", s: "Still turns on", c: "Cracked front & back" },
   { b: "Something doesn't work", s: "Face ID, camera, speaker, buttons or charging", c: "Has an issue" },
   { b: "Won't turn on", s: "Water damage, dead, or other major issues", tag: ["Parts", "b"], c: "Won't turn on" }
+];
+const PARTS_OPTS = [
+  { b: "Original parts, battery 80% or better", s: "No unknown-part or battery service message", tag: ["Best", "g"], c: "Original parts" },
+  { b: "Screen or another part was replaced", s: "Aftermarket or unknown screen / parts message", c: "Replaced parts" },
+  { b: "Battery under 80% or Service", s: "Battery health below 80%, or a Service message", c: "Weak battery" },
+  { b: "Both replaced parts and a weak battery", s: "Aftermarket screen and battery under 80%", c: "Parts and battery" }
 ];
 const BLACK_OPTS = [
   { b: "No, it's clean", s: "Works on a carrier network", tag: ["Top price", "g"], c: "Clean IMEI" },
@@ -1036,9 +1047,9 @@ const ICONS = {
   lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   unlock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>'
 };
-const STEP_NAMES = { 1: "Series", 2: "Model", 3: "Storage", 4: "New or used", 5: "Condition", 6: "Damage", 7: "Lock status", 8: "Blacklist", 9: "Your offer", 10: "Your details" };
-const ANSWERS = { usage: USAGE_OPTS, cond: COND_OPTS, damage: DAMAGE_OPTS, lock: LOCK_OPTS, black: BLACK_OPTS };
-const BLANK = { family: null, model: null, storage: null, usage: null, cond: null, damage: null, lock: null, black: null };
+const STEP_NAMES = { 1: "Series", 2: "Model", 3: "Storage", 4: "New or used", 5: "Condition", 6: "Damage", 11: "Parts and battery", 7: "Lock status", 8: "Blacklist", 9: "Your offer", 10: "Your details" };
+const ANSWERS = { usage: USAGE_OPTS, cond: COND_OPTS, damage: DAMAGE_OPTS, parts: PARTS_OPTS, lock: LOCK_OPTS, black: BLACK_OPTS };
+const BLANK = { family: null, model: null, storage: null, usage: null, cond: null, damage: null, parts: null, lock: null, black: null };
 const state = { step: 0, brand: null, ...BLANK };
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1206,13 +1217,13 @@ function renderModels() {
 }
 function renderList(boxSel, items, key) {
   const box = $(boxSel); box.innerHTML = "";
-  items.forEach((it, i) => box.appendChild(optButton(typeof it === "string" ? { b: it } : it, state[key] === i, () => { state[key] = i; if (key === "usage" && i !== 2) state.cond = state.damage = null; updateStage(); setTimeout(next, 200); })));
+  items.forEach((it, i) => box.appendChild(optButton(typeof it === "string" ? { b: it } : it, state[key] === i, () => { state[key] = i; if (key === "usage" && i !== 2) state.cond = state.damage = state.parts = null; updateStage(); setTimeout(next, 200); })));
 }
 /* Which steps apply: single-model series skip the model list; new devices skip wear and damage */
 function flow() {
   const f = state.family && families().find(x => x.name === state.family), used = state.usage == null || state.usage === 2;
   const noStorage = state.model && storagesFor()[0] === "*";
-  return [1, f && f.models.length === 1 ? 0 : 2, noStorage ? 0 : 3, 4, used ? 5 : 0, used ? 6 : 0, 7, 8, 9, 10].filter(Boolean);
+  return [1, f && f.models.length === 1 ? 0 : 2, noStorage ? 0 : 3, 4, used ? 5 : 0, used ? 6 : 0, used ? 11 : 0, 7, 8, 9, 10].filter(Boolean);
 }
 function next() { const fl = flow(); go(fl[fl.indexOf(state.step) + 1] || 9); }
 const GRADES = ["S", "O", "A", "B", "BC", "C", "D", "DOA"]; // sealed, open, A, B, B-/C+, C, D, dead
@@ -1231,7 +1242,7 @@ function quote(brand, model, a, m = MARGIN) {
   }
   if (a.lock === 3) { // iCloud / account locked: flat offer for undamaged iPhones, everything else gets a text offer
     const n = +(model.match(/^iPhone (\d+)/) || [])[1], ic = PRICES.icloud?.[model];
-    if (brand !== "iphone" || !n || /e$/.test(model) || a.cond === 2 || (a.damage ?? 0) > 0 || a.black === 2) return null;
+    if (brand !== "iphone" || !n || /e$/.test(model) || a.cond === 2 || (a.damage ?? 0) > 0 || (a.parts ?? 0) > 0 || a.black === 2) return null;
     const flat = ICLOUD_FLAT[Math.min(n, 16)];
     return flat && ic && ic.AB - flat >= 20 ? flat : null; // never offer more than Device Buyers pays minus $20
   }
@@ -1240,6 +1251,12 @@ function quote(brand, model, a, m = MARGIN) {
   if (backCracked && a.lock !== 3) { if (d.back) deds += d.back; else grade = worse(grade, "C"); }
   if (a.damage === 4) grade = worse(grade, "D");
   if (a.damage === 5) grade = "DOA";
+  if (a.parts === 1 || a.parts === 3) grade = worse(grade, "D"); // Device Buyers / BestDeal / Mercury: aftermarket screen = Grade D
+  if (a.parts === 2 || a.parts === 3) {
+    const batt = lockKey === "L" ? (d.batt_l ?? d.batt_u) : d.batt_u;
+    if (batt) deds += batt;
+    else grade = worse(grade, "BC"); // sheet says ASK: quote no better than Fair
+  }
   let p = g[grade];
   if (p == null && grade === "S") p = g.O ?? g.A;
   if (p == null && grade === "O") p = g.A;
@@ -1248,6 +1265,10 @@ function quote(brand, model, a, m = MARGIN) {
   if (a.lock === 2) { p *= FINANCED_FACTOR; std = std && std * FINANCED_FACTOR; }
   const margin = Math.min(m.max, Math.max(minMargin, (p - deds) * m.pct)); // a share of what the buyer pays for this exact phone
   const v = Math.floor((p - deds - margin) / 5) * 5;
+  if (a.black === 2) { // blacklisted phones use Device Buyers only, and never beat the clean unlocked offer
+    const clean = quote(brand, model, { ...a, black: 0 }, m);
+    if (clean != null && v > clean) return clean >= MIN_OFFER ? clean : null;
+  }
   return v >= MIN_OFFER ? v : null;
 }
 /* Highest offer a model can get, for the "Up to" labels */
@@ -1282,6 +1303,7 @@ function go(n) {
   if (n === 4) renderList("#usageOpts", USAGE_OPTS, "usage");
   if (n === 5) renderList("#condOpts", COND_OPTS, "cond");
   if (n === 6) renderList("#damageOpts", DAMAGE_OPTS, "damage");
+  if (n === 11) renderList("#partsOpts", PARTS_OPTS, "parts");
   if (n === 7) renderList("#lockOpts", LOCK_OPTS, "lock");
   if (n === 8) renderList("#blackOpts", BLACK_OPTS, "black");
   if (n === 9) showOffer();
