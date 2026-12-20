@@ -1,315 +1,319 @@
-"""Build prices.js from the weekly buyer price sheets.
+"""Build prices.js from the five buyer workbooks.
 
-Usage: python3 tools/build_prices.py <device-buyers.txt> <bestdealphones.txt> [out=prices.js]
+Usage:
+  python3 tools/build_prices.py --db DB.xlsx --bdp BDP.xlsx --mercury MERCURY.xlsx --kno3 KNO3.xlsx --cfgr CFGR.xlsx [prices.js]
 
-Inputs are the sheet text dumps (Google Drive "contentSnippet" of each sheet).
-For every model / storage / lock / grade it keeps the HIGHER of the two buyers.
-For add-on deductions (cracked back, lens) it keeps the LARGER of the two, so offers stay safe.
+For every model / storage / lock / grade:
+  - $0, ASK, SOON, NOT BUYING and blank cells are ignored
+  - Device Buyers (PROVEN) is the trust anchor
+  - an UNPROVEN price can set or raise the buy price only when it is close to
+    Device Buyers, or corroborated by a second buyer
+  - Cash for iPhones GR is ingested, then dropped wherever it is a stale outlier
+  - carrier-locked quotes use the lower of generic locked and AT&T prices when
+    AT&T is listed, because the site does not ask which carrier
+  - cracked-back / lens deductions keep the larger buyer deduction
 """
-import json, re, sys
+from __future__ import annotations
+
+import argparse, json, os, sys
 from datetime import date
 
-GRADES = ["S", "O", "A", "B", "BC", "C", "D", "DOA"]  # sealed, open, A, B, B-/C+, C, D, DOA
-DB_ONLY = {}  # Device Buyers unlocked iPhone prices: the only buyer that takes blacklisted phones
-TOO_OLD = {"iPhone 8", "iPhone 8 Plus", "iPhone X"}  # we buy iPhone XR and newer
-ATT_ZERO = set()  # (model, storage) where Device Buyers pays $0 for AT&T-locked phones
+sys.path.insert(0, os.path.dirname(__file__))
+from parse_buyers import BUYERS, GRADES, load_all
 
-def money(x):
-    x = x.strip().replace("$", "").replace(",", "")
-    return int(float(x)) if re.fullmatch(r"\d+(\.\d+)?", x) and float(x) > 0 else None
+TOO_OLD = {"iPhone 8", "iPhone 8 Plus", "iPhone X"}
+BDP_PAYPAL_HAIRCUT = 0.029  # BestDeal PayPal-upfront fee, applied when BDP alone sets the price
 
-def sections(path):
-    out, cur = {}, None
-    for line in open(path, encoding="utf-8").read().split("\n"):
-        if line.startswith("# "):
-            cur = line[2:].strip().replace("\\", ""); out[cur] = []
-        elif cur is not None:
-            out[cur].append(line.rstrip())
-    return out
 
-def split_money(s):
-    """Split '$1,005,$970,ask,$0' into cells, keeping thousands separators inside a value."""
-    return [c.strip() for c in re.split(r",(?=\s*(?:\$|[A-Za-z]|-|$))", s)]
+def close_enough(a, b, pct=0.12, floor=40):
+    if a is None or b is None:
+        return False
+    return abs(a - b) <= max(floor, pct * max(a, b))
 
-def put(table, model, storage, lock, grade, price):
-    if price is None: return
-    slot = table.setdefault(model, {"st": [], "P": {}, "back": None, "lens": None})
-    if storage not in slot["st"]: slot["st"].append(storage)
-    g = slot["P"].setdefault(storage, {}).setdefault(lock, {})
-    if price > g.get(grade, 0): g[grade] = price
 
-def ded(table, model, key, val):
-    if val is None: return
-    slot = table.setdefault(model, {"st": [], "P": {}, "back": None, "lens": None})
-    slot[key] = max(slot[key] or 0, val)
+def pick_price(offers, proven_key="db"):
+    """offers: {buyer: price}. Return (price, winner, rejected)."""
+    offers = {b: p for b, p in offers.items() if p}
+    if not offers:
+        return None, None, []
+    rejected = []
+    proven = offers.get(proven_key)
+    trusted = {}
+    if proven:
+        trusted[proven_key] = proven
+    unproven = {b: p for b, p in offers.items() if b != proven_key}
+    buyers = list(unproven)
+    for b, p in unproven.items():
+        corroborated = any(o != b and close_enough(p, unproven[o], 0.10, 30) for o in unproven)
+        if proven:
+            if close_enough(p, proven, 0.12, 40) or (corroborated and p <= proven * 1.20):
+                trusted[b] = p
+            else:
+                rejected.append((b, p, "outlier vs Device Buyers"))
+        elif corroborated:
+            trusted[b] = p
+        else:
+            # Device Buyers no longer lists this cell. Keep the lowest unproven
+            # price so a single sheet cannot inflate the quote.
+            trusted[b] = p
+            rejected.append((b, p, "kept lowest unproven price; Device Buyers silent"))
+    # Cash for iPhones GR is a stale template: never let it raise a price.
+    if "cfgr" in trusted and proven and trusted["cfgr"] > proven:
+        rejected.append(("cfgr", trusted["cfgr"], "stale sheet cannot raise Device Buyers"))
+        trusted.pop("cfgr")
+    if "cfgr" in trusted and not proven:
+        rejected.append(("cfgr", trusted["cfgr"], "stale sheet cannot set a price alone"))
+        trusted.pop("cfgr")
+    if not trusted:
+        return None, None, rejected
+    if proven:
+        winner = max(trusted, key=lambda b: trusted[b])
+        price = trusted[winner]
+    else:
+        winner = min(trusted, key=lambda b: trusted[b])
+        price = trusted[winner]
+    if winner == "bdp":
+        price = int(price * (1 - BDP_PAYPAL_HAIRCUT))
+    return price, winner, rejected
 
-# ---------- iPhone names ----------
-def iphone_name(raw):
-    s = raw.upper().replace("IPHONE", "").strip()
-    s = re.sub(r"\s+", " ", s)
-    if re.search(r"SE \(?(3RD|3)", s): return "iPhone SE (3rd gen)"
-    if re.search(r"SE \(?(2020|2ND|2)\b", s) or s == "SE 2": return "iPhone SE (2nd gen)"
-    s = s.title().replace("Xs", "XS").replace("Xr", "XR").replace("17E", "17e").replace("16E", "16e")
-    return "iPhone " + s
-
-def storage_norm(s):
-    m = re.search(r"(\d+)\s*(GB|G|TB|T)\b", s, re.I)
-    if not m: return None
-    return m.group(1) + ("TB" if m.group(2).upper().startswith("T") else "GB")
-
-def parse_db_iphones(secs, T):
-    cols = ["S", "O", None, "A", "B", "BC", "C", "D", "DOA"]  # HSO column skipped
-    pending = {}
-    for line in secs.get("iPhones", []):
-        m = re.match(r"Cracked Back = \$(\d+) off / Cracked Lens = \$(\d+)", line)
-        if m: pending = {"back": int(m.group(1)), "lens": int(m.group(2))}; continue
-        m = re.match(r"^((?:iPhone )?(?:\d+|XS Max|XS|XR|SE)[^,]*?)\s+(\d+\s*(?:GB|TB))\s+AT&T Locked,(.*)$", line)
-        if m:  # the site doesn't ask which carrier, so an AT&T phone must not get Device Buyers' locked price
-            if not any(money(c) for c in split_money(m.group(3))): ATT_ZERO.add((iphone_name(m.group(1)), storage_norm(m.group(2))))
-            continue
-        m = re.match(r"^((?:iPhone )?(?:\d+|XS Max|XS|XR|SE)[^,]*?)\s+(\d+\s*(?:GB|TB))\s+(Unlocked|Carrier Locked),(.*)$", line)
-        if not m: continue
-        model = iphone_name(m.group(1)); st = storage_norm(m.group(2)); lock = "U" if m.group(3) == "Unlocked" else "L"
-        if pending:
-            for k, v in pending.items(): ded(T, model, k, v)
-            pending = {}
-        cells = split_money(m.group(4))
-        for c, g in zip(cells, cols):
-            if g:
-                put(T, model, st, lock, g, money(c))
-                if lock == "U" and DB_ONLY is not None: put(DB_ONLY, model, st, "U", g, money(c))
-
-def parse_bdp_iphones(secs, T):
-    cur, lock, grades = None, "U", ["A", "B", "C", "D", "DOA"]
-    for line in secs.get("-USED iPhone-", []):
-        m = re.match(r"USED IPHONE ([^,]+),", line)
-        if m:
-            cur = None if "DUO" in m.group(1) else iphone_name(m.group(1)); lock = None; continue
-        if not cur: continue
-        mb = re.search(r"Crack Back -\s?\$?(\d+)", line); ml = re.search(r"Crack Cam lens -\s?\$?(\d+)", line)
-        if mb and (lock in (None, "U")): ded(T, cur, "back", int(mb.group(1)))
-        if ml and (lock in (None, "U")): ded(T, cur, "lens", int(ml.group(1)))
-        if re.match(r"^(?:[^,]*,)?[^,]+,HSO / SWAP", line):  # header row; the xlsx export keeps an empty first cell
-            lock = "U" if lock is None else "L"
-            # locked tables add a B- column (between B and C); unlocked ones leave it blank
-            grades = ["A", "B", "BC", "C", "D", "DOA"] if re.search(r",B-,", line) else ["A", "B", "C", "D", "DOA"]
-            continue
-        cells = [c.strip() for c in line.split(",")]
-        i = next((k for k, c in enumerate(cells) if re.fullmatch(r"\d+(GB|TB)", c)), None)
-        if i is None or lock is None: continue
-        st = cells[i]; vals = split_money(",".join(cells[i + 1:]))
-        for v, g in zip(vals, grades):
-            put(T, cur, st, lock, g, money(v))
-    cur, lock = None, "U"
-    for line in secs.get("-NEW iPhone-", []):
-        m = re.match(r"NEW IPHONE ([^,]+),", line)
-        if m: cur = None if "DUO" in m.group(1) else iphone_name(m.group(1)); lock = "U"; continue
-        if not cur: continue
-        if line.startswith("LOCK CARRIER"): lock = "L"
-        cells = [c.strip() for c in line.split(",")]
-        i = next((k for k, c in enumerate(cells) if re.fullmatch(r"\d+(GB|TB)", c)), None)
-        if i is None: continue
-        rest = re.sub(r",\s*\d+(GB|TB)\s*$", "", ",".join(cells[i + 1:]))  # rows repeat the storage at the end
-        vals = split_money(rest)
-        for v, g in zip(vals, ["S", "O"]): put(T, cur, cells[i], lock, g, money(v))
-
-def parse_db_icloud(secs):
-    out = {}
-    for line in secs.get("iCloud/Parts Only", []):
-        m = re.match(r"^((?:iPhone|IPhone|i)\s?[^,(]+?)\s*\(Cracked Back -\s?\$?(\d+)[^)]*\),(.*)$", line)
-        if not m or "Duo" in m.group(1): continue
-        name = m.group(1).replace("IPhone", "iPhone")
-        name = re.sub(r"^i(\d)", r"iPhone \1", name)
-        model = iphone_name(name); vals = split_money(m.group(3))
-        out[model] = {"back": int(m.group(2))}
-        for v, g in zip(vals, ["AB", "C", "D", "DOA"]):
-            p = money(v)
-            if p: out[model][g] = p
-    return out
-
-# ---------- Samsung ----------
-def sam_name(raw):
-    s = raw.upper().replace("GALAZY", "GALAXY").replace("GALAXY", "").strip()
-    s = s.replace("PLUS", "+").replace(" +", "+")
-    s = re.sub(r"^(FOLD|FLIP)", r"Z \1", s)
-    s = re.sub(r"(FOLD|FLIP)(\d)", r"\1 \2", s)  # "Fold8" and "Fold 8" are the same phone
-    s = re.sub(r"\s+", " ", s).strip()
-    s = s.title().replace("Fe", "FE").replace("S10E", "S10e")
-    return "Galaxy " + s
-
-def sam_ok(name):
-    m = re.search(r"(S|Note )(\d+)", name)
-    if "Fold" in name or "Flip" in name: return True
-    return bool(m) and int(m.group(2)) >= 10
-
-def row_cols(cols, vals):
-    """In the 8-column layout some rows skip the two NEW columns and list only A, B, B/C, Cracked, Bad LCD, DOA."""
-    vals = [v for v in vals if v]
-    return ["A", "B", "BC", "C", "D", "DOA"] if len(cols) == 8 and len(vals) == 6 else cols
-
-def parse_db_samsung(secs, T):
-    cols = ["S", "A", "B", "C", "D", "DOA"]; cur = None; back = None
-    for line in secs.get("Samsung", []):
-        if "NEW / Open" in line and "Bad LCD" in line:  # Dec 2026 layout: Sealed, Open, A, B, B/C, Cracked/Good LCD, Bad LCD, DOA
-            cols = ["S", "O", "A", "B", "BC", "C", "D", "DOA"]
-        mb = re.match(r"Cracked Back - \$(\d+) off", line)
-        if mb: back = int(mb.group(1))
-        m = re.match(r"^([^,]+),(Unlocked),(.*)$", line)
-        if m:
-            cur = sam_name(m.group(1))
-            if not sam_ok(cur): cur = None; continue
-            if back: ded(T, cur, "back", back)
-            back = None
-            vals = split_money(m.group(3))
-            for v, g in zip(vals, row_cols(cols, vals)): put(T, cur, "*", "U", g, money(v))
-            continue
-        if cur and re.match(r"^(Carrier Locked|AT&T|ATT|TM|SP|VZ|T-Mobile)[^,]*,", line):
-            vals = split_money(line.split(",", 1)[1])
-            for v, g in zip(vals, row_cols(cols, vals)):
-                p = money(v)
-                if p is None: continue
-                slot = T[cur]["P"].setdefault("*", {}).setdefault("L", {})
-                slot[g] = min(slot.get(g, p), p)  # carriers differ: keep the lowest, we don't ask which carrier
-                if "*" not in T[cur]["st"]: T[cur]["st"].append("*")
-        elif line and not line.startswith(("Cracked", "C/D", "DEDUCTION", "NEW", "Must", "NOT", "**")) and "," not in line:
-            cur = None
-
-def parse_bdp_samsung(secs, T):
-    cur = None
-    for line in secs.get("Samsung", []):
-        m = re.match(r"^((?:GALAXY |Z )[^,]+),NEW", line)  # some headers drop "GALAXY" (Z FOLD 6)
-        if m:
-            cur = sam_name(m.group(1)); cur = cur if sam_ok(cur) else None; continue
-        if not cur: continue
-        if line.startswith("UNLOCKED,"): lock, cols = "U", ["S", "A", "B", "BC", "C", "D"]
-        elif line.startswith("LOCK CARRIER,"): lock, cols = "L", ["S", "A", "B", "BC", "C", "D"]
-        else: continue
-        for v, g in zip(split_money(line.split(",", 1)[1]), cols): put(T, cur, "*", lock, g, money(v))
-
-# ---------- iPad ----------
-def ipad_key(raw):
-    s = raw.upper().replace('"', " ").replace("INCH", " ")
-    line = "Pro" if "PRO" in s and "A17" not in s else "Air" if "AIR" in s else "mini" if "MINI" in s else "iPad"
-    size = next((z for z in ["12.9", "13", "11", "10.5", "9.7"] if re.search(r"(?<![\d.])" + re.escape(z) + r"(?![\d])", s)), "")
-    chip = re.search(r"\b(M[2-5]|A16|A17)\b", s)
-    gen = re.search(r"\(?(\d+)(?:ST|ND|RD|TH)? GEN\)?|GEN (\d)|(?:AIR|MINI) (\d)\b|IPAD (\d+)(?:TH)?\b", s)
-    year = re.search(r"\b(2024|2025)\b", s)
-    c = chip.group(1) if chip else None
-    if line == "Air" and year: c = {"2024": "M2", "2025": "M3"}[year.group(1)]
-    if line == "Air" and c is None and re.search(r"AIR (7|8)\b", s): c = {"7": "M3", "8": "M4"}[re.search(r"AIR (7|8)\b", s).group(1)]
-    g = next((x for x in (gen.groups() if gen else []) if x), None)
-    if line == "iPad" and c == "A16": g = None
-    if line == "iPad" and size == "11" and c == "A16": size = ""
-    if line in ("Air", "iPad", "mini") and size in ("11", "13") and not c and line != "Air": size = ""
-    if line == "mini": size = ""
-    if line == "iPad" and g and int(g) == 11: g = None
-    name = {"Pro": "iPad Pro", "Air": "iPad Air", "mini": "iPad mini", "iPad": "iPad"}[line]
-    if size: name += f' {size}"'
-    if c: name += f" ({'A17 Pro' if c == 'A17' else c})"
-    elif g: name += f" ({g}{'st' if g == '1' else 'nd' if g == '2' else 'rd' if g == '3' else 'th'} gen)"
-    return name
-
-def ipad_ok(name):
-    if "mini" in name: m = re.search(r"\((\d)", name); return "A17" in name or (m and int(m.group(1)) >= 5)
-    if name.startswith("iPad (") and "A16" not in name: return int(re.search(r"\((\d+)", name).group(1)) >= 9
-    return not any(x in name for x in ['9.7"', '10.5"', '12.9" (1st', '12.9" (2nd'])
-
-def parse_db_ipads(secs, T):
-    cols = ["S", "O", "A", "B", "BC", "C", "D"]
-    for line in secs.get("iPads", []):
-        m = re.match(r"^([^,]*?)\s*(\d+\s*(?:GB|G|TB|T))\s+(WiFi|Wifi|WIfi|WIFI|Cellular|CELL|4G)[^,]*,(.*)$", line, re.I)
-        if not m or not re.search(r"wi", m.group(3), re.I): continue
-        name = ipad_key(m.group(1) if re.search(r"ipad|mini", m.group(1), re.I) else "iPad " + m.group(1))
-        if not ipad_ok(name): continue
-        for v, g in zip(split_money(m.group(4)), cols): put(T, name, storage_norm(m.group(2)), "U", g, money(v))
-
-def parse_bdp_ipads(secs, T):
-    cur = None
-    for line in secs.get("USED IPAD", []):
-        m = re.match(r"^(IPAD [^,]+),A,B,", line)
-        if m: cur = ipad_key(m.group(1)); cur = cur if ipad_ok(cur) else None; continue
-        m = re.match(r"^WIFI\s*-\s*(\d+\s*(?:GB|TB)),(.*)$", line)
-        if cur and m:
-            for v, g in zip(split_money(m.group(2)), ["A", "B", "BC", "C", "D", "DOA"]):
-                put(T, cur, storage_norm(m.group(1)), "U", g, money(v))
 
 def st_key(s):
-    if s == "*": return 0
-    n = int(re.match(r"\d+", s).group()); return n * (1024 if s.endswith("TB") else 1)
+    if s == "*":
+        return 0
+    n = int(s[:-2] if s.endswith(("GB", "TB")) else 0)
+    return n * (1024 if s.endswith("TB") else 1)
+
+
+def model_sort(name):
+    nums = [int(x) for x in __import__("re").findall(r"\d+", name)] or [0]
+    rank = 3 if "Ultra" in name or "Pro Max" in name or name.endswith("Duo") else 2 if "Pro" in name or "+" in name else 1
+    return (-nums[0], -rank, name)
+
+
+def merge_brand(books, brand):
+    models = set()
+    for book in books.values():
+        models.update(book[brand])
+    out, provenance, rejected = {}, {}, []
+    # Only the proven Device Buyers $0 AT&T rows can zero a locked quote.
+    att_zero = set(books["db"].get("att_zero") or [])
+    for model in models:
+        if brand == "iphone" and model in TOO_OLD:
+            continue
+        if brand == "ipad" and (model in {"iPad Pro", "iPad Air", "iPad"} or "8th" in model or "7th" in model and model.startswith("iPad (")):
+            continue
+        storages = []
+        for book in books.values():
+            for st in book[brand].get(model, {}).get("st", []):
+                if st not in storages:
+                    storages.append(st)
+        storages = sorted(storages, key=st_key)
+        P = {}
+        back = lens = None
+        batt_u = batt_l = None
+        batt_ask = False
+        for book in books.values():
+            d = book[brand].get(model)
+            if not d:
+                continue
+            if d.get("back"):
+                back = d["back"] if back is None else max(back, d["back"])
+            if d.get("lens"):
+                lens = d["lens"] if lens is None else max(lens, d["lens"])
+            if d.get("batt_u"):
+                batt_u = d["batt_u"] if batt_u is None else max(batt_u, d["batt_u"])
+            if d.get("batt_l"):
+                batt_l = d["batt_l"] if batt_l is None else max(batt_l, d["batt_l"])
+            batt_ask = batt_ask or d.get("batt_ask")
+        for st in storages:
+            P[st] = {}
+            locks = ["U", "L"]
+            # collect ATT separately
+            for lock in locks + ["ATT"]:
+                grades = {}
+                src = {}
+                for grade in GRADES:
+                    offers = {}
+                    for key, book in books.items():
+                        p = book[brand].get(model, {}).get("P", {}).get(st, {}).get(lock, {}).get(grade)
+                        if p:
+                            offers[key] = p
+                    price, winner, rej = pick_price(offers)
+                    # AT&T is often listed by only one unproven buyer. Use the
+                    # lowest listed AT&T price so a locked quote cannot beat it.
+                    if price is None and lock == "ATT" and offers:
+                        winner = min(offers, key=offers.get)
+                        price = offers[winner]
+                        if winner == "bdp":
+                            price = int(price * (1 - BDP_PAYPAL_HAIRCUT))
+                    for b, raw, why in rej:
+                        rejected.append(f"{brand} {model} {st} {lock} {grade}: {BUYERS[b]['name']} ${raw} ({why})")
+                    if price:
+                        grades[grade] = price
+                        src[grade] = winner
+                if grades:
+                    P[st][lock] = grades
+                    provenance.setdefault(model, {}).setdefault(st, {})[lock] = src
+            # Safe locked quote: site does not ask carrier. If AT&T is $0 at the
+            # proven buyer, cap locked prices at the AT&T buy price when one exists.
+            if (model, st) in att_zero or P[st].get("ATT"):
+                att = P[st].get("ATT") or {}
+                locked = P[st].get("L") or {}
+                if not att:
+                    P[st].pop("L", None)
+                    provenance.get(model, {}).get(st, {}).pop("L", None)
+                else:
+                    safe = {}
+                    for grade in GRADES:
+                        vals = [v for v in (locked.get(grade), att.get(grade)) if v]
+                        if vals:
+                            safe[grade] = min(vals)
+                    if safe:
+                        P[st]["L"] = safe
+                    else:
+                        P[st].pop("L", None)
+            P[st].pop("ATT", None)
+            if not P[st]:
+                P.pop(st)
+        storages = [st for st in storages if st in P]
+        if not storages:
+            continue
+        rec = {"st": storages, "P": {st: P[st] for st in storages}}
+        if back:
+            rec["back"] = back
+        if lens:
+            rec["lens"] = lens
+        if batt_u:
+            rec["batt_u"] = batt_u
+        if batt_l:
+            rec["batt_l"] = batt_l
+        if batt_ask and not batt_u:
+            rec["batt_ask"] = True
+        if any((model, st) in att_zero for st in storages):
+            rec["att_zero"] = True
+        out[model] = rec
+    return out, provenance, rejected
+
 
 def consistent(P, sts):
-    """Sheets sometimes pay more for a worse answer (C over B-/C+, locked over unlocked, 512GB over 1TB).
-    Lower the odd value so a worse answer never quotes higher. Only ever lowers, so the margin stays safe."""
     fixes = 0
-    for _ in range(3):
+    for _ in range(8):
         for i, st in enumerate(sts):
             locks = P[st]
             for lock, g in locks.items():
                 best = None
-                for gr in GRADES:  # a worse grade never pays more than a better one
-                    if gr not in g:  # unlocked not bought at this grade (newest Samsungs): the locked price still caps worse grades
-                        if lock == "U" and gr in locks.get("L", {}): best = locks["L"][gr] if best is None else min(best, locks["L"][gr])
+                for gr in GRADES:
+                    if gr not in g:
+                        if lock == "U" and gr in locks.get("L", {}):
+                            best = locks["L"][gr] if best is None else min(best, locks["L"][gr])
                         continue
-                    if best is not None and g[gr] > best: g[gr] = best; fixes += 1
+                    if best is not None and g[gr] > best:
+                        g[gr] = best
+                        fixes += 1
                     best = g[gr]
-                for gr, p in g.items():
-                    if lock == "L" and gr in locks.get("U", {}) and p > locks["U"][gr]:  # locked never beats unlocked
-                        g[gr] = locks["U"][gr]; fixes += 1
-                    if i + 1 < len(sts):  # a smaller storage never beats a bigger one
+                for gr, p in list(g.items()):
+                    if lock == "L" and gr in locks.get("U", {}) and p > locks["U"][gr]:
+                        g[gr] = locks["U"][gr]
+                        fixes += 1
+                    if i + 1 < len(sts):
                         up = P[sts[i + 1]].get(lock, {}).get(gr)
-                        if up is not None and g[gr] > up: g[gr] = up; fixes += 1
+                        if up is not None and g[gr] > up:
+                            g[gr] = up
+                            fixes += 1
     return fixes
 
-FIXES = []
 
-def finish(T):
-    out = {}
-    for model, d in T.items():
-        P = {st: locks for st, locks in d["P"].items() if any(len(g) for g in locks.values())}
-        if not P: continue
+def finish(table):
+    out, fixes = {}, []
+    for model, d in table.items():
+        P = {st: locks for st, locks in d["P"].items() if any(locks.values())}
+        if not P:
+            continue
         sts = sorted(P, key=st_key)
-        for locks in P.values():  # a sealed or open-box phone also sells as Grade A, so the better grade is worth at least that
+        for locks in P.values():
             for g in locks.values():
-                if "A" in g and g.get("O", 0) < g["A"]: g["O"] = g["A"]
-                if "O" in g and g.get("S", g["O"]) < g["O"]: g["S"] = g["O"]
+                if "A" in g and g.get("O", 0) < g["A"]:
+                    g["O"] = g["A"]
+                if "O" in g and g.get("S", g["O"]) < g["O"]:
+                    g["S"] = g["O"]
         n = consistent(P, sts)
-        if n: FIXES.append(f"{model} ({n})")
-        out[model] = {"st": sts, "P": {st: P[st] for st in sts}}
-        if d["back"]: out[model]["back"] = d["back"]
-        if d["lens"]: out[model]["lens"] = d["lens"]
+        if n:
+            fixes.append(f"{model} ({n})")
+        rec = {"st": sts, "P": {st: P[st] for st in sts}}
+        for k in ("back", "lens", "batt_u", "batt_l", "batt_ask", "att_zero"):
+            if d.get(k):
+                rec[k] = d[k]
+        out[model] = rec
+    return out, fixes
+
+
+def db_unlocked(books):
+    out = {}
+    for model, d in books["db"]["iphone"].items():
+        if model in TOO_OLD:
+            continue
+        row = {st: d["P"][st]["U"] for st in d["st"] if "U" in d["P"].get(st, {})}
+        if row:
+            out[model] = row
     return out
 
-def model_sort(name):
-    nums = [int(x) for x in re.findall(r"\d+", name)] or [0]
-    rank = 3 if "Ultra" in name or "Pro Max" in name else 2 if "Pro" in name or "+" in name else 1
-    return (-nums[0], -rank, name)
 
-if __name__ == "__main__":
-    db, bdp = sections(sys.argv[1]), sections(sys.argv[2])
-    out_path = sys.argv[3] if len(sys.argv) > 3 else "prices.js"
-    iph, sam, ipd = {}, {}, {}
-    parse_db_iphones(db, iph); bdp_iph = {}; parse_bdp_iphones(bdp, bdp_iph)
-    for model, d in bdp_iph.items():  # merge BestDealPhones in, keeping the higher price
-        for st, locks in d["P"].items():
-            for lock, g in locks.items():
-                for gr, p in g.items(): put(iph, model, st, lock, gr, p)
-        for k in ("back", "lens"): ded(iph, model, k, d[k])
-    for model, st in sorted(ATT_ZERO):  # Device Buyers pays $0 for AT&T-locked: price locked phones at BestDealPhones' locked price only
-        if model in iph and st in iph[model]["P"]:
-            iph[model]["P"][st]["L"] = dict(bdp_iph.get(model, {}).get("P", {}).get(st, {}).get("L", {}))
-    if ATT_ZERO: print("AT&T $0 at Device Buyers, locked price from BestDealPhones only:", ", ".join(f"{m} {s}" for m, s in sorted(ATT_ZERO)))
-    parse_db_samsung(db, sam); parse_bdp_samsung(bdp, sam)
-    parse_db_ipads(db, ipd); parse_bdp_ipads(bdp, ipd)
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", required=True)
+    ap.add_argument("--bdp", required=True)
+    ap.add_argument("--mercury", required=True)
+    ap.add_argument("--kno3", required=True)
+    ap.add_argument("--cfgr", required=True)
+    ap.add_argument("out", nargs="?", default="prices.js")
+    ap.add_argument("--provenance", default="tools/price_provenance.json")
+    args = ap.parse_args()
+    books = load_all({"db": args.db, "bdp": args.bdp, "mercury": args.mercury, "kno3": args.kno3, "cfgr": args.cfgr})
+    iph, iph_src, iph_rej = merge_brand(books, "iphone")
+    sam, sam_src, sam_rej = merge_brand(books, "samsung")
+    ipd, ipd_src, ipd_rej = merge_brand(books, "ipad")
+    iph, f1 = finish(iph)
+    sam, f2 = finish(sam)
+    ipd, f3 = finish(ipd)
     data = {
         "updated": date.today().isoformat(),
-        "iphone": dict(sorted(((k, v) for k, v in finish(iph).items() if k not in TOO_OLD), key=lambda kv: model_sort(kv[0]))),
-        "samsung": dict(sorted(finish(sam).items(), key=lambda kv: model_sort(kv[0]))),
-        "ipad": dict(sorted(finish(ipd).items(), key=lambda kv: (kv[0].split(" (")[0].split('"')[0], model_sort(kv[0])))),
-        "icloud": parse_db_icloud(db),
-        "iphone_db": {k: {st: v["P"][st]["U"] for st in v["st"] if "U" in v["P"][st]} for k, v in finish(DB_ONLY).items() if k not in TOO_OLD},
+        "source_date": "2026-12-17",
+        "buyers": {k: {"name": v["name"], "proven": v["proven"]} for k, v in BUYERS.items()},
+        "iphone": dict(sorted(((k, v) for k, v in iph.items() if k not in TOO_OLD), key=lambda kv: model_sort(kv[0]))),
+        "samsung": dict(sorted(sam.items(), key=lambda kv: model_sort(kv[0]))),
+        "ipad": dict(sorted(ipd.items(), key=lambda kv: (kv[0].split(" (")[0].split('"')[0], model_sort(kv[0])))),
+        "icloud": books["db"]["icloud"],
+        "iphone_db": db_unlocked(books),
     }
-    open(out_path, "w").write("/* Generated by tools/build_prices.py from the weekly buyer sheets. Do not edit by hand. */\nwindow.PRICES = " + json.dumps(data, separators=(",", ":")) + ";\n")
+    open(args.out, "w").write("/* Generated by tools/build_prices.py from the 2026-12-17 buyer workbooks. Do not edit by hand. */\nwindow.PRICES = " + json.dumps(data, separators=(",", ":")) + ";\n")
+    prov = {
+        "updated": data["updated"],
+        "buyers": data["buyers"],
+        "notes": {k: books[k]["notes"] + books[k]["skipped"] for k in books},
+        "att_zero_device_buyers": sorted(f"{m} {s}" for m, s in books["db"]["att_zero"]),
+        "iphone": iph_src,
+        "samsung": sam_src,
+        "ipad": ipd_src,
+        "rejected": (iph_rej + sam_rej + ipd_rej)[:400],
+        "rejected_count": len(iph_rej) + len(sam_rej) + len(ipd_rej),
+    }
+    os.makedirs(os.path.dirname(args.provenance) or ".", exist_ok=True)
+    open(args.provenance, "w").write(json.dumps(prov, indent=2))
     for k in ("iphone", "samsung", "ipad"):
         print(k, len(data[k]), "models:", ", ".join(data[k]))
     print("icloud", len(data["icloud"]))
-    print("evened out:", ", ".join(FIXES) or "nothing")
+    print("rejected unproven/outlier cells:", prov["rejected_count"])
+    print("evened out:", ", ".join(f1 + f2 + f3) or "nothing")
+    # winner tally
+    tally = {}
+    for src in (iph_src, sam_src, ipd_src):
+        for model in src.values():
+            for st in model.values():
+                for lock in st.values():
+                    for winner in lock.values():
+                        tally[winner] = tally.get(winner, 0) + 1
+    print("price-setting buyer counts:", tally)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,5317 @@
+{
+  "updated": "2026-12-20",
+  "buyers": {
+    "db": {
+      "name": "Device Buyers",
+      "proven": true
+    },
+    "bdp": {
+      "name": "BestDealPhones",
+      "proven": false
+    },
+    "mercury": {
+      "name": "Mercury",
+      "proven": false
+    },
+    "kno3": {
+      "name": "KNO3",
+      "proven": false
+    },
+    "cfgr": {
+      "name": "Cash for iPhones GR",
+      "proven": false
+    }
+  },
+  "notes": {
+    "db": [],
+    "bdp": [
+      "BestDealPhones sheet marked valid through 12/18/26; PayPal upfront carries a 2.9% fee."
+    ],
+    "mercury": [
+      "Mercury is not taking iCloud-locked items.",
+      "DTS / medical-supply tab ignored",
+      "Mercury Parts Only / iCloud tab ignored"
+    ],
+    "kno3": [],
+    "cfgr": [
+      "Cash for iPhones GR workbook has no iPhone 15-18 rows; Master Used still shows Atlas Mobile / September delivery text."
+    ]
+  },
+  "att_zero_device_buyers": [
+    "iPhone 17 256GB",
+    "iPhone 17 512GB",
+    "iPhone 17 Air 1TB",
+    "iPhone 17 Air 256GB",
+    "iPhone 17 Air 512GB",
+    "iPhone 17 Pro 1TB",
+    "iPhone 17 Pro 256GB",
+    "iPhone 17 Pro 512GB",
+    "iPhone 17 Pro Max 1TB",
+    "iPhone 17 Pro Max 256GB",
+    "iPhone 17 Pro Max 2TB",
+    "iPhone 17 Pro Max 512GB",
+    "iPhone 17e 256GB",
+    "iPhone 17e 512GB"
+  ],
+  "iphone": {
+    "iPhone 15 Pro Max": {
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "kno3",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 17": {
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 15 Plus": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 11 Pro Max": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 17 Air": {
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "bdp",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "kno3",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "mercury",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 13": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 12 Pro Max": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 11 Pro": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 18 Pro Max": {
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "db",
+          "B": "kno3",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone XR": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "db",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      },
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "db",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      }
+    },
+    "iPhone 17 Pro": {
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "db",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 13 Mini": {
+      "128GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 16": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "kno3",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 12 Mini": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      },
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      }
+    },
+    "iPhone 14": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "kno3",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "kno3",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "kno3",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPhone 16e": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "bdp",
+          "A": "kno3",
+          "B": "db",
+          "BC": "kno3",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 15 Pro": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 11": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "kno3",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 16 Pro": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "mercury",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPhone 14 Pro Max": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone SE (3rd gen)": {
+      "64GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "bdp"
+        }
+      },
+      "128GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      }
+    },
+    "iPhone XS Max": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      }
+    },
+    "iPhone 16 Pro Max": {
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "mercury",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "mercury",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 17 Pro Max": {
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "mercury",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "kno3",
+          "A": "mercury",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 17e": {
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone 14 Plus": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "kno3",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 15": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "kno3",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "ATT": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "mercury"
+        }
+      }
+    },
+    "iPhone XS": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "bdp"
+        }
+      }
+    },
+    "iPhone 18 Pro": {
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone SE (2nd gen)": {
+      "64GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      },
+      "128GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "bdp"
+        }
+      }
+    },
+    "iPhone 13 Pro Max": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 16 Plus": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "kno3",
+          "A": "bdp",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "kno3",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "mercury",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 14 Pro": {
+      "128GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 12": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone Duo": {
+      "256GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "kno3",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "kno3",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "mercury",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "kno3",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "kno3",
+          "DOA": "kno3"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "mercury",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "kno3",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "kno3",
+          "C": "mercury",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 12 Pro": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "kno3",
+          "BC": "kno3",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPhone 13 Pro": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "kno3",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "kno3",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    }
+  },
+  "samsung": {
+    "Galaxy S25 Edge": {
+      "*": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S21": {
+      "*": {
+        "U": {
+          "A": "mercury",
+          "B": "mercury"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy S25 FE": {
+      "*": {
+        "U": {
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S24 FE": {
+      "*": {
+        "L": {
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "mercury"
+        }
+      }
+    },
+    "Galaxy Z Fold 8": {
+      "*": {
+        "U": {
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S23 FE": {
+      "*": {
+        "L": {
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury"
+        }
+      }
+    },
+    "Galaxy S23+": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "kno3",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy Z Flip 4": {
+      "*": {
+        "U": {
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S24 Ultra": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "db",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "mercury",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy Note 10+": {
+      "*": {
+        "L": {
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury"
+        }
+      }
+    },
+    "Galaxy S10+": {
+      "*": {
+        "L": {
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury"
+        }
+      }
+    },
+    "Galaxy S10": {
+      "*": {
+        "L": {
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "mercury"
+        }
+      }
+    },
+    "Galaxy S26": {
+      "*": {
+        "U": {
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "db",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S10e": {
+      "*": {
+        "L": {
+          "A": "mercury",
+          "B": "mercury"
+        }
+      }
+    },
+    "Galaxy Z Fold 8 Ultra": {
+      "*": {
+        "U": {
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S24+": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "db",
+          "C": "kno3",
+          "D": "kno3",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "mercury",
+          "C": "mercury",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S20": {
+      "*": {
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy Note 20 Ultra": {
+      "*": {
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy S20+": {
+      "*": {
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy Z Flip 5": {
+      "*": {
+        "U": {
+          "A": "db",
+          "B": "kno3",
+          "BC": "db",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S21 Ultra": {
+      "*": {
+        "U": {
+          "A": "mercury",
+          "B": "mercury"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy S25": {
+      "*": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "kno3",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S22": {
+      "*": {
+        "U": {
+          "A": "mercury",
+          "B": "mercury"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy Z Flip 8": {
+      "*": {
+        "U": {
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S25 Ultra": {
+      "*": {
+        "U": {
+          "S": "bdp",
+          "O": "db",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "db",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "mercury",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy Z Flip 7": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "O": "bdp",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "db",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S20 Ultra": {
+      "*": {
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy S23 Ultra": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "db",
+          "B": "kno3",
+          "BC": "db",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "A": "kno3",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S23": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy Z Fold 4": {
+      "*": {
+        "U": {
+          "A": "db",
+          "B": "kno3",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S21+": {
+      "*": {
+        "U": {
+          "A": "mercury",
+          "B": "mercury"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy S24": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "kno3",
+          "D": "kno3",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy Z Fold 5": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "db",
+          "B": "kno3",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy Z Flip 6": {
+      "*": {
+        "U": {
+          "S": "mercury",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S22+": {
+      "*": {
+        "U": {
+          "A": "mercury",
+          "B": "mercury"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy Z Fold 7": {
+      "*": {
+        "U": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "kno3",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S26 Ultra": {
+      "*": {
+        "U": {
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "db",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury",
+          "C": "kno3",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S25+": {
+      "*": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "bdp",
+          "O": "bdp",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy Note 10": {
+      "*": {
+        "L": {
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "mercury"
+        }
+      }
+    },
+    "Galaxy Note 20": {
+      "*": {
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy S22 Ultra": {
+      "*": {
+        "U": {
+          "A": "mercury",
+          "B": "mercury"
+        },
+        "L": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      }
+    },
+    "Galaxy Z Fold 6": {
+      "*": {
+        "U": {
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "Galaxy S26+": {
+      "*": {
+        "U": {
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        },
+        "L": {
+          "S": "mercury",
+          "O": "db",
+          "A": "mercury",
+          "B": "mercury",
+          "BC": "db",
+          "C": "kno3",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    }
+  },
+  "ipad": {
+    "iPad mini (6th gen)": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Air (3rd gen)": {
+      "64GB": {
+        "U": {
+          "A": "bdp",
+          "B": "db",
+          "BC": "bdp",
+          "C": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "kno3"
+        }
+      }
+    },
+    "iPad Pro 11\" (M4)": {
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPad (A16)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 11\" (M5)": {
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "db",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "db",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "mercury",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad (9th gen)": {
+      "64GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPad Pro 13\" (M5)": {
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "mercury",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Air 13\" (M3)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad mini (5th gen)": {
+      "64GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "bdp"
+        }
+      }
+    },
+    "iPad Pro 11\" (2nd gen)": {
+      "128GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Air 11\" (M3)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPad Pro 13\" (M4)": {
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Air 13\" (M2)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad mini (A17 Pro)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 11\" (1st gen)": {
+      "64GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 11\" (3rd gen)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "kno3",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 12.9\" (6th gen)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 12.9\" (3rd gen)": {
+      "64GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "A": "db",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "A": "db",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPad Air (4th gen)": {
+      "64GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Air 11\" (M2)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad (10th gen)": {
+      "64GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "bdp",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Air 11\" (M4)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    },
+    "iPad Air (5th gen)": {
+      "64GB": {
+        "U": {
+          "A": "bdp",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "db",
+          "B": "db",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 11\" (4th gen)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "kno3",
+          "B": "kno3",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 12.9\" (4th gen)": {
+      "128GB": {
+        "U": {
+          "A": "db",
+          "B": "bdp",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "A": "db",
+          "B": "bdp",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "512GB": {
+        "U": {
+          "A": "db",
+          "B": "db",
+          "BC": "bdp",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "A": "db",
+          "B": "db",
+          "BC": "bdp",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Air 13\" (M4)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "db",
+          "DOA": "db"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "mercury",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      }
+    },
+    "iPad Pro 12.9\" (5th gen)": {
+      "128GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "256GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "bdp",
+          "D": "bdp",
+          "DOA": "db"
+        }
+      },
+      "512GB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "1TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "db",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      },
+      "2TB": {
+        "U": {
+          "S": "db",
+          "O": "db",
+          "A": "db",
+          "B": "db",
+          "BC": "db",
+          "C": "kno3",
+          "D": "bdp",
+          "DOA": "kno3"
+        }
+      }
+    }
+  },
+  "rejected": [
+    "iphone iPhone 15 Pro Max 256GB U BC: KNO3 $400 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB U BC: KNO3 $425 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB L S: Mercury $640 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB L O: Mercury $640 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB L A: Mercury $510 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB L B: Mercury $495 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB L C: Mercury $365 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB L D: Mercury $265 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 512GB L DOA: Mercury $160 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB U BC: KNO3 $445 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB L S: Mercury $700 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB L O: Mercury $700 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB L A: Mercury $535 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB L B: Mercury $520 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB L C: Mercury $390 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB L D: Mercury $290 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Pro Max 1TB L DOA: Mercury $160 (outlier vs Device Buyers)",
+    "iphone iPhone 17 256GB U BC: KNO3 $515 (outlier vs Device Buyers)",
+    "iphone iPhone 17 256GB ATT S: Mercury $370 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 256GB ATT O: Mercury $370 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 256GB ATT A: Mercury $370 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 256GB ATT B: Mercury $355 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 256GB ATT BC: Mercury $300 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 256GB ATT C: Mercury $270 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 256GB ATT D: Mercury $130 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 256GB ATT DOA: Mercury $60 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB U BC: KNO3 $565 (outlier vs Device Buyers)",
+    "iphone iPhone 17 512GB ATT S: Mercury $425 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB ATT O: Mercury $425 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB ATT A: Mercury $425 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB ATT B: Mercury $375 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB ATT BC: Mercury $315 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB ATT C: Mercury $290 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB ATT D: Mercury $180 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 512GB ATT DOA: Mercury $60 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 128GB U BC: KNO3 $300 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 128GB ATT S: Mercury $350 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 128GB ATT O: Mercury $350 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 128GB ATT A: Mercury $275 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 128GB ATT B: Mercury $260 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 128GB ATT C: Mercury $160 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 128GB ATT D: Mercury $110 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 128GB ATT DOA: Mercury $95 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 256GB U BC: KNO3 $320 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 256GB L O: BestDealPhones $320 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 256GB L O: KNO3 $330 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 256GB ATT S: Mercury $450 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 256GB ATT O: Mercury $450 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 256GB ATT A: Mercury $300 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 256GB ATT B: Mercury $285 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 256GB ATT C: Mercury $185 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 256GB ATT D: Mercury $135 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 256GB ATT DOA: Mercury $95 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 512GB U BC: KNO3 $335 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 512GB L S: BestDealPhones $375 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 512GB L S: KNO3 $375 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 512GB L O: BestDealPhones $365 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 512GB L O: KNO3 $375 (outlier vs Device Buyers)",
+    "iphone iPhone 15 Plus 512GB ATT S: Mercury $500 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 512GB ATT O: Mercury $500 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 512GB ATT A: Mercury $320 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 512GB ATT B: Mercury $305 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 512GB ATT C: Mercury $205 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 512GB ATT D: Mercury $155 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 15 Plus 512GB ATT DOA: Mercury $95 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 11 Pro Max 64GB U S: Cash for iPhones GR $660 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 64GB U O: Cash for iPhones GR $660 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 64GB L S: Cash for iPhones GR $610 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 64GB L O: Cash for iPhones GR $610 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 256GB U S: Cash for iPhones GR $780 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 256GB U O: Cash for iPhones GR $790 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 256GB L S: Cash for iPhones GR $730 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 256GB L O: Cash for iPhones GR $730 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 512GB U S: Cash for iPhones GR $820 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 512GB U O: Cash for iPhones GR $820 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 512GB L S: Cash for iPhones GR $770 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro Max 512GB L O: Cash for iPhones GR $780 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 256GB U BC: KNO3 $510 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 256GB L BC: KNO3 $305 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 256GB ATT S: Mercury $315 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 256GB ATT O: Mercury $315 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 256GB ATT A: Mercury $315 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 256GB ATT B: Mercury $275 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 256GB ATT BC: Mercury $200 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 256GB ATT C: Mercury $150 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 256GB ATT D: Mercury $60 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 256GB ATT DOA: Mercury $70 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB U BC: KNO3 $560 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 512GB L BC: KNO3 $335 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 512GB L D: BestDealPhones $170 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 512GB ATT S: Mercury $355 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB ATT O: Mercury $355 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB ATT A: Mercury $355 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB ATT B: Mercury $305 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB ATT BC: Mercury $220 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB ATT C: Mercury $165 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB ATT D: Mercury $65 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 512GB ATT DOA: Mercury $70 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB U BC: KNO3 $600 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 1TB L BC: KNO3 $375 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Air 1TB ATT S: Mercury $400 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB ATT O: Mercury $400 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB ATT A: Mercury $400 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB ATT B: Mercury $325 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB ATT BC: Mercury $240 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB ATT C: Mercury $195 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB ATT D: Mercury $115 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Air 1TB ATT DOA: Mercury $70 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 128GB U O: Cash for iPhones GR $480 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB U A: Cash for iPhones GR $470 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB U B: Cash for iPhones GR $435 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB U C: Cash for iPhones GR $310 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB U D: Cash for iPhones GR $161 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB U DOA: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB L O: Cash for iPhones GR $310 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB L A: Cash for iPhones GR $300 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB L B: Cash for iPhones GR $300 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB L C: Cash for iPhones GR $165 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB L D: Cash for iPhones GR $115 (outlier vs Device Buyers)",
+    "iphone iPhone 13 128GB L DOA: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB U O: Cash for iPhones GR $535 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB U A: Cash for iPhones GR $525 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB U B: Cash for iPhones GR $475 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB U C: Cash for iPhones GR $357 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB U D: Cash for iPhones GR $230 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB U DOA: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB L O: Cash for iPhones GR $325 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB L A: Cash for iPhones GR $315 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB L B: Cash for iPhones GR $315 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB L C: Cash for iPhones GR $212 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB L D: Cash for iPhones GR $124 (outlier vs Device Buyers)",
+    "iphone iPhone 13 256GB L DOA: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB U O: Cash for iPhones GR $555 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB U A: Cash for iPhones GR $545 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB U B: Cash for iPhones GR $500 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB U C: Cash for iPhones GR $370 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB U D: Cash for iPhones GR $260 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB U DOA: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB L O: Cash for iPhones GR $340 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB L A: Cash for iPhones GR $330 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB L B: Cash for iPhones GR $330 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB L C: Cash for iPhones GR $245 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB L D: Cash for iPhones GR $160 (outlier vs Device Buyers)",
+    "iphone iPhone 13 512GB L DOA: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB U S: Cash for iPhones GR $860 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB U O: Cash for iPhones GR $860 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB U A: Cash for iPhones GR $500 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB U B: Cash for iPhones GR $450 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB U C: Cash for iPhones GR $285 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB U D: Cash for iPhones GR $125 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB U DOA: Cash for iPhones GR $120 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB L S: Cash for iPhones GR $850 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB L O: Cash for iPhones GR $850 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB L A: Cash for iPhones GR $600 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB L B: Cash for iPhones GR $535 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB L C: Cash for iPhones GR $385 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB L D: Cash for iPhones GR $245 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 128GB L DOA: Cash for iPhones GR $120 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB U S: Cash for iPhones GR $930 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB U O: Cash for iPhones GR $930 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB U A: Cash for iPhones GR $535 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB U B: Cash for iPhones GR $485 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB U C: Cash for iPhones GR $310 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB U D: Cash for iPhones GR $185 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB U DOA: Cash for iPhones GR $120 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB L S: Cash for iPhones GR $920 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB L O: Cash for iPhones GR $920 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB L A: Cash for iPhones GR $635 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB L B: Cash for iPhones GR $590 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB L C: Cash for iPhones GR $440 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB L D: Cash for iPhones GR $300 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 256GB L DOA: Cash for iPhones GR $120 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB U S: Cash for iPhones GR $1020 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB U O: Cash for iPhones GR $1020 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB U A: Cash for iPhones GR $550 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB U B: Cash for iPhones GR $500 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB U C: Cash for iPhones GR $315 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB U D: Cash for iPhones GR $220 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB U DOA: Cash for iPhones GR $120 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB L S: Cash for iPhones GR $1010 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB L O: Cash for iPhones GR $1010 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB L A: Cash for iPhones GR $660 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB L B: Cash for iPhones GR $615 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB L C: Cash for iPhones GR $465 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB L D: Cash for iPhones GR $325 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Pro Max 512GB L DOA: Cash for iPhones GR $120 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 64GB U S: Cash for iPhones GR $550 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 64GB U O: Cash for iPhones GR $550 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 64GB L S: Cash for iPhones GR $500 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 64GB L O: Cash for iPhones GR $500 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 256GB U S: Cash for iPhones GR $690 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 256GB U O: Cash for iPhones GR $690 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 256GB L S: Cash for iPhones GR $610 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 256GB L O: Cash for iPhones GR $610 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 512GB U S: Cash for iPhones GR $730 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 512GB U O: Cash for iPhones GR $730 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 512GB L S: Cash for iPhones GR $660 (outlier vs Device Buyers)",
+    "iphone iPhone 11 Pro 512GB L O: Cash for iPhones GR $660 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 256GB U BC: KNO3 $955 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 256GB U DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 18 Pro Max 256GB L DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 18 Pro Max 512GB U BC: KNO3 $1105 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 512GB U DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 18 Pro Max 512GB L BC: Mercury $635 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 512GB L DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 18 Pro Max 1TB U BC: KNO3 $1305 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 1TB U D: BestDealPhones $610 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 1TB U DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 18 Pro Max 1TB L BC: Mercury $695 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 1TB L C: Mercury $690 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 1TB L DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 18 Pro Max 2TB U BC: KNO3 $1655 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB U D: BestDealPhones $700 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB U D: KNO3 $610 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB U DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 18 Pro Max 2TB L BC: KNO3 $835 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB L C: BestDealPhones $730 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB L C: Mercury $755 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB L D: BestDealPhones $500 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB L D: KNO3 $550 (outlier vs Device Buyers)",
+    "iphone iPhone 18 Pro Max 2TB L DOA: KNO3 $250 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 64GB U S: Cash for iPhones GR $355 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB U O: Cash for iPhones GR $180 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB U A: Cash for iPhones GR $170 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB U B: Cash for iPhones GR $150 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB U C: Cash for iPhones GR $80 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB U D: Cash for iPhones GR $50 (stale sheet cannot raise Device Buyers)",
+    "iphone iPhone XR 64GB U DOA: Cash for iPhones GR $30 (stale sheet cannot raise Device Buyers)",
+    "iphone iPhone XR 64GB L S: Mercury $60 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 64GB L S: Cash for iPhones GR $195 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 64GB L S: Cash for iPhones GR $195 (stale sheet cannot set a price alone)",
+    "iphone iPhone XR 64GB L O: Mercury $50 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 64GB L O: Cash for iPhones GR $195 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 64GB L O: Cash for iPhones GR $195 (stale sheet cannot set a price alone)",
+    "iphone iPhone XR 64GB L A: Cash for iPhones GR $155 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB L B: Cash for iPhones GR $145 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB L C: Cash for iPhones GR $85 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB L D: Cash for iPhones GR $60 (outlier vs Device Buyers)",
+    "iphone iPhone XR 64GB L DOA: Cash for iPhones GR $30 (stale sheet cannot raise Device Buyers)",
+    "iphone iPhone XR 128GB U S: Cash for iPhones GR $405 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB U O: Cash for iPhones GR $195 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB U A: Cash for iPhones GR $185 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB U B: Cash for iPhones GR $165 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB U C: Cash for iPhones GR $95 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB U D: Cash for iPhones GR $65 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB U DOA: Cash for iPhones GR $30 (stale sheet cannot raise Device Buyers)",
+    "iphone iPhone XR 128GB L S: Mercury $65 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 128GB L S: Cash for iPhones GR $290 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 128GB L S: Cash for iPhones GR $290 (stale sheet cannot set a price alone)",
+    "iphone iPhone XR 128GB L O: Mercury $55 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 128GB L O: Cash for iPhones GR $290 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 128GB L O: Cash for iPhones GR $290 (stale sheet cannot set a price alone)",
+    "iphone iPhone XR 128GB L A: Cash for iPhones GR $165 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB L B: Cash for iPhones GR $155 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB L C: Cash for iPhones GR $90 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB L D: Cash for iPhones GR $70 (outlier vs Device Buyers)",
+    "iphone iPhone XR 128GB L DOA: Cash for iPhones GR $30 (stale sheet cannot raise Device Buyers)",
+    "iphone iPhone XR 256GB U S: Cash for iPhones GR $445 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB U O: Cash for iPhones GR $210 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB U A: Cash for iPhones GR $200 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB U B: Cash for iPhones GR $180 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB U C: Cash for iPhones GR $105 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB U D: Cash for iPhones GR $80 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB U DOA: Cash for iPhones GR $30 (stale sheet cannot raise Device Buyers)",
+    "iphone iPhone XR 256GB L S: Mercury $65 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 256GB L S: Cash for iPhones GR $310 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 256GB L S: Cash for iPhones GR $310 (stale sheet cannot set a price alone)",
+    "iphone iPhone XR 256GB L O: Mercury $55 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 256GB L O: Cash for iPhones GR $310 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone XR 256GB L O: Cash for iPhones GR $310 (stale sheet cannot set a price alone)",
+    "iphone iPhone XR 256GB L A: Cash for iPhones GR $170 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB L B: Cash for iPhones GR $165 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB L C: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB L D: Cash for iPhones GR $80 (outlier vs Device Buyers)",
+    "iphone iPhone XR 256GB L DOA: Cash for iPhones GR $30 (stale sheet cannot raise Device Buyers)",
+    "iphone iPhone 17 Pro 256GB ATT S: Mercury $620 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 256GB ATT O: Mercury $620 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 256GB ATT A: Mercury $540 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 256GB ATT B: Mercury $495 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 256GB ATT BC: Mercury $415 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 256GB ATT C: Mercury $370 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 256GB ATT D: Mercury $260 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 256GB ATT DOA: Mercury $105 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB U BC: KNO3 $685 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Pro 512GB L BC: Mercury $505 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Pro 512GB ATT S: Mercury $600 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB ATT O: Mercury $600 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB ATT A: Mercury $600 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB ATT B: Mercury $540 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB ATT BC: Mercury $445 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB ATT C: Mercury $425 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB ATT D: Mercury $275 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 512GB ATT DOA: Mercury $105 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB U BC: KNO3 $720 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Pro 1TB L BC: Mercury $535 (outlier vs Device Buyers)",
+    "iphone iPhone 17 Pro 1TB ATT S: Mercury $660 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB ATT O: Mercury $660 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB ATT A: Mercury $660 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB ATT B: Mercury $570 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB ATT BC: Mercury $465 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB ATT C: Mercury $410 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB ATT D: Mercury $305 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 17 Pro 1TB ATT DOA: Mercury $105 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U S: Mercury $190 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U O: Mercury $180 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U O: Cash for iPhones GR $330 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U O: Cash for iPhones GR $330 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 128GB U A: Cash for iPhones GR $320 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U A: Cash for iPhones GR $320 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 128GB U B: Cash for iPhones GR $300 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U B: Cash for iPhones GR $300 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 128GB U BC: KNO3 $105 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U C: Cash for iPhones GR $188 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U C: Cash for iPhones GR $188 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 128GB U D: Cash for iPhones GR $120 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U D: Cash for iPhones GR $120 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 128GB U DOA: Cash for iPhones GR $80 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB U DOA: Cash for iPhones GR $80 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 128GB L S: Mercury $105 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB L O: Mercury $100 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB L O: Cash for iPhones GR $260 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 128GB L O: Cash for iPhones GR $260 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 128GB L A: Cash for iPhones GR $250 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 128GB L B: Cash for iPhones GR $274 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 128GB L C: Cash for iPhones GR $190 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 128GB L D: Cash for iPhones GR $105 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 128GB L DOA: Cash for iPhones GR $80 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 256GB U S: Mercury $205 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U O: Mercury $195 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U O: Cash for iPhones GR $365 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U O: Cash for iPhones GR $365 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 256GB U A: Cash for iPhones GR $355 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U A: Cash for iPhones GR $355 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 256GB U B: Cash for iPhones GR $335 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U B: Cash for iPhones GR $335 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 256GB U BC: KNO3 $120 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U C: Cash for iPhones GR $236 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U C: Cash for iPhones GR $236 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 256GB U D: Cash for iPhones GR $140 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U D: Cash for iPhones GR $140 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 256GB U DOA: Cash for iPhones GR $80 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB U DOA: Cash for iPhones GR $80 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 256GB L S: Mercury $135 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB L O: Mercury $125 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB L O: Cash for iPhones GR $270 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 256GB L O: Cash for iPhones GR $270 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 256GB L A: Cash for iPhones GR $260 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 256GB L B: Cash for iPhones GR $284 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 256GB L C: Cash for iPhones GR $233 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 256GB L D: Cash for iPhones GR $105 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 256GB L DOA: Cash for iPhones GR $80 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 512GB U S: Mercury $215 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U O: Mercury $205 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U O: Cash for iPhones GR $380 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U O: Cash for iPhones GR $380 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 512GB U A: Cash for iPhones GR $370 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U A: Cash for iPhones GR $370 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 512GB U B: Cash for iPhones GR $345 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U B: Cash for iPhones GR $345 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 512GB U BC: KNO3 $130 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U C: Cash for iPhones GR $258 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U C: Cash for iPhones GR $258 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 512GB U D: Cash for iPhones GR $160 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U D: Cash for iPhones GR $160 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 512GB U DOA: Cash for iPhones GR $80 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB U DOA: Cash for iPhones GR $80 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 512GB L S: Mercury $150 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB L O: Mercury $145 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB L O: Cash for iPhones GR $280 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 13 Mini 512GB L O: Cash for iPhones GR $280 (stale sheet cannot set a price alone)",
+    "iphone iPhone 13 Mini 512GB L A: Cash for iPhones GR $270 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 512GB L B: Cash for iPhones GR $294 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 512GB L C: Cash for iPhones GR $266 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 512GB L D: Cash for iPhones GR $105 (outlier vs Device Buyers)",
+    "iphone iPhone 13 Mini 512GB L DOA: Cash for iPhones GR $80 (outlier vs Device Buyers)",
+    "iphone iPhone 16 128GB L D: Mercury $95 (outlier vs Device Buyers)",
+    "iphone iPhone 16 256GB L S: Mercury $470 (outlier vs Device Buyers)",
+    "iphone iPhone 16 256GB L O: Mercury $470 (outlier vs Device Buyers)",
+    "iphone iPhone 16 256GB L A: Mercury $375 (outlier vs Device Buyers)",
+    "iphone iPhone 16 256GB L B: Mercury $365 (outlier vs Device Buyers)",
+    "iphone iPhone 16 256GB L DOA: Mercury $100 (outlier vs Device Buyers)",
+    "iphone iPhone 16 512GB U BC: KNO3 $385 (outlier vs Device Buyers)",
+    "iphone iPhone 16 512GB L S: Mercury $525 (outlier vs Device Buyers)",
+    "iphone iPhone 16 512GB L O: Mercury $525 (outlier vs Device Buyers)",
+    "iphone iPhone 16 512GB L A: Mercury $395 (outlier vs Device Buyers)",
+    "iphone iPhone 16 512GB L B: Mercury $385 (outlier vs Device Buyers)",
+    "iphone iPhone 16 512GB L DOA: Mercury $100 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB U O: Cash for iPhones GR $270 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB U A: Cash for iPhones GR $260 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB U B: Cash for iPhones GR $240 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB U C: Cash for iPhones GR $150 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB U D: Cash for iPhones GR $100 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB U DOA: Cash for iPhones GR $75 (kept lowest unproven price; Device Buyers silent)",
+    "iphone iPhone 12 Mini 64GB U DOA: Cash for iPhones GR $75 (stale sheet cannot set a price alone)",
+    "iphone iPhone 12 Mini 64GB L S: Cash for iPhones GR $410 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB L O: Cash for iPhones GR $410 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB L A: Cash for iPhones GR $265 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB L B: Cash for iPhones GR $255 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB L C: Cash for iPhones GR $165 (outlier vs Device Buyers)",
+    "iphone iPhone 12 Mini 64GB L D: Cash for iPhones GR $130 (outlier vs Device Buyers)"
+  ],
+  "rejected_count": 1551
+}

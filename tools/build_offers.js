@@ -70,7 +70,7 @@ const rules = [
   "OPEN is the first offer. COUNTER is the one step up if the seller pushes back. MAX is the most we ever pay for that phone in that condition. Never go above MAX.",
   "All offers are \"up to\" amounts, confirmed after a quick in-person check. Payment is cash, Cash App or Zelle.",
   "\"text offer\" means there is no set price: hand off to Hen. Phones that won't turn on, blacklisted, MDM-locked, prepaid-carrier (Straight Talk, Tracfone, Total, Xfinity) and other brands: hand off to Hen.",
-  "Conditions: Like new = no visible scratches. Good = light scratches. Fair = heavy scratches, dents or weak battery. Something doesn't work = Face ID, camera, speaker, buttons or charging. Financed = still paying it off."
+  "Conditions: Like new = no visible scratches. Good = light scratches. Fair = heavy scratches or dents. Something doesn't work = Face ID, camera, speaker, buttons or charging. Financed = still paying it off. Aftermarket screens and batteries under 80% are confirmed at inspection and can lower the offer."
 ];
 const txt = [...rules, "", ...sections.flatMap(([t, l]) => [`== ${t} ==`, ...l, ""])].join("\n");
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
