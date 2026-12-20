@@ -15,6 +15,7 @@ Checks:
   net-fees     buyers are compared on net payout; a lower-net buyer cannot beat a higher-net buyer
   eligibility  general Carrier Locked is never priced from KNO3 NO ATT / Mercury T-Mobile / Mercury iCloud
   cache-bust   index.html loads prices.js with the hash written by tools/build_prices.py
+  storage-unknown  passcode-locked / unverifiable storage quotes the lowest storage tier
 */
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
@@ -151,6 +152,23 @@ for (const m of ["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 13"]) {
 }
 if (!/Your price is locked\."/.test(html) || /Your price is locked, you/.test(html)) add("copy", "blank-name confirmation copy is wrong");
 if (!html.includes("id=\"partsOpts\"")) add("copy", "parts and battery step is missing");
+if (!/We do not buy stolen phones/.test(html)) add("copy", "stolen-phone policy is missing from Our promise");
+if (!/Do you buy stolen or lost phones\?/.test(html)) add("copy", "stolen-phone FAQ is missing");
+if (!html.includes("Passcode-locked / can't check")) add("copy", "passcode-locked storage option is missing");
+if (!/Locked phones start at the base storage tier/.test(html)) add("copy", "passcode-locked storage note is missing");
+if (!/id="lockForm"/.test(html) || /type="file"/.test(html)) add("copy", "lock-in form should stay simple, with no photo upload field");
+
+// Passcode-locked / can't check must quote the lowest storage tier, even if a larger index is passed
+for (const [k, m] of [["iphone", "iPhone 16 Pro"], ["iphone", "iPhone 16 Pro Max"], ["ipad", 'iPad Air 11" (M4)']]) {
+  const d = PRICES[k]?.[m];
+  if (!d || d.st.length < 2) { add("storage-unknown", `${m}: expected multiple storage tiers`); continue; }
+  const answers = { usage: 2, cond: 0, damage: 0, parts: 0, lock: 0, black: 0 };
+  const base = quote(k, m, { ...answers, storage: 0 });
+  const unknown = quote(k, m, { ...answers, storage: d.st.length - 1, storageUnknown: true });
+  const high = quote(k, m, { ...answers, storage: d.st.length - 1 });
+  if (unknown !== base) add("storage-unknown", `${m}: passcode-locked $${unknown} != lowest ${d.st[0]} $${base}`);
+  if (high != null && unknown != null && unknown > high) add("storage-unknown", `${m}: passcode-locked $${unknown} > highest storage $${high}`);
+}
 
 const crypto = require("crypto");
 const pricesPath = process.argv[3] || path.join(root, "prices.js");
@@ -231,6 +249,6 @@ if (/ICLOUD_FLAT/.test(html)) add("parts-icloud", "index.html still uses hardcod
 
 const names = Object.keys(problems);
 console.log(`Audited ${quotes.toLocaleString()} quotes across ${Object.values(PRICES).filter(x => typeof x === "object").length} price tables (prices updated ${PRICES.updated}).`);
-if (!names.length) { console.log("All checks passed: margin, over-buyer, progression, labels, sheet, att-zero, parts, parts-icloud, copy, net-fees, eligibility, cache-bust."); process.exit(0); }
+if (!names.length) { console.log("All checks passed: margin, over-buyer, progression, labels, sheet, att-zero, parts, parts-icloud, copy, net-fees, eligibility, cache-bust, storage-unknown."); process.exit(0); }
 for (const n of names) { console.log(`\n${n}: ${problems[n].length} problem(s)`); console.log(problems[n].slice(0, 15).map(x => "  " + x).join("\n")); }
 process.exit(1);

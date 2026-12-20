@@ -388,6 +388,7 @@ body { overflow: hidden; }
 
 /* Quote view fills the screen */
 #v-quote { overflow: hidden; display: flex; flex-direction: column; background: radial-gradient(70% 55% at 50% 60%, var(--tint), transparent 72%), linear-gradient(180deg, var(--surface), var(--bg)); }
+#v-quote:has(.offer-on) .qhead { display: none; }
 .qwrap { flex: 1; min-height: 0; width: 100%; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; padding-top: 18px; padding-bottom: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .qhead { gap: 8px; }
 .qhead h1 { font-size: clamp(26px, 3.3vw, 40px); max-width: none; }
@@ -461,6 +462,11 @@ body { overflow: hidden; }
 .opt .tag { position: static; display: inline-block; margin-left: 6px; vertical-align: 1px; font-size: 11px; padding: 2px 7px; }
 .opt b + .tag, .opt .tag + b { display: inline; }
 .opts.cols-4 .opt { padding: 12px 6px; text-align: center; }
+.storage-unknown { margin-top: 10px; }
+.storage-note { margin: 10px 0 0; }
+.policy-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--tint); color: var(--body); font-size: 13.5px; line-height: 1.45; }
+.policy-note b { color: var(--ink); }
+.lock-head + .policy-note { margin: 0 0 10px; padding: 8px 10px; font-size: 12.5px; }
 .models { gap: 6px; }
 .models .opt { padding: 10px 12px; }
 .search { padding: 11px 14px; margin-bottom: 10px; }
@@ -482,12 +488,12 @@ body { overflow: hidden; }
 .timer .renew { margin-left: auto; border: 0; border-radius: 999px; padding: 7px 12px; font: 700 12.5px/1 Figtree, sans-serif; background: #fff; color: var(--primary); cursor: pointer; }
 .scr-timer { display: none; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
 .focus.offer-on .scr-timer { display: block; }
-@media (max-width: 980px) { .focus.offer-on .scr-timer { display: none; } }
+@media (max-width: 980px) { .focus.offer-on .scr-timer { display: none; } .offer .perks { display: none; } }
 .lock-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .perks { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
 .perks li { position: relative; padding-left: 26px; font-size: 14.5px; font-weight: 600; color: var(--body); }
 .perks li::before { content: ""; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--good-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23178a4c' stroke-width='3.4'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 11px no-repeat; }
-.lock-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.lock-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .lock-head h3 { margin: 0; }
 .lock-head h3 span { color: var(--primary); }
 .lock-head .hint { margin: 2px 0 0; }
@@ -515,6 +521,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
 .pills.seg b { font-size: 13.5px; color: inherit; }
 .pills.seg small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
 .submit-bar { display: grid; gap: 6px; margin-top: 6px; }
+.submit-bar .policy-note { margin: 0 0 4px; }
 .submit-bar .btn { width: 100%; min-height: 52px; font-size: 16.5px; }
 .submit-bar .fineprint { text-align: center; font-size: 12.5px; }
 @media (max-width: 980px) {
@@ -680,6 +687,8 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
               <h3>How much storage?</h3>
               <p class="hint">On iPhone: Settings → General → About. On Galaxy: Settings → About phone.</p>
               <div class="opts cols-4" id="storageOpts"></div>
+              <div class="opts storage-unknown" id="storageUnknownOpts"></div>
+              <p class="hint storage-note" id="storageNote">Locked phones start at the base storage tier until verified.</p>
             </div>
             <div class="step" data-step="4">
               <h3>Is it new or used?</h3>
@@ -719,7 +728,8 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
                 <div class="timer"><span class="clock">10:00</span><span class="tl"><b class="timer-msg">Price guaranteed for 10 minutes</b><i></i></span></div>
               </div>
               <ul class="perks"><li>Paid same day, cash or instant transfer</li><li>Meet up nearby or mail it in</li><li>No obligation until we meet</li></ul>
-              <div class="submit-bar"><button class="btn btn-primary lock-btn" id="toLock" type="button">Lock in my price</button>
+              <div class="submit-bar"><p class="policy-note"><b>We do not buy stolen phones.</b> The phone must belong to you and be clean, with no lost or stolen report. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p>
+              <button class="btn btn-primary lock-btn" id="toLock" type="button">Lock in my price</button>
               <p class="fineprint">Takes 20 seconds · Lock in before the timer ends</p></div>
             </div>
             <div class="step details" data-step="10">
@@ -728,6 +738,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
                   <div><h3>Lock in <span id="lockAmt">your price</span></h3><p class="hint" id="lockModel"></p></div>
                   <div class="timer mini"><span class="clock">10:00</span></div>
                 </div>
+                <p class="policy-note"><b>We do not buy stolen or lost phones.</b> It must be yours, with a clean IMEI verified before meetup. Photo ID required.</p>
                 <form class="lock" id="lockForm" novalidate>
                   <label class="fld"><input id="f-name" name="name" required autocomplete="name" placeholder=" "><span>Your name</span></label>
                   <label class="fld"><input id="f-phone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Mobile number</span></label>
@@ -802,7 +813,8 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
         <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Your quote is your price</b><p>If the device matches what you told us, we pay what we quoted. No haggling at the meetup.</p></div></div>
         <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><b>Your data stays private</b><p>We sign you out and factory reset the device in front of you before we pay.</p></div></div>
         <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><b>Paid before you leave</b><p>Cash in hand or an instant transfer to the account you choose.</p></div></div>
-        <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><div><b>A real local business</b><p>Based in Baton Rouge. We check ID on every purchase, as Louisiana asks of secondhand buyers, which keeps stolen phones off the market.</p></div></div>
+        <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><div><b>A real local business</b><p>Based in Baton Rouge. We check a valid photo ID on every purchase, as Louisiana asks of secondhand buyers.</p></div></div>
+        <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>We do not buy stolen phones</b><p>The phone must belong to you and be clean, with no lost or stolen report. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p></div></div>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
     </div>
@@ -849,17 +861,19 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
         <h2>Frequently asked questions</h2>
       </div>
       <div class="faq">
-        <details open><summary>Do you really buy financed phones?</summary><p>Yes. A phone that's still being paid off is worth less than one that's paid off, because the carrier can block it if the balance isn't paid. Choose "Still paying it off" in the quote and the price already reflects that.</p></details>
+        <details open><summary>Do you buy stolen or lost phones?</summary><p>No. We only buy phones that belong to the seller and have a clean IMEI, meaning they have not been reported lost or stolen. We verify every IMEI before meetup. Please bring a valid photo ID when we meet. Thank you for helping keep every sale straightforward.</p></details>
+        <details><summary>Do you really buy financed phones?</summary><p>Yes. A phone that's still being paid off is worth less than one that's paid off, because the carrier can block it if the balance isn't paid. Choose "Still paying it off" in the quote and the price already reflects that.</p></details>
         <details><summary>What if my screen is cracked or it won't turn on?</summary><p>We still buy it. Cracked screens, cracked backs and devices that won't power on all get an offer. Choose the matching condition in the quote.</p></details>
         <details><summary>Do you buy iCloud or Google locked phones?</summary><p>Yes, as parts, when a buyer on our sheet accepts that lock. The phone must be Clean status, not Lost or Stolen, restored to the Hello screen, and you need proof of purchase and a valid ID at the meetup. Damaged and dead phones are priced from the parts grades on those sheets.</p></details>
         <details><summary>Can I mail my phone in?</summary><p>Yes, from anywhere in the US. Lock in your price, choose "Mail it in", and we'll text you the shipping details. When it arrives we inspect it, send you the final price, and pay you.</p></details>
-        <details><summary>What do I need to bring?</summary><p>The device, a valid photo ID, and your passcode or account login so we can sign you out together. Bring the charger or box if you have them.</p></details>
+        <details><summary>What do I need to bring?</summary><p>The device, a valid photo ID, and your passcode or account login so we can sign you out together. The phone must belong to you and have a clean IMEI. Bring the charger or box if you have them.</p></details>
+        <details><summary>What if my phone is passcode-locked and I can't check storage?</summary><p>Choose "Passcode-locked / can't check" on the storage step. Locked phones start at the base storage tier for that model until we can verify storage. After you lock in your quote, we'll text or email a link for the IMEI and photos.</p></details>
         <details><summary>What happens to my photos and data?</summary><p>Back up anything you want to keep first. When we meet, we sign out of your account and factory reset the device with you there.</p></details>
         <details><summary>Is the online price guaranteed?</summary><p>Your online price is guaranteed for 10 minutes. Lock it in with your name and number and it's yours. If the device matches what you told us, that's what we pay. If something is different, we'll show you and give you the updated price before you decide.</p></details>
         <details><summary>Are you part of Apple or Samsung?</summary><p>No. Cash for Phones Louisiana is an independent, locally owned buyer. We're not affiliated with or endorsed by Apple, Samsung, Google or any carrier.</p></details>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a> <a class="btn btn-ghost" href="https://instagram.com/cashforphoneslouisiana" target="_blank" rel="noopener">Message us on Instagram</a></div>
-      <p class="legal">Cash for Phones Louisiana is an independent business and is not affiliated with, sponsored by or endorsed by Apple Inc., Samsung Electronics, Google LLC or any wireless carrier. iPhone and iPad are trademarks of Apple Inc. Galaxy is a trademark of Samsung Electronics Co., Ltd. Pixel is a trademark of Google LLC. Product names are used only to describe the devices we buy. Online quotes are estimates and are confirmed after inspection. Valid photo ID is required for every purchase.</p>
+      <p class="legal">Cash for Phones Louisiana is an independent business and is not affiliated with, sponsored by or endorsed by Apple Inc., Samsung Electronics, Google LLC or any wireless carrier. iPhone and iPad are trademarks of Apple Inc. Galaxy is a trademark of Samsung Electronics Co., Ltd. Pixel is a trademark of Google LLC. Product names are used only to describe the devices we buy. Online quotes are estimates and are confirmed after inspection. We do not buy stolen or lost phones. The phone must belong to the seller and have a clean IMEI. Valid photo ID is required for every purchase.</p>
     </div>
   </section>
 </main>
@@ -1050,7 +1064,7 @@ const ICONS = {
 };
 const STEP_NAMES = { 1: "Series", 2: "Model", 3: "Storage", 4: "New or used", 5: "Condition", 6: "Damage", 11: "Parts and battery", 7: "Lock status", 8: "Blacklist", 9: "Your offer", 10: "Your details" };
 const ANSWERS = { usage: USAGE_OPTS, cond: COND_OPTS, damage: DAMAGE_OPTS, parts: PARTS_OPTS, lock: LOCK_OPTS, black: BLACK_OPTS };
-const BLANK = { family: null, model: null, storage: null, usage: null, cond: null, damage: null, parts: null, lock: null, black: null };
+const BLANK = { family: null, model: null, storage: null, storageUnknown: false, usage: null, cond: null, damage: null, parts: null, lock: null, black: null };
 const state = { step: 0, brand: null, ...BLANK };
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1213,12 +1227,27 @@ function renderModels() {
   const f = families().find(x => x.name === state.family), box = $("#modelOpts"); box.innerHTML = "";
   $("#modelTitle").textContent = `Which ${f.name}?`;
   f.models.forEach(([name, base]) => {
-    box.appendChild(optButton({ b: name, s: base ? "Up to " + fmt(topOf(base)) : "We'll text you an offer" }, state.model === name, () => { state.model = name; state.storage = null; updateStage(); setTimeout(next, 200); }));
+    box.appendChild(optButton({ b: name, s: base ? "Up to " + fmt(topOf(base)) : "We'll text you an offer" }, state.model === name, () => { state.model = name; state.storage = null; state.storageUnknown = false; updateStage(); setTimeout(next, 200); }));
   });
 }
 function renderList(boxSel, items, key) {
   const box = $(boxSel); box.innerHTML = "";
   items.forEach((it, i) => box.appendChild(optButton(typeof it === "string" ? { b: it } : it, state[key] === i, () => { state[key] = i; if (key === "usage" && i !== 2) state.cond = state.damage = state.parts = null; updateStage(); setTimeout(next, 200); })));
+}
+function renderStorage() {
+  const sts = storagesFor(), box = $("#storageOpts"), unk = $("#storageUnknownOpts");
+  box.innerHTML = ""; unk.innerHTML = "";
+  sts.forEach((name, i) => box.appendChild(optButton({ b: name }, !state.storageUnknown && state.storage === i, () => {
+    state.storage = i; state.storageUnknown = false; updateStage(); setTimeout(next, 200);
+  })));
+  const base = sts[0] && sts[0] !== "*" ? sts[0] : "base";
+  unk.appendChild(optButton({
+    b: "Passcode-locked / can't check",
+    s: `We'll quote the ${base} price until we can verify storage.`
+  }, !!state.storageUnknown, () => {
+    state.storage = 0; state.storageUnknown = true; updateStage(); setTimeout(next, 200);
+  }));
+  $("#storageNote").textContent = `Locked phones start at the base storage tier (${base}) until verified.`;
 }
 /* Which steps apply: single-model series skip the model list; new devices skip wear and damage */
 function flow() {
@@ -1233,11 +1262,12 @@ const storagesFor = (brand = state.brand, model = state.model) => (window.PRICES
 /* Price one device from the answers so far; unanswered questions assume the best case */
 function quote(brand, model, a, m = MARGIN) {
   const d = window.PRICES?.[brand]?.[model]; if (!d) return null;
-  const row = d.P[d.st[a.storage ?? d.st.length - 1]], lockKey = a.lock == null || a.lock === 0 ? "U" : "L";
+  const st = a.storageUnknown ? 0 : (a.storage ?? d.st.length - 1); // passcode-locked / unverifiable storage quotes the lowest tier
+  const row = d.P[d.st[st]], lockKey = a.lock == null || a.lock === 0 ? "U" : "L";
   const cracked = a.damage === 1 || a.damage === 3, backCracked = a.damage === 2 || a.damage === 3;
   let g = row[lockKey] || (lockKey === "L" && row.U ? Object.fromEntries(Object.entries(row.U).map(([k, p]) => [k, p * LOCKED_FALLBACK])) : {}), std = g.B ?? g.A, deds = 0, minMargin = m.min;
   if (a.black === 2) {
-    const dbRow = PRICES.iphone_db?.[model]?.[d.st[a.storage ?? d.st.length - 1]];
+    const dbRow = PRICES.iphone_db?.[model]?.[d.st[st]];
     if (brand !== "iphone" || lockKey !== "U" || a.lock === 3 || !dbRow) return null;
     g = dbRow; std = g.B ?? g.A; deds += BLACKLIST_DED; minMargin = RISKY_MARGIN_MIN;
   }
@@ -1296,8 +1326,9 @@ function bestQuote(brand, model) {
 /* Unanswered storage or lock: show the best of the remaining options, so the number never drops below the "Up to" label */
 function estimate() {
   if (!state.model) return null;
-  const sts = state.storage != null ? [state.storage] : storagesFor().map((_, i) => i), locks = state.lock != null ? [state.lock] : [0, 1];
-  let best = 0; for (const storage of sts) for (const lock of locks) best = Math.max(best, quote(state.brand, state.model, { ...state, storage, lock }) || 0);
+  const unknown = !!state.storageUnknown;
+  const sts = unknown ? [0] : (state.storage != null ? [state.storage] : storagesFor().map((_, i) => i)), locks = state.lock != null ? [state.lock] : [0, 1];
+  let best = 0; for (const storage of sts) for (const lock of locks) best = Math.max(best, quote(state.brand, state.model, { ...state, storage, lock, storageUnknown: unknown }) || 0);
   return best || null;
 }
 function go(n) {
@@ -1315,7 +1346,7 @@ function go(n) {
   $("#back").setAttribute("aria-label", n === 1 ? "Start over" : "Back");
   if (n === 1) renderSeries();
   if (n === 2) renderModels();
-  if (n === 3) renderList("#storageOpts", storagesFor(), "storage");
+  if (n === 3) renderStorage();
   if (n === 4) renderList("#usageOpts", USAGE_OPTS, "usage");
   if (n === 5) renderList("#condOpts", COND_OPTS, "cond");
   if (n === 6) renderList("#damageOpts", DAMAGE_OPTS, "damage");
@@ -1372,7 +1403,7 @@ function showDetails() {
   if (!reduce) $("#offerView").animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
 }
 function answerLabels() {
-  const st = storagesFor()[state.storage], out = st && st !== "*" ? [st] : [];
+  const st = state.storageUnknown ? "Passcode-locked / can't check" : storagesFor()[state.storage], out = st && st !== "*" ? [st] : [];
   for (const k in ANSWERS) if (state[k] != null) out.push(ANSWERS[k][state[k]].c);
   return out;
 }
@@ -1417,7 +1448,7 @@ $("#lockForm").addEventListener("submit", e => {
   $("#ref").textContent = ref;
   const firstName = name.value.trim().split(/\s+/)[0];
   $("#doneTitle").textContent = firstName ? `Your price is locked, ${firstName}.` : "Your price is locked.";
-  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? "up to " + fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
+  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? "up to " + fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, storage_unverified: state.storageUnknown ? "yes" : "no", tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
   const body = `Hi! I want to lock in my price. ${ref}\n${lead.device}: ${lead.details}\nOffer: ${lead.offer}\nPaid by: ${lead.pay}\n${lead.meet.startsWith("Mail") ? "Mail in" : "Meet up at " + lead.spot}\n${lead.name}, ${lead.phone}\nPhotos attached: front (screen on) and back.`;
   $("#smsBtn").href = `sms:+1${TEXT_TO}?&body=${encodeURIComponent(body)}`;
   const [first, ...rest] = lead.name.split(/\s+/), mailIn = lead.meet.startsWith("Mail");
