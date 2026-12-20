@@ -8,21 +8,23 @@ For every model / storage / lock / grade:
   - Device Buyers (PROVEN) is the trust anchor
   - an UNPROVEN price can set or raise the buy price only when it is close to
     Device Buyers, or corroborated by a second buyer
+  - buyers are compared on net payout (BestDealPhones minus the 2.9% PayPal fee)
+    BEFORE the winning buyer is chosen
   - Cash for iPhones GR is ingested, then dropped wherever it is a stale outlier
-  - carrier-locked quotes use the lower of generic locked and AT&T prices when
-    AT&T is listed, because the site does not ask which carrier
+  - carrier-locked quotes use only buyers that accept AT&T + T-Mobile + Verizon
+    locked phones; KNO3 NO ATT rows and Mercury T-Mobile-only rows are excluded
   - cracked-back / lens deductions keep the larger buyer deduction
 """
 from __future__ import annotations
 
-import argparse, json, os, sys
+import argparse, hashlib, json, os, re, sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
 from parse_buyers import BUYERS, GRADES, load_all
 
 TOO_OLD = {"iPhone 8", "iPhone 8 Plus", "iPhone X"}
-BDP_PAYPAL_HAIRCUT = 0.029  # BestDeal PayPal-upfront fee, applied when BDP alone sets the price
+BDP_PAYPAL_HAIRCUT = 0.029  # BestDeal PayPal-upfront fee, applied before comparing buyers
 
 
 def close_enough(a, b, pct=0.12, floor=40):
@@ -31,50 +33,57 @@ def close_enough(a, b, pct=0.12, floor=40):
     return abs(a - b) <= max(floor, pct * max(a, b))
 
 
+def net_payout(buyer, gross):
+    """Cash we actually receive. BestDeal PayPal-upfront keeps 2.9%."""
+    if not gross:
+        return None
+    if buyer == "bdp":
+        return int(round(gross * (1 - BDP_PAYPAL_HAIRCUT)))
+    return int(gross)
+
+
 def pick_price(offers, proven_key="db"):
-    """offers: {buyer: price}. Return (price, winner, rejected)."""
-    offers = {b: p for b, p in offers.items() if p}
-    if not offers:
-        return None, None, []
+    """offers: {buyer: gross price}. Compare net payouts, then return (net, winner, rejected, nets, trusted)."""
+    gross = {b: p for b, p in offers.items() if p}
+    if not gross:
+        return None, None, [], {}, {}
+    nets = {b: net_payout(b, p) for b, p in gross.items()}
     rejected = []
-    proven = offers.get(proven_key)
+    proven = nets.get(proven_key)
     trusted = {}
     if proven:
         trusted[proven_key] = proven
-    unproven = {b: p for b, p in offers.items() if b != proven_key}
-    buyers = list(unproven)
+    unproven = {b: p for b, p in nets.items() if b != proven_key}
     for b, p in unproven.items():
         corroborated = any(o != b and close_enough(p, unproven[o], 0.10, 30) for o in unproven)
         if proven:
             if close_enough(p, proven, 0.12, 40) or (corroborated and p <= proven * 1.20):
                 trusted[b] = p
             else:
-                rejected.append((b, p, "outlier vs Device Buyers"))
+                rejected.append((b, gross[b], "outlier vs Device Buyers"))
         elif corroborated:
             trusted[b] = p
         else:
             # Device Buyers no longer lists this cell. Keep the lowest unproven
-            # price so a single sheet cannot inflate the quote.
+            # net so a single sheet cannot inflate the quote.
             trusted[b] = p
-            rejected.append((b, p, "kept lowest unproven price; Device Buyers silent"))
+            rejected.append((b, gross[b], "kept lowest unproven price; Device Buyers silent"))
     # Cash for iPhones GR is a stale template: never let it raise a price.
     if "cfgr" in trusted and proven and trusted["cfgr"] > proven:
-        rejected.append(("cfgr", trusted["cfgr"], "stale sheet cannot raise Device Buyers"))
+        rejected.append(("cfgr", gross["cfgr"], "stale sheet cannot raise Device Buyers"))
         trusted.pop("cfgr")
     if "cfgr" in trusted and not proven:
-        rejected.append(("cfgr", trusted["cfgr"], "stale sheet cannot set a price alone"))
+        rejected.append(("cfgr", gross["cfgr"], "stale sheet cannot set a price alone"))
         trusted.pop("cfgr")
     if not trusted:
-        return None, None, rejected
+        return None, None, rejected, nets, {}
     if proven:
-        winner = max(trusted, key=lambda b: trusted[b])
+        winner = max(trusted, key=lambda b: (trusted[b], b == proven_key))
         price = trusted[winner]
     else:
         winner = min(trusted, key=lambda b: trusted[b])
         price = trusted[winner]
-    if winner == "bdp":
-        price = int(price * (1 - BDP_PAYPAL_HAIRCUT))
-    return price, winner, rejected
+    return price, winner, rejected, nets, trusted
 
 
 def st_key(s):
@@ -94,7 +103,7 @@ def merge_brand(books, brand):
     models = set()
     for book in books.values():
         models.update(book[brand])
-    out, provenance, rejected = {}, {}, []
+    out, provenance, rejected, cell_nets = {}, {}, [], {}
     # Only the proven Device Buyers $0 AT&T rows can zero a locked quote.
     att_zero = set(books["db"].get("att_zero") or [])
     for model in models:
@@ -138,19 +147,25 @@ def merge_brand(books, brand):
                         p = book[brand].get(model, {}).get("P", {}).get(st, {}).get(lock, {}).get(grade)
                         if p:
                             offers[key] = p
-                    price, winner, rej = pick_price(offers)
+                    price, winner, rej, nets, trusted = pick_price(offers)
                     # AT&T is often listed by only one unproven buyer. Use the
-                    # lowest listed AT&T price so a locked quote cannot beat it.
+                    # lowest listed AT&T net so a locked quote cannot beat it.
                     if price is None and lock == "ATT" and offers:
-                        winner = min(offers, key=offers.get)
-                        price = offers[winner]
-                        if winner == "bdp":
-                            price = int(price * (1 - BDP_PAYPAL_HAIRCUT))
+                        nets = {b: net_payout(b, p) for b, p in offers.items() if p}
+                        winner = min(nets, key=nets.get)
+                        price = nets[winner]
+                        trusted = {winner: price}
                     for b, raw, why in rej:
                         rejected.append(f"{brand} {model} {st} {lock} {grade}: {BUYERS[b]['name']} ${raw} ({why})")
                     if price:
                         grades[grade] = price
                         src[grade] = winner
+                        cell_nets.setdefault(model, {}).setdefault(st, {}).setdefault(lock, {})[grade] = {
+                            "winner": winner,
+                            "net": price,
+                            "offers": nets,
+                            "trusted": trusted,
+                        }
                 if grades:
                     P[st][lock] = grades
                     provenance.setdefault(model, {}).setdefault(st, {})[lock] = src
@@ -192,7 +207,7 @@ def merge_brand(books, brand):
         if any((model, st) in att_zero for st in storages):
             rec["att_zero"] = True
         out[model] = rec
-    return out, provenance, rejected
+    return out, provenance, rejected, cell_nets
 
 
 def consistent(P, sts):
@@ -258,6 +273,71 @@ def db_unlocked(books):
     return out
 
 
+def bdp_parts_ok(model):
+    if not model or model in TOO_OLD:
+        return False
+    if model.startswith(("iPhone 14", "iPhone 13", "iPhone 12", "iPhone 11")):
+        return True
+    return model in {"iPhone XR", "iPhone XS", "iPhone XS Max", "iPhone SE (2nd gen)", "iPhone SE (3rd gen)"}
+
+
+def merge_parts_table(books, key, allowed):
+    """Merge parts / iCloud / Knox prices from buyers that actually accept them."""
+    models = set()
+    for buyer, book in books.items():
+        if buyer in allowed:
+            models.update(book.get(key) or {})
+    out, src, nets = {}, {}, {}
+    for model in models:
+        rec, winners, cell = {}, {}, {}
+        backs = []
+        for buyer in allowed:
+            row = (books[buyer].get(key) or {}).get(model) or {}
+            if row.get("back"):
+                backs.append(row["back"])
+        if backs:
+            rec["back"] = max(backs)
+        for grade in ("AB", "C", "D", "DOA"):
+            offers = {}
+            for buyer in allowed:
+                if buyer == "bdp" and not bdp_parts_ok(model):
+                    continue
+                p = ((books[buyer].get(key) or {}).get(model) or {}).get(grade)
+                if p:
+                    offers[buyer] = p
+            price, winner, _, offer_nets, trusted = pick_price(offers)
+            if price:
+                rec[grade] = price
+                winners[grade] = winner
+                cell[grade] = {"winner": winner, "net": price, "offers": offer_nets, "trusted": trusted}
+        if rec:
+            out[model] = rec
+            src[model] = winners
+            nets[model] = cell
+    return out, src, nets
+
+
+def merge_icloud(books):
+    """iCloud / MDM parts prices come only from buyers that accept those phones."""
+    return merge_parts_table(books, "icloud", ("db", "kno3", "bdp"))
+
+
+def cache_bust(prices_path, html_path, source_date):
+    digest = hashlib.sha256(open(prices_path, "rb").read()).hexdigest()[:8]
+    version = f"{source_date}-{digest}"
+    html = open(html_path, encoding="utf-8").read()
+    updated, n = re.subn(
+        r'<script src="prices\.js(?:\?v=[^"]*)?"></script>',
+        f'<script src="prices.js?v={version}"></script>',
+        html,
+        count=1,
+    )
+    if n != 1:
+        raise SystemExit(f"cache-bust: could not find prices.js script tag in {html_path}")
+    open(html_path, "w", encoding="utf-8").write(updated)
+    return version
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", required=True)
@@ -267,14 +347,18 @@ def main():
     ap.add_argument("--cfgr", required=True)
     ap.add_argument("out", nargs="?", default="prices.js")
     ap.add_argument("--provenance", default="tools/price_provenance.json")
+    ap.add_argument("--html", default="index.html")
     args = ap.parse_args()
     books = load_all({"db": args.db, "bdp": args.bdp, "mercury": args.mercury, "kno3": args.kno3, "cfgr": args.cfgr})
-    iph, iph_src, iph_rej = merge_brand(books, "iphone")
-    sam, sam_src, sam_rej = merge_brand(books, "samsung")
-    ipd, ipd_src, ipd_rej = merge_brand(books, "ipad")
+    iph, iph_src, iph_rej, iph_nets = merge_brand(books, "iphone")
+    sam, sam_src, sam_rej, sam_nets = merge_brand(books, "samsung")
+    ipd, ipd_src, ipd_rej, ipd_nets = merge_brand(books, "ipad")
     iph, f1 = finish(iph)
     sam, f2 = finish(sam)
     ipd, f3 = finish(ipd)
+    icloud, icloud_src, icloud_nets = merge_icloud(books)
+    parts_samsung, parts_samsung_src, parts_samsung_nets = merge_parts_table(books, "parts_samsung", ("db", "mercury"))
+    parts_ipad, parts_ipad_src, parts_ipad_nets = merge_parts_table(books, "parts_ipad", ("db", "kno3"))
     data = {
         "updated": date.today().isoformat(),
         "source_date": "2026-12-17",
@@ -282,26 +366,52 @@ def main():
         "iphone": dict(sorted(((k, v) for k, v in iph.items() if k not in TOO_OLD), key=lambda kv: model_sort(kv[0]))),
         "samsung": dict(sorted(sam.items(), key=lambda kv: model_sort(kv[0]))),
         "ipad": dict(sorted(ipd.items(), key=lambda kv: (kv[0].split(" (")[0].split('"')[0], model_sort(kv[0])))),
-        "icloud": books["db"]["icloud"],
+        "icloud": dict(sorted(icloud.items(), key=lambda kv: model_sort(kv[0]))),
+        "parts_samsung": dict(sorted(parts_samsung.items(), key=lambda kv: model_sort(kv[0]))),
+        "parts_ipad": dict(sorted(parts_ipad.items(), key=lambda kv: (kv[0].split(" (")[0].split('"')[0], model_sort(kv[0])))),
         "iphone_db": db_unlocked(books),
     }
     open(args.out, "w").write("/* Generated by tools/build_prices.py from the 2026-12-17 buyer workbooks. Do not edit by hand. */\nwindow.PRICES = " + json.dumps(data, separators=(",", ":")) + ";\n")
+    version = cache_bust(args.out, args.html, data["source_date"])
+    data["cache_bust"] = version
     prov = {
         "updated": data["updated"],
         "buyers": data["buyers"],
+        "cache_bust": version,
+        "paypal_fee_bdp": BDP_PAYPAL_HAIRCUT,
         "notes": {k: books[k]["notes"] + books[k]["skipped"] for k in books},
         "att_zero_device_buyers": sorted(f"{m} {s}" for m, s in books["db"]["att_zero"]),
+        "kno3_no_att": sorted(f"{m} {s}" for m, s in books["kno3"].get("no_att") or []),
+        "kno3_att_ask_used": sorted(books["kno3"].get("kno3_att_ask") or []),
+        "icloud": icloud_src,
+        "parts_samsung": parts_samsung_src,
+        "parts_ipad": parts_ipad_src,
         "iphone": iph_src,
         "samsung": sam_src,
         "ipad": ipd_src,
+        "nets": {"iphone": iph_nets, "samsung": sam_nets, "ipad": ipd_nets, "icloud": icloud_nets, "parts_samsung": parts_samsung_nets, "parts_ipad": parts_ipad_nets},
         "rejected": (iph_rej + sam_rej + ipd_rej)[:400],
         "rejected_count": len(iph_rej) + len(sam_rej) + len(ipd_rej),
+        "eligibility": [
+            "General Carrier Locked uses only buyers that accept AT&T, T-Mobile and Verizon locked phones.",
+            "KNO3 NO ATT rows and KNO3 used locked rows with AT&T ASK are excluded from general Carrier Locked.",
+            "Mercury T-Mobile-only rows are excluded from general Carrier Locked.",
+            "BestDealPhones FLEX = LOCK; AT&T sealed locked quotes use the open-box price.",
+            "BestDealPhones For Parts is used only for iPhone 14 Pro Max and older, after the 2.9% PayPal fee.",
+            "Mercury is not taking iCloud-locked iPhones; Parts Only is used for Samsung Knox Guard/Demo only. DTS is ignored.",
+            "iCloud Activation Locked / MDM Locked iPhone prices come from Device Buyers iCloudParts Only, KNO3 PartsIC, and BestDeal For Parts (14 and older).",
+            "Samsung Knox / parts prices come from Device Buyers iCloudParts Only and Mercury Parts Only.",
+            "Account-locked quotes require Clean status, not Lost/Stolen, restored to Hello, with proof of purchase and ID.",
+            "Blacklisted unlocked iPhones use Device Buyers only, minus $20, with a $75 profit floor.",
+            "Cash for iPhones GR stays excluded as stale / incomplete / #REF!.",
+            "BestDealPhones net payout is gross * (1 - 0.029), rounded to the nearest dollar, before buyers are compared.",
+        ],
     }
     os.makedirs(os.path.dirname(args.provenance) or ".", exist_ok=True)
     open(args.provenance, "w").write(json.dumps(prov, indent=2))
     for k in ("iphone", "samsung", "ipad"):
         print(k, len(data[k]), "models:", ", ".join(data[k]))
-    print("icloud", len(data["icloud"]))
+    print("icloud", len(data["icloud"]), "samsung parts", len(data["parts_samsung"]), "ipad parts", len(data["parts_ipad"]))
     print("rejected unproven/outlier cells:", prov["rejected_count"])
     print("evened out:", ", ".join(f1 + f2 + f3) or "nothing")
     # winner tally
@@ -313,6 +423,7 @@ def main():
                     for winner in lock.values():
                         tally[winner] = tally.get(winner, 0) + 1
     print("price-setting buyer counts:", tally)
+    print("cache-bust", version)
 
 
 if __name__ == "__main__":

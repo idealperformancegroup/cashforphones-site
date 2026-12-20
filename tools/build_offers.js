@@ -54,9 +54,18 @@ for (const [brand, title] of BRANDS) {
         const parts = CONDS.map(([c, a]) => `${c} ${both(brand, model, { storage: si, lock, black: 0, ...a })}`);
         lines.push(`${name} | ${lockName} | ${parts.join("; ")}; Won't turn on: hand off to Hen`);
       }
-      if (brand === "iphone") {
-        const ic = quote(brand, model, { storage: si, usage: 2, cond: 0, damage: 0, lock: 3, black: 0 });
-        lines.push(`${name} | iCloud locked | ${ic ? `$${ic} flat, no haggle, only if no cracks or damage and not blacklisted` : "no set price, hand off to Hen"}`);
+      {
+        const icConds = [
+          ["Like new", { usage: 2, cond: 0, damage: 0, parts: 0 }],
+          ["Cracked screen", { usage: 2, cond: 1, damage: 1, parts: 0 }],
+          ["Cracked back", { usage: 2, cond: 1, damage: 2, parts: 0 }],
+          ["Screen and back cracked", { usage: 2, cond: 1, damage: 3, parts: 0 }],
+          ["Something doesn't work", { usage: 2, cond: 1, damage: 4, parts: 0 }],
+          ["Won't turn on", { usage: 2, cond: 1, damage: 5, parts: 0 }]
+        ];
+        const icParts = icConds.map(([c, a]) => `${c} ${both(brand, model, { storage: si, lock: 3, black: 0, ...a })}`);
+        const lockName = brand === "iphone" ? "iCloud locked" : "Account locked";
+        lines.push(`${name} | ${lockName} | ${icParts.join("; ")}. Clean status only, not Lost or Stolen, restored to Hello, proof of purchase and ID required.`);
       }
     });
   }
@@ -69,7 +78,7 @@ const rules = [
   "Each other line is one phone: model and storage | lock status | condition, then three dollar amounts: OPEN > COUNTER > MAX.",
   "OPEN is the first offer. COUNTER is the one step up if the seller pushes back. MAX is the most we ever pay for that phone in that condition. Never go above MAX.",
   "All offers are \"up to\" amounts, confirmed after a quick in-person check. Payment is cash, Cash App or Zelle.",
-  "\"text offer\" means there is no set price: hand off to Hen. Phones that won't turn on, blacklisted, MDM-locked, prepaid-carrier (Straight Talk, Tracfone, Total, Xfinity) and other brands: hand off to Hen.",
+  "\"text offer\" means there is no set price: hand off to Hen. Blacklisted phones that are also account-locked, prepaid-carrier (Straight Talk, Tracfone, Total, Xfinity) and other brands: hand off to Hen. Account-locked / iCloud / MDM / Knox phones are parts quotes: Clean status only, not Lost or Stolen, restored to the Hello screen, proof of purchase and ID required. Anything under $10 or under $50 profit is a text offer.",
   "Conditions: Like new = no visible scratches. Good = light scratches. Fair = heavy scratches or dents. Something doesn't work = Face ID, camera, speaker, buttons or charging. Financed = still paying it off. Aftermarket screens and batteries under 80% are confirmed at inspection and can lower the offer."
 ];
 const txt = [...rules, "", ...sections.flatMap(([t, l]) => [`== ${t} ==`, ...l, ""])].join("\n");

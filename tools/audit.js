@@ -11,6 +11,10 @@ Checks:
   sheet        no worse answer pays more than a better one in prices.js (grade, lock, storage)
   att-zero     AT&T $0 models never quote a carrier-locked phone above the AT&T buy price
   parts        aftermarket screens quote at Grade D; battery under 80% never pays more than the clean quote
+  parts-icloud every iCloud / parts quote leaves at least $50 profit against an accepting buyer's net
+  net-fees     buyers are compared on net payout; a lower-net buyer cannot beat a higher-net buyer
+  eligibility  general Carrier Locked is never priced from KNO3 NO ATT / Mercury T-Mobile / Mercury iCloud
+  cache-bust   index.html loads prices.js with the hash written by tools/build_prices.py
 */
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
@@ -27,8 +31,8 @@ const code = [
   pick("const MARGIN", "const TEXT_TO"),
   pick("const GRADES =", "function estimate()"),
 ].join("\n").replace(/^const /gm, "var ").replace(/^function familyOf/m, "var familyOf = function");
-const sandbox = new Function("PRICES", "window", code + "\nreturn { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, BLACKLIST_DED, ICLOUD_FLAT };");
-const { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, BLACKLIST_DED } = sandbox(PRICES, window);
+const sandbox = new Function("PRICES", "window", code + "\nreturn { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, BLACKLIST_DED, MIN_OFFER };");
+const { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, BLACKLIST_DED, MIN_OFFER } = sandbox(PRICES, window);
 
 const problems = {}; const add = (k, s) => (problems[k] = problems[k] || []).push(s);
 const GRADES = ["S", "O", "A", "B", "BC", "C", "D", "DOA"];
@@ -78,11 +82,28 @@ for (const k of ["iphone", "samsung", "ipad"]) {
         if (buyer == null && grade === "S") buyer = g?.O ?? g?.A;
         if (buyer == null && grade === "O") buyer = g?.A;
         if (buyer == null && grade === "BC" && g) buyer = g.B != null && g.C != null ? (g.B + g.C) / 2 : g.C;
-        if (lock === 3) { // iCloud: flat offer against Device Buyers' iCloud/parts price
-          const ic = PRICES.icloud?.[m];
-          if (v != null && (!ic || v > ic.AB - 20)) add("over-buyer", `${m} ${d.st[st]} iCloud: offer $${v} vs buyer $${ic?.AB}`);
-          continue;
-        }
+        if (lock === 3) { // iCloud / parts: 30% margin, $50 floor, against an accepting buyer's net
+          const ic = k === "iphone" ? PRICES.icloud?.[m] : k === "samsung" ? PRICES.parts_samsung?.[m] : PRICES.parts_ipad?.[m];
+          if (black === 2) { if (v != null) add("parts-icloud", `${m} ${d.st[st]} iCloud blacklisted should be a text offer`); continue; }
+          if (v == null) continue;
+          if (!ic) { add("parts-icloud", `${m} ${d.st[st]} iCloud offer $${v} but no accepting buyer price`); continue; }
+          let grade = "AB";
+          if (usage === 2 && cond === 2) grade = "C";
+          if (damage === 1 || damage === 3) grade = "C";
+          if (damage === 4 || parts === 1 || parts === 3) grade = "D";
+          if (damage === 5) grade = "DOA";
+          let buyer = ic[grade] ?? (grade === "DOA" ? ic.D : null);
+          let ded = (damage === 2 || damage === 3) && ic.back ? ic.back : 0;
+          if (buyer == null) { add("parts-icloud", `${m} iCloud ${grade}: offer $${v} but no buyer price`); continue; }
+          const profit = buyer - ded - v;
+          if (v > buyer - ded) add("over-buyer", `${m} ${d.st[st]} iCloud ${grade}: offer $${v} vs buyer $${buyer - ded}`);
+          if (profit < RULE.min) {
+            const clean = quote(k, m, { storage: st, usage, cond, damage, parts, lock: 0, black: 0 });
+            const lockedQ = quote(k, m, { storage: st, usage, cond, damage, parts, lock: 1, black: 0 });
+            const cap = Math.max(clean || 0, lockedQ || 0);
+            if (!(cap && v === cap && profit >= 0)) add("parts-icloud", `${m} ${d.st[st]} iCloud ${grade}: buyer $${buyer - ded}, offer $${v}, profit $${profit} < $50`);
+          }
+        } else {
         if (v == null) continue;
         if (buyer == null) { add("over-buyer", `${m} ${d.st[st]} ${JSON.stringify(a)}: offer $${v} but no buyer price`); continue; }
         if (lock === 2) buyer *= FINANCED_FACTOR;
@@ -92,6 +113,7 @@ for (const k of ["iphone", "samsung", "ipad"]) {
         else if (black !== 2) {
           const cap = Math.max(RULE.min, (buyer - ded) * RULE.pct);
           if (margin > cap + 5) add("margin", `${m} ${d.st[st]} ${JSON.stringify(a)}: buyer $${Math.round(buyer - ded)}, offer $${v}, margin $${Math.round(margin)} (over $${Math.round(cap)})`);
+        }
         }
       }
     // progression, as the seller answers in order
@@ -130,8 +152,85 @@ for (const m of ["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 13"]) {
 if (!/Your price is locked\."/.test(html) || /Your price is locked, you/.test(html)) add("copy", "blank-name confirmation copy is wrong");
 if (!html.includes("id=\"partsOpts\"")) add("copy", "parts and battery step is missing");
 
+const crypto = require("crypto");
+const pricesPath = process.argv[3] || path.join(root, "prices.js");
+const pricesRaw = fs.readFileSync(pricesPath);
+const provPath = path.join(root, "tools", "price_provenance.json");
+const prov = fs.existsSync(provPath) ? JSON.parse(fs.readFileSync(provPath, "utf8")) : null;
+const digest = crypto.createHash("sha256").update(pricesRaw).digest("hex").slice(0, 8);
+const expectV = `${PRICES.source_date || "2026-12-17"}-${digest}`;
+const tag = html.match(/<script src="prices\.js\?v=([^"]+)"><\/script>/);
+if (!tag) add("cache-bust", "index.html is missing prices.js?v= cache-buster");
+else if (tag[1] !== expectV) add("cache-bust", `index.html cache-buster ${tag[1]} != ${expectV}`);
+if (prov && prov.cache_bust && prov.cache_bust !== expectV) add("cache-bust", `provenance cache_bust ${prov.cache_bust} != ${expectV}`);
+
+if (prov) {
+  const rejected = (prov.rejected || []).join("\n");
+  for (const brand of ["iphone", "samsung", "ipad"]) {
+    const table = prov.nets?.[brand] || {};
+    for (const model of Object.keys(table)) {
+      for (const st of Object.keys(table[model])) {
+        for (const lock of Object.keys(table[model][st])) {
+          for (const grade of Object.keys(table[model][st][lock])) {
+            const cell = table[model][st][lock][grade];
+            const offers = cell.offers || {};
+            const trusted = cell.trusted || {};
+            const winner = cell.winner;
+            const winNet = offers[winner];
+            if (winNet == null) { add("net-fees", `${brand} ${model} ${st} ${lock} ${grade}: winner ${winner} has no net`); continue; }
+            if (cell.net !== winNet) add("net-fees", `${brand} ${model} ${st} ${lock} ${grade}: stored net $${cell.net} != winner net $${winNet}`);
+            const trustedNets = Object.values(trusted);
+            if (trusted.db != null && trustedNets.length && winNet < Math.max(...trustedNets)) {
+              add("net-fees", `${brand} ${model} ${st} ${lock} ${grade}: winner ${winner} net $${winNet} is below a trusted buyer`);
+            }
+            if (trusted.db == null && trustedNets.length && winNet > Math.min(...trustedNets)) {
+              add("net-fees", `${brand} ${model} ${st} ${lock} ${grade}: Device Buyers silent, winner ${winner} net $${winNet} is above the lowest trusted buyer`);
+            }
+            if (offers.db != null && offers.bdp != null && offers.bdp < offers.db && winner === "bdp") {
+              add("net-fees", `${brand} ${model} ${st} ${lock} ${grade}: BestDeal net $${offers.bdp} beat Device Buyers $${offers.db}`);
+            }
+            if (winner === "cfgr") add("eligibility", `${brand} ${model} ${st} ${lock} ${grade}: Cash for iPhones GR set the price`);
+            if (lock === "L" && winner === "kno3" && ["S", "O"].includes(grade) && (prov.kno3_no_att || []).includes(`${model} ${st}`)) {
+              add("eligibility", `${model} ${st} ${grade}: KNO3 NO ATT row priced general Carrier Locked`);
+            }
+            if (lock === "L" && winner === "kno3" && (prov.kno3_att_ask_used || []).includes(model) && !["S", "O"].includes(grade)) {
+              add("eligibility", `${model} ${st} ${grade}: KNO3 used AT&T ASK row priced general Carrier Locked`);
+            }
+          }
+        }
+      }
+    }
+  }
+  for (const [model, grades] of Object.entries(prov.icloud || {})) {
+    for (const [grade, winner] of Object.entries(grades)) {
+      if (winner === "mercury") add("eligibility", `${model} iCloud ${grade}: Mercury priced an iCloud iPhone`);
+      if (winner === "bdp" && !/^iPhone (14|13|12|11|XR|XS)/.test(model) && !/SE \(/.test(model)) {
+        add("eligibility", `${model} iCloud ${grade}: BestDeal For Parts used on a 15-or-newer iPhone`);
+      }
+      if (winner && !["db", "kno3", "bdp"].includes(winner)) add("eligibility", `${model} iCloud ${grade}: ${winner} is not an iCloud buyer`);
+    }
+  }
+  for (const [model, grades] of Object.entries(prov.parts_samsung || {})) {
+    for (const [grade, winner] of Object.entries(grades)) {
+      if (winner && !["db", "mercury"].includes(winner)) add("eligibility", `${model} Samsung parts ${grade}: ${winner} is not a Samsung parts buyer`);
+    }
+  }
+  const notes = JSON.stringify(prov.notes || {});
+  if (!/not taking iCloud/i.test(notes)) add("eligibility", "provenance is missing Mercury iCloud refusal");
+  if (!/DTS/i.test(notes)) add("eligibility", "provenance is missing Mercury DTS skip");
+  if (!/For Parts/i.test(notes)) add("eligibility", "provenance is missing BestDeal For Parts skip");
+}
+
+const p16 = PRICES.iphone?.["iPhone 16 Pro"]?.P?.["256GB"]?.U?.S;
+if (p16 !== 765) add("net-fees", `iPhone 16 Pro 256GB Unlocked Sealed buyer price is $${p16}, expected Device Buyers $765`);
+if (prov?.iphone?.["iPhone 16 Pro"]?.["256GB"]?.U?.S !== "db") add("net-fees", "iPhone 16 Pro 256GB Unlocked Sealed winner is not Device Buyers");
+const q16 = quote("iphone", "iPhone 16 Pro", { storage: 1, usage: 0, lock: 0, black: 0 });
+if (q16 !== 535) add("net-fees", `iPhone 16 Pro 256GB Unlocked Sealed quote is $${q16}, expected $535 at 30% margin`);
+if (!/Clean status/.test(html) || !/Hello screen/.test(html)) add("copy", "account-locked Clean / Hello / proof-of-purchase copy is missing");
+if (/ICLOUD_FLAT/.test(html)) add("parts-icloud", "index.html still uses hardcoded ICLOUD_FLAT");
+
 const names = Object.keys(problems);
 console.log(`Audited ${quotes.toLocaleString()} quotes across ${Object.values(PRICES).filter(x => typeof x === "object").length} price tables (prices updated ${PRICES.updated}).`);
-if (!names.length) { console.log("All checks passed: margin, over-buyer, progression, labels, sheet, att-zero, parts, copy."); process.exit(0); }
+if (!names.length) { console.log("All checks passed: margin, over-buyer, progression, labels, sheet, att-zero, parts, parts-icloud, copy, net-fees, eligibility, cache-bust."); process.exit(0); }
 for (const n of names) { console.log(`\n${n}: ${problems[n].length} problem(s)`); console.log(problems[n].slice(0, 15).map(x => "  " + x).join("\n")); }
 process.exit(1);
