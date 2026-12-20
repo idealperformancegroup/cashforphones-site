@@ -851,6 +851,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
       <div class="faq">
         <details open><summary>Do you really buy financed phones?</summary><p>Yes. A phone that's still being paid off is worth less than one that's paid off, because the carrier can block it if the balance isn't paid. Choose "Still paying it off" in the quote and the price already reflects that.</p></details>
         <details><summary>What if my screen is cracked or it won't turn on?</summary><p>We still buy it. Cracked screens, cracked backs and devices that won't power on all get an offer. Choose the matching condition in the quote.</p></details>
+        <details><summary>Do you buy iCloud or Google locked phones?</summary><p>Yes, as parts, when a buyer on our sheet accepts that lock. The phone must be Clean status, not Lost or Stolen, restored to the Hello screen, and you need proof of purchase and a valid ID at the meetup. Damaged and dead phones are priced from the parts grades on those sheets.</p></details>
         <details><summary>Can I mail my phone in?</summary><p>Yes, from anywhere in the US. Lock in your price, choose "Mail it in", and we'll text you the shipping details. When it arrives we inspect it, send you the final price, and pay you.</p></details>
         <details><summary>What do I need to bring?</summary><p>The device, a valid photo ID, and your passcode or account login so we can sign you out together. Bring the charger or box if you have them.</p></details>
         <details><summary>What happens to my photos and data?</summary><p>Back up anything you want to keep first. When we meet, we sign out of your account and factory reset the device with you there.</p></details>
@@ -864,7 +865,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
 </main>
 </div>
 
-<script src="prices.js"></script>
+<script src="prices.js?v=2026-12-17-7b8f09f1"></script>
 <script>
 /* ============================================================
    PRICING CONFIG (PLACEHOLDER NUMBERS)
@@ -926,7 +927,7 @@ const LOCK_OPTS = [
   { b: "Paid off and unlocked", s: "Works with any carrier", tag: ["Top price", "g"], c: "Unlocked" },
   { b: "Paid off, carrier locked", s: "Locked to AT&T, Verizon, T-Mobile or another carrier", c: "Carrier locked" },
   { b: "Still paying it off", s: "There's a balance left on the phone", tag: ["We buy it", "w"], c: "Financed" },
-  { b: "Signed into an account I can't remove", s: "iCloud or Google lock. Proof of purchase required", tag: ["Parts value", "b"], c: "Account locked" }
+  { b: "Signed into an account I can't remove", s: "iCloud or Google lock. Must be Clean status, not Lost or Stolen, restored to the Hello screen. Proof of purchase and ID required.", tag: ["Parts value", "b"], c: "Account locked" }
 ];
 const USAGE_OPTS = [
   { b: "New, sealed in the box", s: "Never opened", tag: ["Top price", "g"], c: "New, sealed" },
@@ -965,8 +966,8 @@ const LOCKED_FALLBACK = 0.8; // no carrier-locked prices on the sheets (iPads): 
 const FINANCED_FACTOR = 0.8; // still being paid off: locked price x this, to cover the risk of it being blacklisted later
 const BLACKLIST_DED = 20; // blacklisted: only Device Buyers buys (unlocked iPhones only), at their price minus $20; anything else gets a text offer
 const RISKY_MARGIN_MIN = 75; // higher profit floor on blacklisted phones: one buyer, and they can be returned
-const ICLOUD_FLAT = { 16: 100, 15: 50, 14: 50, 13: 25 }; // iCloud-locked iPhones in good shape: flat offer by series (16 and newer = $100)
 const MIN_OFFER = 10; // anything lower becomes "we'll text you an offer"
+const PARTS_NOTE = "Account-locked phones must be Clean status (not Lost or Stolen), restored to the Hello screen, with proof of purchase and ID at meetup.";
 const HOLD_MIN = 10; // online price guarantee, in minutes
 /* Meetup spots: public, camera-covered places (police lots, libraries, Starbucks, CC's Coffee House)
    spread out so most sellers have one within about 2 miles. Sellers enter a ZIP or share their
@@ -1240,11 +1241,26 @@ function quote(brand, model, a, m = MARGIN) {
     if (brand !== "iphone" || lockKey !== "U" || a.lock === 3 || !dbRow) return null;
     g = dbRow; std = g.B ?? g.A; deds += BLACKLIST_DED; minMargin = RISKY_MARGIN_MIN;
   }
-  if (a.lock === 3) { // iCloud / account locked: flat offer for undamaged iPhones, everything else gets a text offer
-    const n = +(model.match(/^iPhone (\d+)/) || [])[1], ic = PRICES.icloud?.[model];
-    if (brand !== "iphone" || !n || /e$/.test(model) || a.cond === 2 || (a.damage ?? 0) > 0 || (a.parts ?? 0) > 0 || a.black === 2) return null;
-    const flat = ICLOUD_FLAT[Math.min(n, 16)];
-    return flat && ic && ic.AB - flat >= 20 ? flat : null; // never offer more than Device Buyers pays minus $20
+  if (a.lock === 3) { // iCloud / Google / MDM / parts: sheet grades from buyers that accept those phones
+    if (a.black === 2) return null;
+    const ic = brand === "iphone" ? PRICES.icloud?.[model] : brand === "samsung" ? PRICES.parts_samsung?.[model] : PRICES.parts_ipad?.[model];
+    if (!ic) return null;
+    let grade = "AB";
+    if (a.usage === 2 && a.cond === 2) grade = "C";
+    if (a.damage === 1 || a.damage === 3) grade = "C";
+    if (a.damage === 4 || a.parts === 1 || a.parts === 3) grade = "D";
+    if (a.damage === 5) grade = "DOA";
+    let p = ic[grade] ?? (grade === "DOA" ? ic.D : null);
+    if (p == null) return null;
+    let deds = 0;
+    if ((a.damage === 2 || a.damage === 3) && ic.back) deds += ic.back;
+    const margin = Math.min(m.max, Math.max(m.min, (p - deds) * m.pct));
+    let v = Math.floor((p - deds - margin) / 5) * 5;
+    const clean = quote(brand, model, { ...a, lock: 0, black: 0 }, m);
+    const locked = quote(brand, model, { ...a, lock: 1, black: 0 }, m);
+    const cap = Math.max(clean || 0, locked || 0);
+    if (cap && v > cap) v = cap; // an account-locked phone never pays more than the same phone clean
+    return v >= MIN_OFFER ? v : null;
   }
   let grade = a.usage == null || a.usage === 0 ? "S" : a.usage === 1 ? "O" : ["A", "B", "BC"][a.cond ?? 0];
   if (cracked) grade = worse(grade, "C");
@@ -1342,7 +1358,7 @@ function showOffer() {
   const v = estimate(), c = CATALOG[state.brand], el = $("#offerAmt");
   if (!v) { el.textContent = "Custom offer"; $("#offerRange").textContent = "We'll look up your exact model and text you a price, usually within the hour."; }
   else {
-    el.textContent = fmt(v); $("#offerRange").textContent = "Final price after a quick 2-minute check in person.";
+    el.textContent = fmt(v); $("#offerRange").textContent = state.lock === 3 ? "Final price after a quick 2-minute check in person. " + PARTS_NOTE : "Final price after a quick 2-minute check in person.";
     if (!reduce) { const t0 = performance.now(); const s = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = fmt(v * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(s); }; requestAnimationFrame(s); }
   }
   $("#summary").textContent = [state.model, ...answerLabels()].join(" · ");
