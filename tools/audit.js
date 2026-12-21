@@ -4,8 +4,9 @@ Usage: node tools/audit.js [index.html] [prices.js]
 Exits 1 and prints each problem when a check fails, 0 when everything is clean.
 
 Checks:
-  margin       every standard quote leaves max($50, 30% of the buyer price) (plus $5 rounding) under the buyer price; blacklisted at least $75
+  margin       every standard quote leaves max($50, 30% of the buyer price) (plus $5 rounding) under the buyer price
   over-buyer   no quote of any kind pays more than the buyer pays us
+  blacklist    a blacklisted / lost / stolen answer never produces an offer
   progression  the number shown never goes up as the seller answers (series -> model -> storage -> ... -> blacklist)
   labels       each model's "Up to" label equals the best quote that model can reach
   sheet        no worse answer pays more than a better one in prices.js (grade, lock, storage)
@@ -23,7 +24,7 @@ const html = fs.readFileSync(process.argv[2] || path.join(root, "index.html"), "
 global.window = {}; eval(fs.readFileSync(process.argv[3] || path.join(root, "prices.js"), "utf8"));
 const PRICES = window.PRICES;
 // Hen's rules, written here on purpose (not read from the page) so a bad edit to the page gets caught
-const RULE = { min: 50, pct: 0.3, blacklistMin: 75 };
+const RULE = { min: 50, pct: 0.3 };
 
 // Pull the pricing code straight out of the page so the audit always tests what is live
 const pick = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error("audit: can't find " + a); return html.slice(i, j); };
@@ -32,8 +33,8 @@ const code = [
   pick("const MARGIN", "const TEXT_TO"),
   pick("const GRADES =", "function estimate()"),
 ].join("\n").replace(/^const /gm, "var ").replace(/^function familyOf/m, "var familyOf = function");
-const sandbox = new Function("PRICES", "window", code + "\nreturn { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, BLACKLIST_DED, MIN_OFFER };");
-const { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, BLACKLIST_DED, MIN_OFFER } = sandbox(PRICES, window);
+const sandbox = new Function("PRICES", "window", code + "\nreturn { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, MIN_OFFER };");
+const { quote, bestQuote, familyOf, worse, MARGIN, LOCKED_FALLBACK, FINANCED_FACTOR, MIN_OFFER } = sandbox(PRICES, window);
 
 const problems = {}; const add = (k, s) => (problems[k] = problems[k] || []).push(s);
 const GRADES = ["S", "O", "A", "B", "BC", "C", "D", "DOA"];
@@ -64,11 +65,11 @@ for (const k of ["iphone", "samsung", "ipad"]) {
     for (let st = 0; st < d.st.length; st++) for (const usage of [0, 1, 2]) for (const cond of usage === 2 ? [0, 1, 2] : [undefined])
       for (const damage of usage === 2 ? [0, 1, 2, 3, 4, 5] : [undefined]) for (const parts of usage === 2 ? [0, 1, 2, 3] : [undefined]) for (const lock of [0, 1, 2, 3]) for (const black of [0, 1, 2]) {
         const a = { storage: st, usage, cond, damage, parts, lock, black }, v = quote(k, m, a); quotes++;
+        if (black === 2) { if (v != null) add("blacklist", `${m} ${d.st[st]} ${JSON.stringify(a)}: blacklisted quote $${v} should be declined`); continue; }
         // the buyer price for exactly these answers
         const row = d.P[d.st[st]], lk = lock === 0 ? "U" : "L";
         let g = row[lk] || (lk === "L" && row.U ? Object.fromEntries(Object.entries(row.U).map(([x, p]) => [x, p * LOCKED_FALLBACK])) : null);
-        if (black === 2) g = PRICES.iphone_db?.[m]?.[d.st[st]];
-        let grade = usage === 0 ? "S" : usage === 1 ? "O" : ["A", "B", "BC"][cond], ded = black === 2 ? BLACKLIST_DED : 0;
+        let grade = usage === 0 ? "S" : usage === 1 ? "O" : ["A", "B", "BC"][cond], ded = 0;
         if (damage === 1 || damage === 3) grade = worse(grade, "C");
         if (damage === 2 || damage === 3) { if (d.back) ded += d.back; else grade = worse(grade, "C"); }
         if (damage === 4) grade = worse(grade, "D");
@@ -85,7 +86,6 @@ for (const k of ["iphone", "samsung", "ipad"]) {
         if (buyer == null && grade === "BC" && g) buyer = g.B != null && g.C != null ? (g.B + g.C) / 2 : g.C;
         if (lock === 3) { // iCloud / parts: 30% margin, $50 floor, against an accepting buyer's net
           const ic = k === "iphone" ? PRICES.icloud?.[m] : k === "samsung" ? PRICES.parts_samsung?.[m] : PRICES.parts_ipad?.[m];
-          if (black === 2) { if (v != null) add("parts-icloud", `${m} ${d.st[st]} iCloud blacklisted should be a text offer`); continue; }
           if (v == null) continue;
           if (!ic) { add("parts-icloud", `${m} ${d.st[st]} iCloud offer $${v} but no accepting buyer price`); continue; }
           let grade = "AB";
@@ -109,9 +109,9 @@ for (const k of ["iphone", "samsung", "ipad"]) {
         if (buyer == null) { add("over-buyer", `${m} ${d.st[st]} ${JSON.stringify(a)}: offer $${v} but no buyer price`); continue; }
         if (lock === 2) buyer *= FINANCED_FACTOR;
         const margin = buyer - ded - v;
-        const floor = black === 2 ? RULE.blacklistMin : RULE.min;
+        const floor = RULE.min;
         if (margin < floor) add(margin < 0 ? "over-buyer" : "margin", `${m} ${d.st[st]} ${JSON.stringify(a)}: buyer $${Math.round(buyer - ded)}, offer $${v}, margin $${Math.round(margin)}`);
-        else if (black !== 2) {
+        else {
           const cap = Math.max(RULE.min, (buyer - ded) * RULE.pct);
           if (margin > cap + 5) add("margin", `${m} ${d.st[st]} ${JSON.stringify(a)}: buyer $${Math.round(buyer - ded)}, offer $${v}, margin $${Math.round(margin)} (over $${Math.round(cap)})`);
         }
@@ -152,8 +152,26 @@ for (const m of ["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 13"]) {
 }
 if (!/Your price is locked\."/.test(html) || /Your price is locked, you/.test(html)) add("copy", "blank-name confirmation copy is wrong");
 if (!html.includes("id=\"partsOpts\"")) add("copy", "parts and battery step is missing");
-if (!/We do not buy stolen phones/.test(html)) add("copy", "stolen-phone policy is missing from Our promise");
+if (!/We do not buy blacklisted, lost, or stolen phones/.test(html)) add("copy", "blacklist / stolen-phone policy is missing from Our promise");
 if (!/Do you buy stolen or lost phones\?/.test(html)) add("copy", "stolen-phone FAQ is missing");
+if (!/Do you buy blacklisted phones\?/.test(html)) add("copy", "blacklisted-phone FAQ is missing");
+if (!/We can't buy blacklisted, lost, or stolen phones\. Every device must belong to you and pass a clean IMEI check\./.test(html)) add("copy", "blacklisted decline message is missing");
+if (/We'll still make you an offer/.test(html) || /\["We still buy"/.test(html)) add("copy", "blacklisted quote path is still on the page");
+if (!/Check your texts right now/.test(html) || !/Didn't get the text\? Text us at/.test(html) || !/225-327-5717/.test(html)) add("copy", "GHL SMS confirmation copy is missing");
+if (/Last step: pick a time to meet/.test(html) || /Also text us 2 quick photos/.test(html)) add("copy", "outdated post-submit meetup / photo instructions are still on the page");
+if (/Your offer · up to/.test(html) || /Price guaranteed for 10 minutes/.test(html) || /Guarantee ended/.test(html)) add("copy", "old offer / countdown framing is still on the page");
+if (!/If your phone matches what you told us, this is what we pay\. No haggling\./.test(html)) add("copy", "firm offer framing is missing");
+if (!/Lock in this price to hold it for your meetup\. No obligation\./.test(html)) add("copy", "no-obligation hold copy is missing");
+if (!/Sell Your Phone for Cash in Baton Rouge \| Cash for Phones Louisiana/.test(html)) add("copy", "local SEO title is missing");
+if (!/application\/ld\+json/.test(html) || !/LocalBusiness/.test(html) || !/\+1-225-327-5717/.test(html)) add("copy", "LocalBusiness JSON-LD is missing");
+if (!/Privacy Policy/.test(html) || !/never sell/i.test(html)) add("copy", "privacy policy is missing");
+if (/data-v="reviews"/.test(html)) add("copy", "empty Reviews nav link is still present");
+if (!/ecoATM/.test(html) || !/Facebook Marketplace/.test(html)) add("copy", "comparison table is missing ecoATM or Facebook Marketplace");
+if (!/Instant quote in ~60s/.test(html)) add("copy", "mobile trust strip is missing");
+if (!/Sell your phone in/.test(html) || !/Baton Rouge today/.test(html)) add("copy", "hero headline is missing");
+if (!/Not sure — check my IMEI for free/.test(html)) add("copy", "unsure IMEI option is missing");
+if (!fs.existsSync(path.join(root, "robots.txt"))) add("copy", "robots.txt is missing");
+if (!fs.existsSync(path.join(root, "sitemap.xml"))) add("copy", "sitemap.xml is missing");
 if (!html.includes("Passcode-locked / can't check")) add("copy", "passcode-locked storage option is missing");
 if (!/Locked phones start at the base storage tier/.test(html)) add("copy", "passcode-locked storage note is missing");
 if (!/id="lockForm"/.test(html) || /type="file"/.test(html)) add("copy", "lock-in form should stay simple, with no photo upload field");
@@ -249,6 +267,6 @@ if (/ICLOUD_FLAT/.test(html)) add("parts-icloud", "index.html still uses hardcod
 
 const names = Object.keys(problems);
 console.log(`Audited ${quotes.toLocaleString()} quotes across ${Object.values(PRICES).filter(x => typeof x === "object").length} price tables (prices updated ${PRICES.updated}).`);
-if (!names.length) { console.log("All checks passed: margin, over-buyer, progression, labels, sheet, att-zero, parts, parts-icloud, copy, net-fees, eligibility, cache-bust, storage-unknown."); process.exit(0); }
+if (!names.length) { console.log("All checks passed: margin, over-buyer, blacklist, progression, labels, sheet, att-zero, parts, parts-icloud, copy, net-fees, eligibility, cache-bust, storage-unknown."); process.exit(0); }
 for (const n of names) { console.log(`\n${n}: ${problems[n].length} problem(s)`); console.log(problems[n].slice(0, 15).map(x => "  " + x).join("\n")); }
 process.exit(1);

@@ -3,18 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Sell your iPhone, Samsung Galaxy or iPad in Baton Rouge. Get an instant cash quote, then get paid the same day by cash, Cash App or Zelle.">
+<meta name="description" content="Sell your phone for cash in Baton Rouge today. Instant quote in about 60 seconds. Cracked, financed, or carrier-locked phones with a clean IMEI accepted. Paid same day in cash, Cash App, or Zelle.">
 <meta name="theme-color" content="#5a2dd2">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://cashforphones.us/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cashforphones.us/">
-<meta property="og:title" content="Cash for Phones Louisiana: get cash for your phone today">
-<meta property="og:description" content="Instant quote in about 60 seconds. Same-day pay in Baton Rouge.">
+<meta property="og:title" content="Sell Your Phone for Cash in Baton Rouge | Cash for Phones Louisiana">
+<meta property="og:description" content="Instant quote in about 60 seconds. Same-day pay in Baton Rouge. Clean IMEI required.">
 <meta property="og:image" content="https://cashforphones.us/og.jpg">
 <meta name="twitter:card" content="summary">
-<title>Cash for Phones Louisiana</title>
+<title>Sell Your Phone for Cash in Baton Rouge | Cash for Phones Louisiana</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Cash for Phones Louisiana",
+  "url": "https://cashforphones.us/",
+  "telephone": "+1-225-327-5717",
+  "image": "https://cashforphones.us/og.jpg",
+  "description": "Sell your iPhone, Samsung Galaxy, or iPad for cash in Baton Rouge. Instant quote, same-day pay, and a safe public meetup within 15 miles.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Baton Rouge",
+    "addressRegion": "LA",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    { "@type": "City", "name": "Baton Rouge" },
+    {
+      "@type": "GeoCircle",
+      "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 30.4515, "longitude": -91.1871 },
+      "geoRadius": "24140"
+    }
+  ],
+  "priceRange": "$$"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
@@ -153,7 +180,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .models .opt { padding: 12px 14px; }
 .models .opt b { font-size: 15px; padding-right: 0; }
 .models .opt small { font-size: 13px; }
-.search { width: 100%; margin-bottom: 14px; padding: 13px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.search { width: 100%; margin-bottom: 14px; padding: 13px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
 .search:focus { border-color: var(--primary); outline: none; }
 
 .offer .amt { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 6vw, 64px); line-height: 1; color: var(--ink); margin: 8px 0 8px; font-variant-numeric: tabular-nums; }
@@ -162,7 +189,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 form.lock { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 22px; border-top: 1px solid var(--line); }
 form.lock .full { grid-column: 1 / -1; }
 form.lock label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink); font-weight: 600; }
-form.lock input, form.lock select { padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 15.5px; width: 100%; }
+form.lock input, form.lock select { padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; width: 100%; }
 form.lock input:focus, form.lock select:focus { border-color: var(--primary); outline: none; }
 .fineprint { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 .sms-btn { width: 100%; min-height: 54px; margin-top: 14px; font-size: 16.5px; }
@@ -219,7 +246,7 @@ form.lock input:focus, form.lock select:focus { border-color: var(--primary); ou
 
 /* Compare */
 .compare-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
-table.compare { width: 100%; border-collapse: collapse; min-width: 620px; }
+table.compare { width: 100%; border-collapse: collapse; min-width: 980px; }
 .compare th, .compare td { padding: 17px 22px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .compare thead th { font-family: var(--f-display); font-size: 14px; color: var(--muted); background: var(--bg); }
 .compare thead th.us { color: var(--primary); background: var(--primary-soft); }
@@ -364,7 +391,7 @@ footer.site .cols a:hover { color: var(--primary); }
 /* ===== One-screen app: the quote is the home view; other pages swap in with a scan-line pan ===== */
 html, body { height: 100%; }
 body { overflow: hidden; }
-.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .nav { position: relative; top: auto; z-index: 20; }
 .nav-links { position: relative; }
 .nav-links a { cursor: pointer; padding-block: 6px; }
@@ -420,7 +447,7 @@ body { overflow: hidden; }
 .peek-tag b { font-family: var(--f-display); font-size: 17px; color: var(--ink); }
 .peek-tag small { font-size: 13px; font-weight: 700; color: var(--primary); }
 .peek-tag .btn { margin-top: 8px; padding: 10px 14px; font-size: 14px; min-height: 44px; }
-@media (max-height: 760px) { .qhead p, .qhead .status { display: none; } }
+@media (max-height: 760px) { .qhead .status { display: none; } }
 @media (max-width: 880px) { .menu-btn { display: grid; } .nav .btn-primary { display: none; } }
 @media (max-width: 980px) {
   .focus { grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
@@ -437,7 +464,7 @@ body { overflow: hidden; }
   #v-quote.is-focused .arena { margin-top: 0; }
   .view-inner { justify-content: flex-start; }
 }
-@media (max-width: 560px) { .qhead p { display: none; } .intro .sub, .intro .foot { display: none; } .intro h2 { font-size: 21px; margin-bottom: 12px; } .opt { padding: 14px 16px; } .models .opt { min-height: 48px; } .switch .reset { padding: 8px 12px; } .nav .wrap { padding-block: 10px; } .brand img { width: 38px; height: 38px; } .switch .lbl { display: none; } .switch button.t { padding: 6px 9px; font-size: 12.5px; } }
+@media (max-width: 560px) { .intro .sub, .intro .foot { display: none; } .intro h2 { font-size: 21px; margin-bottom: 12px; } .opt { padding: 14px 16px; } .models .opt { min-height: 48px; } .switch .reset { padding: 8px 12px; } .nav .wrap { padding-block: 10px; } .brand img { width: 38px; height: 38px; } .switch .lbl { display: none; } .switch button.t { padding: 8px 9px; font-size: 12.5px; } }
 /* App-style survey panel */
 .qbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 12px; }
 .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); display: grid; place-items: center; color: var(--ink); }
@@ -486,9 +513,8 @@ body { overflow: hidden; }
 @keyframes tpulse { 50% { background: rgba(255,255,255,.24); } }
 .timer.over { background: rgba(0,0,0,.18); animation: none; }
 .timer .renew { margin-left: auto; border: 0; border-radius: 999px; padding: 7px 12px; font: 700 12.5px/1 Figtree, sans-serif; background: #fff; color: var(--primary); cursor: pointer; }
-.scr-timer { display: none; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
-.focus.offer-on .scr-timer { display: block; }
-@media (max-width: 980px) { .focus.offer-on .scr-timer { display: none; } .offer .perks { display: none; } }
+.scr-timer { display: none; }
+@media (max-width: 980px) { .offer .perks { display: none; } }
 .lock-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .perks { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
 .perks li { position: relative; padding-left: 26px; font-size: 14.5px; font-weight: 600; color: var(--body); }
@@ -563,11 +589,11 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
   .bigdev .scr-amt { font-size: 27cqw; } .bigdev .scr-amt.range { font-size: 13.5cqw; }
   .bigdev .phone.tablet .scr-amt { font-size: 17cqw; } .bigdev .phone.tablet .scr-amt.range { font-size: 9.5cqw; }
 }
-@media (max-width: 560px) { .offer-card .fineprint { display: none; } .offer-card .amt { font-size: 34px; } }
+@media (max-width: 560px) { .offer-card .amt { font-size: 34px; } .offer-card .fineprint, .offer-card .hold-note { display: block; } }
 .opts:not(.cols-4) .opt b { display: inline; }
 .opts:not(.cols-4) .opt small { display: block; }
 @media (max-width: 980px) { .focus.details-on .slot { display: none; } }
-@media (max-height: 700px) and (max-width: 980px) { .details form.lock { gap: 8px; } .details .fld input { height: 46px; padding-top: 17px; } .details .fld span { top: 13px; } .details .lock-head { margin-bottom: 8px; } .details .pills button { min-height: 34px; padding: 6px 12px; } .details .fld-l { margin: 2px 0 4px; } }
+@media (max-height: 700px) and (max-width: 980px) { .details form.lock { gap: 8px; } .details .lock-head { margin-bottom: 8px; } .details .fld-l { margin: 2px 0 4px; } }
 @media (max-height: 700px) and (max-width: 980px) { .perks { gap: 5px; margin-bottom: 8px; } .perks li { font-size: 13.5px; } .offer-card { padding: 10px 14px; margin-bottom: 8px; } .offer-card .amt { font-size: 28px; } .form-title { display: none; } .switch { margin-bottom: 10px; } }
 /* Series tiles */
 .series { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -585,12 +611,89 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
 .spots button.far { border-style: dashed; }
 .spot-times { margin-top: 6px; }
 .spot-find { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-.spot-find input { padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line); font: inherit; font-size: 15.5px; min-width: 0; }
-.spot-find .btn { padding: 10px 14px; font-size: 14px; }
+.spot-find input { padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line); font: inherit; font-size: 16px; min-width: 0; min-height: 44px; }
+.spot-find .btn { padding: 10px 14px; font-size: 14px; min-height: 44px; }
 .spot-msg { margin: 6px 0; }
 .spots button .mi { float: right; font-weight: 700; color: var(--primary); font-size: 12.5px; }
 .spots.need button:not(.far) { border-color: var(--bad); }
 @media (max-width: 560px) { .sr { padding: 12px 6px; } .sr b { font-size: 16px; } }
+
+/* Mobile UX, tap targets, floating labels, sticky-bar clearance */
+input, select, textarea { font-size: 16px; }
+@keyframes onautofillstart { from { opacity: 0.99; } to { opacity: 1; } }
+input:-webkit-autofill { animation-name: onautofillstart; }
+.brand { min-height: 44px; }
+.icon-btn { width: 44px; height: 44px; }
+.qbar .reset { min-height: 44px; min-width: 44px; }
+.switch button.t { min-height: 44px; }
+.pills button, .pills.seg button { min-height: 44px; }
+.spots button { min-height: 44px; }
+.back { min-height: 44px; }
+.fld { position: relative; display: block; }
+.fld input { height: 58px; padding: 28px 14px 8px; font-size: 16px; line-height: 1.2; }
+.fld span { top: 18px; line-height: 1; }
+.fld input:focus + span,
+.fld input:not(:placeholder-shown) + span,
+.fld input:-webkit-autofill + span,
+.fld input:autofill + span,
+.fld.is-filled span { top: 8px; font-size: 12px; font-weight: 700; color: var(--primary); line-height: 1; }
+.fld-err { display: none; margin: 4px 2px 0; font-size: 13px; font-weight: 600; color: var(--bad); }
+.fld.is-invalid .fld-err, .full.is-invalid .fld-err { display: block; }
+.fld.is-invalid input, .full.is-invalid input { border-color: var(--bad); }
+.qhead .lede { max-width: 38em; }
+.trust-strip { margin-top: 2px; font-size: 13.5px; font-weight: 700; color: var(--ink); text-align: center; max-width: 42em; }
+.decline-card { display: grid; gap: 12px; padding: 8px 0 4px; }
+.decline-card p { font-size: 16px; color: var(--ink); }
+.hold-note { margin: 0; font-size: 13.5px; font-weight: 600; color: #efe9ff; }
+.lock-hold { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.privacy-link { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.site-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; align-items: center; padding: 2px 16px 4px; font-size: 13px; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); }
+.site-foot a { color: var(--primary); font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.modal { position: fixed; inset: 0; z-index: 80; background: rgba(24,19,42,.45); display: grid; place-items: center; padding: 20px; }
+.modal[hidden] { display: none !important; }
+.modal-card { width: min(520px, 100%); background: var(--surface); border-radius: 18px; padding: 24px; box-shadow: var(--shadow-lg); max-height: min(80vh, 640px); overflow: auto; }
+.modal-card h2 { font-size: 22px; margin-bottom: 10px; }
+.modal-card p { margin: 0 0 12px; }
+.modal-card .btn { min-height: 44px; }
+@media (max-width: 980px) {
+  .qbar .reset { width: 44px; height: 44px; padding: 0; }
+  .focus.details-on .panel { padding-bottom: 128px; scroll-padding-bottom: 140px; }
+  .spots { padding-bottom: 28px; }
+  .submit-bar { bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .qhead { gap: 6px; }
+  .qhead h1 { font-size: clamp(24px, 7vw, 32px); }
+  .qhead .lede { font-size: 14.5px; display: block; }
+  .trust-strip { font-size: 12.5px; padding-inline: 4px; }
+  .focus.offer-on .slot, .focus.details-on .slot, .focus.decline-on .slot { display: none; }
+  .focus.offer-on .submit-bar { position: static; box-shadow: none; }
+  .focus.details-on .panel, .step[data-step="8"] { padding-bottom: 24px; }
+  .site-foot { font-size: 12px; }
+  #v-quote.is-focused .qfoot { display: none; }
+}
+@media (max-width: 430px) {
+  .qwrap { padding-top: 10px; }
+  .intro { top: 58%; }
+  .qhead h1 { font-size: 26px; }
+  .qhead .lede { font-size: 13.5px; }
+  .trust-strip { font-size: 12px; line-height: 1.35; }
+}
+@media (max-height: 680px) and (max-width: 430px) {
+  .qhead .status { display: none; }
+  .intro { top: 64%; padding: 16px 14px; }
+  .qhead h1 { font-size: 24px; }
+}
+@media (max-width: 560px) {
+  .qhead .lede { display: block; }
+}
+.compare-cards { display: none; }
+.ccard { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); display: grid; gap: 8px; }
+.ccard h3 { font-size: 16px; }
+.ccard p { font-size: 14px; }
+.ccard .us { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) {
+  .compare-wrap { display: none; }
+  .compare-cards { display: grid; gap: 12px; }
+}
 </style>
 
 <div class="app">
@@ -605,7 +708,6 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
       <a href="#how" data-v="how">How it works</a>
       <a href="#promise" data-v="promise">Our promise</a>
       <a href="#compare" data-v="compare">Why us</a>
-      <a href="#reviews" data-v="reviews">Reviews</a>
       <a href="#faq" data-v="faq">FAQ</a>
       <span class="nav-ind" aria-hidden="true"></span>
     </nav>
@@ -622,7 +724,6 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
     <a href="#how" data-v="how">How it works</a>
     <a href="#promise" data-v="promise">Our promise</a>
     <a href="#compare" data-v="compare">Why us</a>
-    <a href="#reviews" data-v="reviews">Reviews</a>
     <a href="#faq" data-v="faq">FAQ</a>
 </div>
 
@@ -633,8 +734,9 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
     <div class="qwrap">
       <div class="qhead">
         <span class="status"><i></i>Buying today in Baton Rouge</span>
-        <h1>Turn your phone into <span class="hl">cash today.</span></h1>
-        <p>Get a quick quote in about 60 seconds. New, used, cracked, financed or carrier locked. Get paid same day.</p>
+        <h1>Sell your phone in <span class="hl">Baton Rouge today.</span></h1>
+        <p class="lede">Cracked, financed, or carrier-locked phones with a clean IMEI are accepted. Data wiped in front of you. Paid before you leave.</p>
+        <p class="trust-strip">Instant quote in ~60s · Paid same day in Cash, Cash App, or Zelle · Safe public meetup in Baton Rouge</p>
       </div>
       <div class="arena" id="arena">
         <div class="orbit" id="orbit" aria-hidden="true"></div>
@@ -717,31 +819,36 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
             </div>
             <div class="step" data-step="8">
               <h3>Is it blacklisted?</h3>
-              <p class="hint">Blacklisted means reported lost, stolen or unpaid, so carriers block it.</p>
+              <p class="hint">Blacklisted means reported lost, stolen or unpaid, so carriers block it. We only buy phones with a clean IMEI.</p>
               <div class="opts" id="blackOpts"></div>
+              <div class="decline-card" id="blackDecline" hidden>
+                <h3>We can't buy this phone</h3>
+                <p>We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check.</p>
+                <button class="btn btn-primary" id="blackDeclineReset" type="button">Quote a different phone</button>
+              </div>
             </div>
             <div class="step offer" data-step="9">
               <div class="offer-card">
-                <div><span class="eyebrow">Your offer · up to</span><div class="amt" id="offerAmt">$0</div></div>
+                <div><span class="eyebrow">Your offer</span><div class="amt" id="offerAmt">$0</div></div>
                 <p class="summary" id="summary"></p>
-                <p class="fineprint" id="offerRange">Final price after a quick 2-minute check in person.</p>
-                <div class="timer"><span class="clock">10:00</span><span class="tl"><b class="timer-msg">Price guaranteed for 10 minutes</b><i></i></span></div>
+                <p class="fineprint" id="offerRange">If your phone matches what you told us, this is what we pay. No haggling.</p>
+                <p class="hold-note">Lock in this price to hold it for your meetup. No obligation.</p>
               </div>
               <ul class="perks"><li>Paid same day, cash or instant transfer</li><li>Meet up nearby or mail it in</li><li>No obligation until we meet</li></ul>
-              <div class="submit-bar"><p class="policy-note"><b>We do not buy stolen phones.</b> The phone must belong to you and be clean, with no lost or stolen report. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p>
+              <div class="submit-bar"><p class="policy-note"><b>We do not buy blacklisted, lost, or stolen phones.</b> The phone must belong to you and pass a clean IMEI check. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p>
               <button class="btn btn-primary lock-btn" id="toLock" type="button">Lock in my price</button>
-              <p class="fineprint">Takes 20 seconds · Lock in before the timer ends</p></div>
+              <p class="fineprint">Takes 20 seconds · No obligation</p></div>
             </div>
             <div class="step details" data-step="10">
               <div id="offerView">
                 <div class="lock-head">
                   <div><h3>Lock in <span id="lockAmt">your price</span></h3><p class="hint" id="lockModel"></p></div>
-                  <div class="timer mini"><span class="clock">10:00</span></div>
                 </div>
-                <p class="policy-note"><b>We do not buy stolen or lost phones.</b> It must be yours, with a clean IMEI verified before meetup. Photo ID required.</p>
+                <p class="lock-hold">Lock in this price to hold it for your meetup. No obligation.</p>
+                <p class="policy-note"><b>We do not buy blacklisted, lost, or stolen phones.</b> It must be yours, with a clean IMEI verified before meetup. Photo ID required.</p>
                 <form class="lock" id="lockForm" novalidate>
-                  <label class="fld"><input id="f-name" name="name" required autocomplete="name" placeholder=" "><span>Your name</span></label>
-                  <label class="fld"><input id="f-phone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Mobile number</span></label>
+                  <label class="fld" id="fld-name"><input id="f-name" name="name" required autocomplete="name" placeholder=" "><span>Your name</span><small class="fld-err" id="err-name">Enter your name.</small></label>
+                  <label class="fld" id="fld-phone"><input id="f-phone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Mobile number</span><small class="fld-err" id="err-phone">Enter a 10-digit mobile number.</small></label>
                   <div class="full"><p class="fld-l">Get paid by</p>
                     <div class="pills" data-for="f-pay" role="radiogroup" aria-label="Get paid by"><button type="button" class="on">Cash</button><button type="button">Cash App</button><button type="button">Zelle</button></div>
                     <input type="hidden" id="f-pay" name="pay" value="Cash"></div>
@@ -751,29 +858,24 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
                   <div class="full" id="spotWrap"><p class="fld-l">Find a meetup spot near you</p>
                     <div class="spot-find"><input id="f-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Your ZIP code" aria-label="Your ZIP code"><button type="button" class="btn btn-ghost" id="geoBtn">Use my location</button></div>
                     <p class="fineprint spot-msg" id="spotMsg"></p>
+                    <small class="fld-err" id="err-spot">Choose a meetup spot, or switch to Mail in.</small>
                     <div class="spots" id="spotList" role="radiogroup" aria-label="Meetup spot"></div>
                     <input type="hidden" id="f-spot" name="spot" value="">
                     <p class="fineprint spot-times" id="spotTimes"></p></div>
                   <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Confirm my price</button>
-                  <p class="fineprint">We reply within 5 minutes in business hours</p></div>
+                  <p class="fineprint">We use your name, mobile number, and IMEI only to quote and verify this sale. We never sell your information. <a class="privacy-link" href="#privacy" id="privacyFromForm">Privacy Policy</a></p></div>
                 </form>
               </div>
               <div class="done-card" id="doneView" hidden>
                 <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
                 <h3 id="doneTitle">Your price is locked.</h3>
                 <div class="ref" id="ref">CFP-0000</div>
-                <div id="bookWrap">
-                  <p class="fineprint">Last step: pick a time to meet and get paid. We'll call to confirm within minutes of your booking.</p>
-                  <a class="btn btn-primary sms-btn" id="bookBtn" href="#" target="_blank">Pick a time to get paid</a>
-                  <p class="fineprint sms-alt">Rather text? Your quote is filled in for you.</p>
-                </div>
-                <p class="fineprint" id="mailNote" hidden>Last step: text us your quote. It's filled in for you, and we'll text back the shipping details.</p>
-                <div class="photo-ask" id="photoAsk">
-                  <b>Also text us 2 quick photos</b>
-                  <p class="fineprint">1. The front, with the screen on. 2. The back. It takes a minute, and it keeps your price from changing when we meet.</p>
-                </div>
-                <a class="btn btn-primary sms-btn" id="smsBtn" href="#">Text my quote to lock it in</a>
-                <p class="fineprint sms-alt">On a computer? Text <b id="smsNum"></b> with your code.</p>
+                <p class="fineprint" id="smsLead">Check your texts right now — we just sent you a link to submit your IMEI and a few quick photos so we can verify your phone before we set up your meetup.</p>
+                <p class="fineprint sms-alt">Didn't get the text? Text us at <a href="sms:+12253275717" id="smsNum">225-327-5717</a>.</p>
+                <a class="btn btn-ghost sms-btn" id="smsBtn" href="sms:+12253275717">Text us at 225-327-5717</a>
+                <a id="bookBtn" href="#" hidden></a>
+                <p class="fineprint" id="mailNote" hidden></p>
+                <div id="bookWrap" hidden></div>
                 <div style="margin-top:14px"><button class="btn btn-ghost" id="again" type="button">Quote another device</button></div>
               </div>
             </div>
@@ -795,8 +897,8 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
         <p>No waiting weeks for a check and no store credit.</p>
       </div>
       <div class="process">
-        <article class="pcard"><div class="n">1</div><h3>Get your offer</h3><p>Answer a few quick questions. Your price is guaranteed for 10 minutes, so lock it in.</p></article>
-        <article class="pcard"><div class="n">2</div><h3>Meet up or mail in</h3><p>Pick a meetup spot near you: police safe exchange zones, libraries and coffee shops all over Baton Rouge, usually within about 2 miles. We meet within about 15 miles of the city. Farther out? Mail it in from anywhere in the US.</p></article>
+        <article class="pcard"><div class="n">1</div><h3>Get your offer</h3><p>Answer a few quick questions. If your phone matches what you told us, this is what we pay. Lock in the price to hold it for your meetup. No obligation.</p></article>
+        <article class="pcard"><div class="n">2</div><h3>Verify, then meet up or mail in</h3><p>We'll text you a link to submit your IMEI and a few photos. After we verify the phone, pick a meetup spot near you: police safe exchange zones, libraries and coffee shops all over Baton Rouge. We meet within about 15 miles of the city. Farther out? Mail it in from anywhere in the US.</p></article>
         <article class="pcard"><div class="n">3</div><h3>Get paid</h3><p>We check the device in about two minutes, reset it with you there, and pay you before you leave.</p><div class="pays"><span class="chip">Cash</span><span class="chip">Cash App</span><span class="chip">Zelle</span></div></article>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
@@ -814,7 +916,7 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
         <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><b>Your data stays private</b><p>We sign you out and factory reset the device in front of you before we pay.</p></div></div>
         <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><b>Paid before you leave</b><p>Cash in hand or an instant transfer to the account you choose.</p></div></div>
         <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><div><b>A real local business</b><p>Based in Baton Rouge. We check a valid photo ID on every purchase, as Louisiana asks of secondhand buyers.</p></div></div>
-        <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>We do not buy stolen phones</b><p>The phone must belong to you and be clean, with no lost or stolen report. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p></div></div>
+        <div class="pitem"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>We do not buy blacklisted, lost, or stolen phones</b><p>Every device must belong to you and pass a clean IMEI check. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p></div></div>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
     </div>
@@ -825,32 +927,29 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
       <div class="sec-head">
         <span class="eyebrow">Why sell to us</span>
         <h2>Cash now beats credit later.</h2>
-        <p>Carrier and store trade-ins usually pay in bill credits spread over two or three years. We pay you today.</p>
+        <p>Carrier trade-ins, ecoATM kiosks, and Facebook Marketplace each come with a catch. We pay cash the same day at a safe public meetup.</p>
       </div>
       <div class="compare-wrap">
         <table class="compare">
-          <thead><tr><th></th><th>Typical carrier trade-in</th><th class="us">Cash for Phones</th></tr></thead>
+          <thead><tr><th></th><th>Carrier trade-in</th><th>ecoATM</th><th>Facebook Marketplace</th><th class="us">Cash for Phones</th></tr></thead>
           <tbody>
-            <tr><td>How you're paid</td><td>Bill credits over 24 to 36 months</td><td class="us">Cash or instant transfer, same day</td></tr>
-            <tr><td>Cracked or broken</td><td>Often $0 or a steep cut</td><td class="us">We still make an offer</td></tr>
-            <tr><td>Still financing it</td><td>Usually not accepted</td><td class="us">We can still buy it</td></tr>
-            <tr><td>Strings attached</td><td>Usually tied to a new line or phone</td><td class="us">None</td></tr>
-            <tr><td>Time to get paid</td><td>Weeks after you ship it</td><td class="us">About 15 minutes</td></tr>
+            <tr><td>How you're paid</td><td>Bill credits over 24 to 36 months</td><td>Cash at a kiosk, often well below market</td><td>Buyer-dependent; cash, apps, or flakes</td><td class="us">Cash, Cash App, or Zelle, same day</td></tr>
+            <tr><td>Speed</td><td>Weeks after you ship it</td><td>Fast if the kiosk accepts it</td><td>Days of messages, then a maybe</td><td class="us">Quote in ~60s, paid at meetup</td></tr>
+            <tr><td>No-shows and safety</td><td>Mail-in or store visit</td><td>Public kiosk, limited help if it jams</td><td>Strangers, no-shows, and unsafe meetups</td><td class="us">Safe public meetup in Baton Rouge</td></tr>
+            <tr><td>Price cuts</td><td>Often $0 for cracked phones, plus new-line strings</td><td>Kiosk grade can drop the offer on the spot</td><td>Lowball offers and last-minute haggling</td><td class="us">If it matches what you told us, that's what we pay</td></tr>
+            <tr><td>Data safety</td><td>You wipe it and hope the box arrives</td><td>You wipe it at the kiosk, if you remember</td><td>Easy to forget a wipe before a stranger takes it</td><td class="us">We wipe the phone in front of you</td></tr>
+            <tr><td>Cracked, financed, or carrier-locked</td><td>Often refused or a steep cut</td><td>Often a very low kiosk offer</td><td>Harder to sell, more haggling</td><td class="us">Accepted with a clean IMEI</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
-    </div>
-  </section>
-
-  <section class="view" id="v-reviews" aria-label="Reviews">
-    <div class="view-inner">
-      <div class="sec-head">
-        <span class="eyebrow">Reviews</span>
-        <h2>Real reviews only.</h2>
-        <p>We just opened in Baton Rouge, so we're collecting reviews from our first sellers now. We'll post them here as they come in, and you can see our latest buys on Instagram.</p>
+      <div class="compare-cards">
+        <article class="ccard"><h3>How you're paid</h3><p><b>Carrier trade-in:</b> Bill credits over 24 to 36 months</p><p><b>ecoATM:</b> Cash at a kiosk, often well below market</p><p><b>Facebook Marketplace:</b> Buyer-dependent; cash, apps, or flakes</p><p class="us"><b>Cash for Phones:</b> Cash, Cash App, or Zelle, same day</p></article>
+        <article class="ccard"><h3>Speed</h3><p><b>Carrier trade-in:</b> Weeks after you ship it</p><p><b>ecoATM:</b> Fast if the kiosk accepts it</p><p><b>Facebook Marketplace:</b> Days of messages, then a maybe</p><p class="us"><b>Cash for Phones:</b> Quote in ~60s, paid at meetup</p></article>
+        <article class="ccard"><h3>No-shows and safety</h3><p><b>Carrier trade-in:</b> Mail-in or store visit</p><p><b>ecoATM:</b> Public kiosk, limited help if it jams</p><p><b>Facebook Marketplace:</b> Strangers, no-shows, and unsafe meetups</p><p class="us"><b>Cash for Phones:</b> Safe public meetup in Baton Rouge</p></article>
+        <article class="ccard"><h3>Price cuts</h3><p><b>Carrier trade-in:</b> Often $0 for cracked phones, plus new-line strings</p><p><b>ecoATM:</b> Kiosk grade can drop the offer on the spot</p><p><b>Facebook Marketplace:</b> Lowball offers and last-minute haggling</p><p class="us"><b>Cash for Phones:</b> If it matches what you told us, that's what we pay</p></article>
+        <article class="ccard"><h3>Data safety</h3><p><b>Carrier trade-in:</b> You wipe it and hope the box arrives</p><p><b>ecoATM:</b> You wipe it at the kiosk, if you remember</p><p><b>Facebook Marketplace:</b> Easy to forget a wipe before a stranger takes it</p><p class="us"><b>Cash for Phones:</b> We wipe the phone in front of you</p></article>
       </div>
-      <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a> <a class="btn btn-ghost" href="https://instagram.com/cashforphoneslouisiana" target="_blank" rel="noopener">See us on Instagram</a></div>
+      <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
     </div>
   </section>
 
@@ -861,7 +960,8 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
         <h2>Frequently asked questions</h2>
       </div>
       <div class="faq">
-        <details open><summary>Do you buy stolen or lost phones?</summary><p>No. We only buy phones that belong to the seller and have a clean IMEI, meaning they have not been reported lost or stolen. We verify every IMEI before meetup. Please bring a valid photo ID when we meet. Thank you for helping keep every sale straightforward.</p></details>
+        <details open><summary>Do you buy stolen or lost phones?</summary><p>No. We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check. We verify every IMEI before meetup. Please bring a valid photo ID when we meet.</p></details>
+        <details><summary>Do you buy blacklisted phones?</summary><p>No. We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check. If you are not sure, choose "Not sure — check my IMEI for free" and we will verify the IMEI before meetup.</p></details>
         <details><summary>Do you really buy financed phones?</summary><p>Yes. A phone that's still being paid off is worth less than one that's paid off, because the carrier can block it if the balance isn't paid. Choose "Still paying it off" in the quote and the price already reflects that.</p></details>
         <details><summary>What if my screen is cracked or it won't turn on?</summary><p>We still buy it. Cracked screens, cracked backs and devices that won't power on all get an offer. Choose the matching condition in the quote.</p></details>
         <details><summary>Do you buy iCloud or Google locked phones?</summary><p>Yes, as parts, when a buyer on our sheet accepts that lock. The phone must be Clean status, not Lost or Stolen, restored to the Hello screen, and you need proof of purchase and a valid ID at the meetup. Damaged and dead phones are priced from the parts grades on those sheets.</p></details>
@@ -869,14 +969,26 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
         <details><summary>What do I need to bring?</summary><p>The device, a valid photo ID, and your passcode or account login so we can sign you out together. The phone must belong to you and have a clean IMEI. Bring the charger or box if you have them.</p></details>
         <details><summary>What if my phone is passcode-locked and I can't check storage?</summary><p>Choose "Passcode-locked / can't check" on the storage step. Locked phones start at the base storage tier for that model until we can verify storage. After you lock in your quote, we'll text or email a link for the IMEI and photos.</p></details>
         <details><summary>What happens to my photos and data?</summary><p>Back up anything you want to keep first. When we meet, we sign out of your account and factory reset the device with you there.</p></details>
-        <details><summary>Is the online price guaranteed?</summary><p>Your online price is guaranteed for 10 minutes. Lock it in with your name and number and it's yours. If the device matches what you told us, that's what we pay. If something is different, we'll show you and give you the updated price before you decide.</p></details>
+        <details><summary>Is the online price guaranteed?</summary><p>If your phone matches what you told us, this is what we pay. No haggling. Lock in this price to hold it for your meetup. No obligation. If something is different, we'll show you and give you the updated price before you decide.</p></details>
         <details><summary>Are you part of Apple or Samsung?</summary><p>No. Cash for Phones Louisiana is an independent, locally owned buyer. We're not affiliated with or endorsed by Apple, Samsung, Google or any carrier.</p></details>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a> <a class="btn btn-ghost" href="https://instagram.com/cashforphoneslouisiana" target="_blank" rel="noopener">Message us on Instagram</a></div>
-      <p class="legal">Cash for Phones Louisiana is an independent business and is not affiliated with, sponsored by or endorsed by Apple Inc., Samsung Electronics, Google LLC or any wireless carrier. iPhone and iPad are trademarks of Apple Inc. Galaxy is a trademark of Samsung Electronics Co., Ltd. Pixel is a trademark of Google LLC. Product names are used only to describe the devices we buy. Online quotes are estimates and are confirmed after inspection. We do not buy stolen or lost phones. The phone must belong to the seller and have a clean IMEI. Valid photo ID is required for every purchase.</p>
+      <p class="legal">Cash for Phones Louisiana is an independent business and is not affiliated with, sponsored by or endorsed by Apple Inc., Samsung Electronics, Google LLC or any wireless carrier. iPhone and iPad are trademarks of Apple Inc. Galaxy is a trademark of Samsung Electronics Co., Ltd. Pixel is a trademark of Google LLC. Product names are used only to describe the devices we buy. Online quotes are estimates and are confirmed after inspection. We do not buy blacklisted, lost, or stolen phones. The phone must belong to the seller and have a clean IMEI. Valid photo ID is required for every purchase. <a class="privacy-link" href="#privacy" id="privacyFromFaq">Privacy Policy</a></p>
     </div>
   </section>
 </main>
+<footer class="site-foot">
+  <span>Baton Rouge + 15 miles · 225-327-5717</span>
+  <a href="#privacy" id="privacyFromFooter">Privacy Policy</a>
+</footer>
+</div>
+<div class="modal" id="privacyModal" hidden role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-card">
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <p>Cash for Phones Louisiana uses the contact information and IMEI you submit only to prepare your quote and verify the phone before meetup. We do not sell your information.</p>
+    <p>We may text or email you about this quote, IMEI and photo verification, and meetup details. You can ask us to delete your quote details by texting 225-327-5717.</p>
+    <button class="btn btn-primary" id="privacyClose" type="button">Close</button>
+  </div>
 </div>
 
 <script src="prices.js?v=2026-12-17-7b8f09f1"></script>
@@ -968,9 +1080,9 @@ const PARTS_OPTS = [
   { b: "Both replaced parts and a weak battery", s: "Aftermarket screen and battery under 80%", c: "Parts and battery" }
 ];
 const BLACK_OPTS = [
-  { b: "No, it's clean", s: "Works on a carrier network", tag: ["Top price", "g"], c: "Clean IMEI" },
-  { b: "Not sure", s: "We'll check the IMEI for free", c: "IMEI unchecked" },
-  { b: "Yes, it's blacklisted", s: "We'll still make you an offer", tag: ["We still buy", "w"], c: "Blacklisted" }
+  { b: "No — clean IMEI", s: "Works on a carrier network", tag: ["Top price", "g"], c: "Clean IMEI" },
+  { b: "Not sure — check my IMEI for free", s: "We'll verify the IMEI before meetup", c: "IMEI unchecked" },
+  { b: "Yes, it's blacklisted / reported lost or stolen", s: "We can't buy this phone", tag: ["Can't buy", "b"], c: "Blacklisted" }
 ];
 /* Offers come from the weekly buyer sheets in prices.js (built by tools/build_prices.py).
    Offer = the better buyer's price for that grade, minus add-on deductions, minus our margin. */
@@ -978,11 +1090,8 @@ const MARGIN = { pct: 0.3, min: 50, max: Infinity }; // opening offer: 30% under
 const WALKAWAY_MARGIN = { pct: 0.2, min: 50, max: Infinity }; // the most the chat bot may go up to when haggling: 20% under, $50 floor
 const LOCKED_FALLBACK = 0.8; // no carrier-locked prices on the sheets (iPads): unlocked price x this
 const FINANCED_FACTOR = 0.8; // still being paid off: locked price x this, to cover the risk of it being blacklisted later
-const BLACKLIST_DED = 20; // blacklisted: only Device Buyers buys (unlocked iPhones only), at their price minus $20; anything else gets a text offer
-const RISKY_MARGIN_MIN = 75; // higher profit floor on blacklisted phones: one buyer, and they can be returned
 const MIN_OFFER = 10; // anything lower becomes "we'll text you an offer"
 const PARTS_NOTE = "Account-locked phones must be Clean status (not Lost or Stolen), restored to the Hello screen, with proof of purchase and ID at meetup.";
-const HOLD_MIN = 10; // online price guarantee, in minutes
 /* Meetup spots: public, camera-covered places (police lots, libraries, Starbucks, CC's Coffee House)
    spread out so most sellers have one within about 2 miles. Sellers enter a ZIP or share their
    location and see the closest spots. Meetups run at set times so several sellers fit one trip.
@@ -1174,7 +1283,11 @@ function showPaused() {
 function hidePaused() { intro.classList.remove("show-paused"); $("#paused").hidden = true; }
 function startOver() {
   if (peeked) unpeek(true);
-  Object.assign(state, { step: 0, brand: null, ...BLANK }); stopTimer();
+  Object.assign(state, { step: 0, brand: null, ...BLANK });
+  const decline = $("#blackDecline"), opts = $("#blackOpts");
+  if (decline) decline.hidden = true;
+  if (opts) opts.hidden = false;
+  focusEl.classList.remove("decline-on");
   hidePaused(); focusEl.hidden = true; arena.classList.remove("focused"); $("#v-quote").classList.remove("is-focused"); orbitEl.hidden = false; intro.hidden = false;
   intro.getAnimations().forEach(a => a.cancel());
   devs.forEach(dv => { dv.getAnimations().forEach(a => a.cancel()); dv.style.visibility = ""; });
@@ -1232,7 +1345,21 @@ function renderModels() {
 }
 function renderList(boxSel, items, key) {
   const box = $(boxSel); box.innerHTML = "";
-  items.forEach((it, i) => box.appendChild(optButton(typeof it === "string" ? { b: it } : it, state[key] === i, () => { state[key] = i; if (key === "usage" && i !== 2) state.cond = state.damage = state.parts = null; updateStage(); setTimeout(next, 200); })));
+  items.forEach((it, i) => box.appendChild(optButton(typeof it === "string" ? { b: it } : it, state[key] === i, () => {
+    state[key] = i;
+    if (key === "usage" && i !== 2) state.cond = state.damage = state.parts = null;
+    if (key === "black" && i === 2) { showBlackDecline(); return; }
+    updateStage(); setTimeout(next, 200);
+  })));
+}
+function showBlackDecline() {
+  const opts = $("#blackOpts"), decline = $("#blackDecline");
+  if (opts) opts.hidden = true;
+  if (decline) decline.hidden = false;
+  $("#scrAmt").textContent = "—";
+  $("#scrLabel").textContent = "Can't buy";
+  $("#scrSub").textContent = "Clean IMEI required";
+  focusEl.classList.add("decline-on");
 }
 function renderStorage() {
   const sts = storagesFor(), box = $("#storageOpts"), unk = $("#storageUnknownOpts");
@@ -1262,17 +1389,12 @@ const storagesFor = (brand = state.brand, model = state.model) => (window.PRICES
 /* Price one device from the answers so far; unanswered questions assume the best case */
 function quote(brand, model, a, m = MARGIN) {
   const d = window.PRICES?.[brand]?.[model]; if (!d) return null;
+  if (a.black === 2) return null; // we do not buy blacklisted, lost, or stolen phones
   const st = a.storageUnknown ? 0 : (a.storage ?? d.st.length - 1); // passcode-locked / unverifiable storage quotes the lowest tier
   const row = d.P[d.st[st]], lockKey = a.lock == null || a.lock === 0 ? "U" : "L";
   const cracked = a.damage === 1 || a.damage === 3, backCracked = a.damage === 2 || a.damage === 3;
   let g = row[lockKey] || (lockKey === "L" && row.U ? Object.fromEntries(Object.entries(row.U).map(([k, p]) => [k, p * LOCKED_FALLBACK])) : {}), std = g.B ?? g.A, deds = 0, minMargin = m.min;
-  if (a.black === 2) {
-    const dbRow = PRICES.iphone_db?.[model]?.[d.st[st]];
-    if (brand !== "iphone" || lockKey !== "U" || a.lock === 3 || !dbRow) return null;
-    g = dbRow; std = g.B ?? g.A; deds += BLACKLIST_DED; minMargin = RISKY_MARGIN_MIN;
-  }
   if (a.lock === 3) { // iCloud / Google / MDM / parts: sheet grades from buyers that accept those phones
-    if (a.black === 2) return null;
     const ic = brand === "iphone" ? PRICES.icloud?.[model] : brand === "samsung" ? PRICES.parts_samsung?.[model] : PRICES.parts_ipad?.[model];
     if (!ic) return null;
     let grade = "AB";
@@ -1311,10 +1433,6 @@ function quote(brand, model, a, m = MARGIN) {
   if (a.lock === 2) { p *= FINANCED_FACTOR; std = std && std * FINANCED_FACTOR; }
   const margin = Math.min(m.max, Math.max(minMargin, (p - deds) * m.pct)); // a share of what the buyer pays for this exact phone
   const v = Math.floor((p - deds - margin) / 5) * 5;
-  if (a.black === 2) { // blacklisted phones use Device Buyers only, and never beat the clean unlocked offer
-    const clean = quote(brand, model, { ...a, black: 0 }, m);
-    if (clean != null && v > clean) return clean >= MIN_OFFER ? clean : null;
-  }
   return v >= MIN_OFFER ? v : null;
 }
 /* Highest offer a model can get, for the "Up to" labels */
@@ -1326,6 +1444,7 @@ function bestQuote(brand, model) {
 /* Unanswered storage or lock: show the best of the remaining options, so the number never drops below the "Up to" label */
 function estimate() {
   if (!state.model) return null;
+  if (state.black === 2) return null;
   const unknown = !!state.storageUnknown;
   const sts = unknown ? [0] : (state.storage != null ? [state.storage] : storagesFor().map((_, i) => i)), locks = state.lock != null ? [state.lock] : [0, 1];
   let best = 0; for (const storage of sts) for (const lock of locks) best = Math.max(best, quote(state.brand, state.model, { ...state, storage, lock, storageUnknown: unknown }) || 0);
@@ -1342,7 +1461,6 @@ function go(n) {
   $("#stepLabel").textContent = `Step ${pos} of ${fl.length} · ${STEP_NAMES[n]}`;
   focusEl.classList.toggle("offer-on", n >= 9);
   focusEl.classList.toggle("details-on", n === 10);
-  if (n < 9) { stopTimer(); quoteKey = ""; }
   $("#back").setAttribute("aria-label", n === 1 ? "Start over" : "Back");
   if (n === 1) renderSeries();
   if (n === 2) renderModels();
@@ -1352,7 +1470,12 @@ function go(n) {
   if (n === 6) renderList("#damageOpts", DAMAGE_OPTS, "damage");
   if (n === 11) renderList("#partsOpts", PARTS_OPTS, "parts");
   if (n === 7) renderList("#lockOpts", LOCK_OPTS, "lock");
-  if (n === 8) renderList("#blackOpts", BLACK_OPTS, "black");
+  if (n === 8) {
+    $("#blackOpts").hidden = false; $("#blackDecline").hidden = true;
+    focusEl.classList.remove("decline-on");
+    renderList("#blackOpts", BLACK_OPTS, "black");
+    if (state.black === 2) showBlackDecline();
+  }
   if (n === 9) showOffer();
   if (n === 10) showDetails();
 }
@@ -1389,11 +1512,11 @@ function showOffer() {
   const v = estimate(), c = CATALOG[state.brand], el = $("#offerAmt");
   if (!v) { el.textContent = "Custom offer"; $("#offerRange").textContent = "We'll look up your exact model and text you a price, usually within the hour."; }
   else {
-    el.textContent = fmt(v); $("#offerRange").textContent = state.lock === 3 ? "Final price after a quick 2-minute check in person. " + PARTS_NOTE : "Final price after a quick 2-minute check in person.";
+    el.textContent = fmt(v); $("#offerRange").textContent = state.lock === 3 ? "If your phone matches what you told us, this is what we pay. No haggling. " + PARTS_NOTE : "If your phone matches what you told us, this is what we pay. No haggling.";
     if (!reduce) { const t0 = performance.now(); const s = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = fmt(v * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(s); }; requestAnimationFrame(s); }
   }
   $("#summary").textContent = [state.model, ...answerLabels()].join(" · ");
-  const key = JSON.stringify(state); if (key !== quoteKey) { quoteKey = key; startTimer(); track("offer", "ViewContent", v || 0); }
+  const key = JSON.stringify(state); if (key !== quoteKey) { quoteKey = key; track("offer", "ViewContent", v || 0); }
 }
 /* Details: a screen of its own, so the form is never hidden below the offer */
 function showDetails() {
@@ -1408,65 +1531,59 @@ function answerLabels() {
   return out;
 }
 
-/* Urgency: the online price is guaranteed for HOLD_MIN minutes, with a live countdown */
-let timerEnd = 0, timerId = 0, quoteKey = "";
-const timers = () => document.querySelectorAll(".timer");
-function startTimer() {
-  stopTimer(); timerEnd = Date.now() + HOLD_MIN * 60000;
-  timers().forEach(t => { t.classList.remove("low", "over"); t.querySelector(".renew")?.remove(); });
-  document.querySelectorAll(".timer-msg").forEach(m => m.textContent = `Price guaranteed for ${HOLD_MIN} minutes`);
-  document.querySelectorAll(".lock-btn").forEach(b => b.disabled = false);
-  tickTimer(); timerId = setInterval(tickTimer, 1000);
+let quoteKey = "";
+function syncFilled(input) {
+  const fld = input.closest(".fld"); if (!fld) return;
+  fld.classList.toggle("is-filled", !!input.value);
 }
-function stopTimer() { clearInterval(timerId); timerId = 0; $("#scrTimer").textContent = ""; }
-function tickTimer() {
-  const left = Math.max(0, timerEnd - Date.now()), sec = Math.ceil(left / 1000);
-  const txt = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
-  timers().forEach(t => { t.querySelector(".clock").textContent = txt; t.style.setProperty("--left", left / (HOLD_MIN * 60000)); t.classList.toggle("low", sec > 0 && sec <= 60); });
-  $("#scrTimer").textContent = sec ? `Held for ${txt}` : "Hold ended";
-  if (sec === 60) document.querySelectorAll(".timer-msg").forEach(m => m.textContent = "Under a minute left to lock it in");
-  if (!sec) {
-    stopTimer(); $("#scrTimer").textContent = "Hold ended";
-    document.querySelectorAll(".timer-msg").forEach(m => m.textContent = "Guarantee ended");
-    timers().forEach(t => {
-      t.classList.add("over");
-      const r = document.createElement("button"); r.type = "button"; r.className = "renew"; r.textContent = t.classList.contains("mini") ? "Refresh" : "Refresh price";
-      r.addEventListener("click", startTimer); t.appendChild(r);
-    });
-    document.querySelectorAll(".lock-btn").forEach(b => b.disabled = true);
-  }
-}
+function setInvalid(el, on) { el.classList.toggle("is-invalid", !!on); }
+["#f-name", "#f-phone"].forEach(sel => {
+  const input = $(sel);
+  ["input", "change", "blur"].forEach(ev => input.addEventListener(ev, () => { syncFilled(input); if (input.value.trim()) setInvalid(input.closest(".fld"), false); }));
+  input.addEventListener("animationstart", e => { if (e.animationName === "onautofillstart" || e.animationName === "onAutoFillStart") { syncFilled(input); } });
+});
+document.addEventListener("animationstart", e => {
+  if ((e.animationName === "onautofillstart" || e.animationName === "onAutoFillStart") && e.target.matches("#f-name, #f-phone")) syncFilled(e.target);
+}, true);
 
-$("#back").addEventListener("click", () => { if (state.step <= 1) return startOver(); const fl = flow(); go(fl[fl.indexOf(state.step) - 1] || 1); });
+$("#back").addEventListener("click", () => {
+  if (state.step === 8 && state.black === 2 && !$("#blackDecline").hidden) { state.black = null; $("#blackDecline").hidden = true; $("#blackOpts").hidden = false; focusEl.classList.remove("decline-on"); renderList("#blackOpts", BLACK_OPTS, "black"); updateStage(); return; }
+  if (state.step <= 1) return startOver();
+  const fl = flow(); go(fl[fl.indexOf(state.step) - 1] || 1);
+});
+$("#blackDeclineReset").addEventListener("click", startOver);
 $("#lockForm").addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#f-name"), ph = $("#f-phone"); let ok = true;
-  [name, ph].forEach(i => { const bad = !i.value.trim() || (i === ph && i.value.replace(/\D/g, "").length < 10); i.style.borderColor = bad ? "var(--bad)" : ""; if (bad) ok = false; });
-  if (!ok) { (name.value.trim() ? ph : name).focus(); return; }
-  if (!$("#f-meet").value.startsWith("Mail") && !$("#f-spot").value) { $("#spotList").classList.add("need"); $("#spotMsg").textContent = "Enter your ZIP to find a meetup spot near you, or choose Mail in."; $("#f-zip").focus(); return; }
+  const name = $("#f-name"), ph = $("#f-phone");
+  const nameBad = !name.value.trim(), phoneBad = ph.value.replace(/\D/g, "").length < 10;
+  setInvalid($("#fld-name"), nameBad); setInvalid($("#fld-phone"), phoneBad);
+  $("#err-name").textContent = nameBad ? "Enter your name." : "";
+  $("#err-phone").textContent = phoneBad ? (ph.value.trim() ? "Enter a 10-digit mobile number." : "Enter your mobile number.") : "";
+  if (nameBad || phoneBad) { (nameBad ? name : ph).focus(); return; }
+  const spotWrap = $("#spotWrap");
+  if (!$("#f-meet").value.startsWith("Mail") && !$("#f-spot").value) {
+    $("#spotList").classList.add("need"); spotWrap.classList.add("is-invalid");
+    $("#spotMsg").textContent = "Enter your ZIP to find a meetup spot near you, or choose Mail in.";
+    $("#err-spot").style.display = "block";
+    $("#f-zip").focus(); return;
+  }
+  spotWrap.classList.remove("is-invalid"); $("#err-spot").style.display = "";
   const ref = "CFP-" + Math.floor(1000 + Math.random() * 9000), v = estimate();
   $("#ref").textContent = ref;
   const firstName = name.value.trim().split(/\s+/)[0];
   $("#doneTitle").textContent = firstName ? `Your price is locked, ${firstName}.` : "Your price is locked.";
-  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? "up to " + fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, storage_unverified: state.storageUnknown ? "yes" : "no", tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
-  const body = `Hi! I want to lock in my price. ${ref}\n${lead.device}: ${lead.details}\nOffer: ${lead.offer}\nPaid by: ${lead.pay}\n${lead.meet.startsWith("Mail") ? "Mail in" : "Meet up at " + lead.spot}\n${lead.name}, ${lead.phone}\nPhotos attached: front (screen on) and back.`;
-  $("#smsBtn").href = `sms:+1${TEXT_TO}?&body=${encodeURIComponent(body)}`;
-  const [first, ...rest] = lead.name.split(/\s+/), mailIn = lead.meet.startsWith("Mail");
-  $("#bookBtn").href = BOOKING_URL + "?" + new URLSearchParams({ first_name: first, last_name: rest.join(" "), phone: lead.phone, spot: lead.spot });
-  $("#bookWrap").hidden = mailIn; $("#mailNote").hidden = !mailIn; // mail-ins don't need a meetup time
-  $("#smsBtn").classList.toggle("btn-primary", mailIn); $("#smsBtn").classList.toggle("btn-ghost", !mailIn);
-  $("#smsBtn").textContent = mailIn ? "Text my quote to lock it in" : "Text my quote instead";
+  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, storage_unverified: state.storageUnknown ? "yes" : "no", tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
+  $("#smsBtn").href = `sms:+1${TEXT_TO}`;
   $("#smsNum").textContent = TEXT_TO.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
   if (LEAD_WEBHOOK) { // sendBeacon survives the jump to the Messages app; fetch is the fallback
     const form = new URLSearchParams(lead); // form-encoded: allowed cross-site, and GoHighLevel reads it as fields
     if (!(navigator.sendBeacon && navigator.sendBeacon(LEAD_WEBHOOK, form)))
       fetch(LEAD_WEBHOOK, { method: "POST", mode: "no-cors", keepalive: true, body: form }).catch(() => {});
   }
-  $("#offerView").hidden = true; $("#doneView").hidden = false; stopTimer();
+  $("#offerView").hidden = true; $("#doneView").hidden = false;
   track("lock-in", "Lead", v || 0);
 });
 $("#again").addEventListener("click", startOver);
-$("#bookBtn").addEventListener("click", () => track("book", "Schedule", estimate() || 0));
 $("#smsBtn").addEventListener("click", () => track("text", "Contact", estimate() || 0));
 $("#pausedBack").addEventListener("click", hidePaused);
 $("#toLock").addEventListener("click", () => go(10));
@@ -1476,7 +1593,7 @@ const miles = (a, b) => { const r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]
 const SPOT_KIND = { police: "Police lot", library: "Library", starbucks: "Starbucks", ccs: "CC's Coffee" };
 function renderSpots(from) {
   const box = $("#spotList"); box.innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
-  const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); $("#f-spot").value = val; box.classList.remove("need"); $("#spotTimes").textContent = MEETUP_TIMES; };
+  const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); $("#f-spot").value = val; box.classList.remove("need"); $("#spotWrap").classList.remove("is-invalid"); $("#err-spot").style.display = ""; $("#spotTimes").textContent = MEETUP_TIMES; };
   let list = MEETUP_SPOTS.map(sp => ({ ...sp, d: from ? miles(from, [sp.lat, sp.lng]) : null }));
   if (from) list = list.sort((x, y) => x.d - y.d).slice(0, 4);
   list.forEach(sp => {
@@ -1542,14 +1659,21 @@ function renderSwitch() {
   $("#resetQuote").addEventListener("click", startOver);
 })();
 function switchType(k) {
-  const apply = () => { Object.assign(state, { brand: k, ...BLANK }); shown = null; updateStage(true); stopTimer(); go(1); renderSwitch(); };
+  const apply = () => { Object.assign(state, { brand: k, ...BLANK }); shown = null; updateStage(true); go(1); renderSwitch(); };
   if (reduce) return apply();
   const a = big.animate([{ transform: "perspective(900px) rotateY(0)" }, { transform: "perspective(900px) rotateY(90deg)" }], { duration: 220, easing: "ease-in" });
   a.onfinish = () => { apply(); big.animate([{ transform: "perspective(900px) rotateY(-90deg)" }, { transform: "perspective(900px) rotateY(0)" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" }); };
 }
 
+function openPrivacy(e) { if (e) e.preventDefault(); $("#privacyModal").hidden = false; $("#privacyClose").focus(); }
+function closePrivacy() { $("#privacyModal").hidden = true; }
+["#privacyFromForm", "#privacyFromFaq", "#privacyFromFooter"].forEach(sel => $(sel)?.addEventListener("click", openPrivacy));
+$("#privacyClose").addEventListener("click", closePrivacy);
+$("#privacyModal").addEventListener("click", e => { if (e.target.id === "privacyModal") closePrivacy(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#privacyModal").hidden) closePrivacy(); });
+
 /* Page router: views swap with a scan-line pan, the old one dissolving as the new one wipes in */
-const VIEWS = ["quote", "how", "promise", "compare", "reviews", "faq"];
+const VIEWS = ["quote", "how", "promise", "compare", "faq"];
 let cur = "quote", busy = false;
 function moveInd() {
   const a = document.querySelector(`.nav-links a[data-v="${cur}"]`), ind = $(".nav-ind");

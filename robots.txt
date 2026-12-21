@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /offers/
+Disallow: /offers.txt
+Disallow: /book/
+
+Sitemap: https://cashforphones.us/sitemap.xml
