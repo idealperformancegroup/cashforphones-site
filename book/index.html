@@ -47,6 +47,11 @@ h1 { margin: 0 0 6px; color: var(--ink); font: 800 clamp(24px, 6vw, 32px)/1.15 v
   <p class="alt">Calendar not loading? <a id="direct" href="https://links.readytogrow.biz/widget/booking/nhiD8PR7XeS5nLiDav0u" target="_blank" rel="noopener">Open it here</a> or text <a href="sms:+12255032623">225-503-2623</a>.</p>
 </main>
 <script>
+const META_PIXEL_ID = "1855915849875638"; // Cash For Phones Louisiana Web Pixel
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", META_PIXEL_ID); fbq("track", "PageView");
+}
 // Pass the seller's name and phone through to the calendar so they don't type them twice
 const CAL = "https://links.readytogrow.biz/widget/booking/nhiD8PR7XeS5nLiDav0u";
 const q = new URLSearchParams(location.search), pass = new URLSearchParams();

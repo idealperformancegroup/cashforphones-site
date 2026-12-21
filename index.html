@@ -1151,7 +1151,7 @@ const MEETUP_TIMES = "Meetups run at set times: 12 PM, 3 PM and 6 PM, Monday to 
 const MEETUP_RADIUS = 15; // miles from Baton Rouge we drive for a meetup; farther sellers mail it in
 const TEXT_TO = "2255032623"; // leads text this number
 const BOOKING_URL = "book/"; // our page that embeds the GoHighLevel "Get Paid Meetup" calendar
-const META_PIXEL_ID = ""; // Meta Events Manager dataset id; visits and quote steps go to Meta when set
+const META_PIXEL_ID = "1855915849875638"; // Cash For Phones Louisiana Web Pixel; visits and quote steps go to Meta
 const GOATCOUNTER = ""; // GoatCounter site code (the "xyz" in xyz.goatcounter.com); simple visitor counts when set
 const LEAD_WEBHOOK = "https://services.leadconnectorhq.com/hooks/Z0OrOPJjCM4N03FKXwma/webhook-trigger/6a38f7dc-8a41-45db-a56e-f6ed1c641115"; // optional: GoHighLevel inbound webhook URL; leads are also posted here when set
 
@@ -1567,6 +1567,7 @@ $("#back").addEventListener("click", () => {
 $("#blackDeclineReset").addEventListener("click", startOver);
 $("#lockForm").addEventListener("submit", e => {
   e.preventDefault();
+  if (!$("#doneView").hidden) return; // already locked in: don't send a second Lead or webhook
   const name = $("#f-name"), ph = $("#f-phone");
   const nameBad = !name.value.trim(), phoneBad = ph.value.replace(/\D/g, "").length < 10;
   setInvalid($("#fld-name"), nameBad); setInvalid($("#fld-phone"), phoneBad);
