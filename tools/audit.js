@@ -157,13 +157,13 @@ if (!/Do you buy stolen or lost phones\?/.test(html)) add("copy", "stolen-phone 
 if (!/Do you buy blacklisted phones\?/.test(html)) add("copy", "blacklisted-phone FAQ is missing");
 if (!/We can't buy blacklisted, lost, or stolen phones\. Every device must belong to you and pass a clean IMEI check\./.test(html)) add("copy", "blacklisted decline message is missing");
 if (/We'll still make you an offer/.test(html) || /\["We still buy"/.test(html)) add("copy", "blacklisted quote path is still on the page");
-if (!/Check your texts right now/.test(html) || !/Didn't get the text\? Text us at/.test(html) || !/225-327-5717/.test(html)) add("copy", "GHL SMS confirmation copy is missing");
+if (!/Check your texts right now/.test(html) || !/Didn't get the text\? Text us at/.test(html) || !/225-503-2623/.test(html)) add("copy", "GHL SMS confirmation copy is missing");
 if (/Last step: pick a time to meet/.test(html) || /Also text us 2 quick photos/.test(html)) add("copy", "outdated post-submit meetup / photo instructions are still on the page");
 if (/Your offer · up to/.test(html) || /Price guaranteed for 10 minutes/.test(html) || /Guarantee ended/.test(html)) add("copy", "old offer / countdown framing is still on the page");
 if (!/If your phone matches what you told us, this is what we pay\. No haggling\./.test(html)) add("copy", "firm offer framing is missing");
 if (!/Lock in this price to hold it for your meetup\. No obligation\./.test(html)) add("copy", "no-obligation hold copy is missing");
 if (!/Sell Your Phone for Cash in Baton Rouge \| Cash for Phones Louisiana/.test(html)) add("copy", "local SEO title is missing");
-if (!/application\/ld\+json/.test(html) || !/LocalBusiness/.test(html) || !/\+1-225-327-5717/.test(html)) add("copy", "LocalBusiness JSON-LD is missing");
+if (!/application\/ld\+json/.test(html) || !/LocalBusiness/.test(html) || !/\+1-225-503-2623/.test(html)) add("copy", "LocalBusiness JSON-LD is missing");
 if (!/Privacy Policy/.test(html) || !/never sell/i.test(html)) add("copy", "privacy policy is missing");
 if (/data-v="reviews"/.test(html)) add("copy", "empty Reviews nav link is still present");
 if (!/ecoATM/.test(html) || !/Facebook Marketplace/.test(html)) add("copy", "comparison table is missing ecoATM or Facebook Marketplace");
