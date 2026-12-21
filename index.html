@@ -608,14 +608,24 @@ form.lock { gap: 10px; padding-top: 0; border-top: 0; }
 .spots button b { font-size: 14px; color: var(--ink); }
 .spots button small { font-size: 12px; color: var(--muted); }
 .spots button.on { border-color: var(--primary); background: var(--primary-soft); }
-.spots button.far { border-style: dashed; }
+.spot-far { display: grid; gap: 1px; width: 100%; text-align: left; border: 1.5px dashed var(--line); background: var(--surface); border-radius: 12px; padding: 9px 12px; margin-top: 8px; min-height: 44px; }
+.spot-far b { font-size: 14px; color: var(--ink); }
+.spot-far small { font-size: 12px; color: var(--muted); }
+.spot-far[hidden] { display: none !important; }
 .spot-times { margin-top: 6px; }
-.spot-find { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.spot-find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
 .spot-find input { padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line); font: inherit; font-size: 16px; min-width: 0; min-height: 44px; }
-.spot-find .btn { padding: 10px 14px; font-size: 14px; min-height: 44px; }
+.spot-find .btn, #geoBtn { padding: 10px 14px; font-size: 14.5px; min-height: 44px; }
+#geoBtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: var(--primary); color: #fff; border: 0; font-weight: 700; box-shadow: 0 6px 16px -6px rgba(90,45,210,.55); white-space: nowrap; }
+#geoBtn:hover { background: var(--primary-hover); }
+#geoBtn svg { flex: none; }
+.spot-help { margin: 8px 0 0; }
 .spot-msg { margin: 6px 0; }
+.spot-more { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 8px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--primary); font-weight: 700; font-size: 14.5px; }
+.spot-more:hover { border-color: var(--primary); background: var(--primary-soft); }
+.spot-more[hidden] { display: none !important; }
 .spots button .mi { float: right; font-weight: 700; color: var(--primary); font-size: 12.5px; }
-.spots.need button:not(.far) { border-color: var(--bad); }
+.spots.need button { border-color: var(--bad); }
 @media (max-width: 560px) { .sr { padding: 12px 6px; } .sr b { font-size: 16px; } }
 
 /* Mobile UX, tap targets, floating labels, sticky-bar clearance */
@@ -856,10 +866,13 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                     <div class="pills seg two" data-for="f-meet" role="radiogroup" aria-label="How we meet"><button type="button" class="on" data-val="Meet up (we text the meeting spot)"><b>Meet up</b><small>Pick a spot below</small></button><button type="button" data-val="Mail it in (we inspect, then pay)"><b>Mail in</b><small>Anywhere in the US</small></button></div>
                     <input type="hidden" id="f-meet" name="meet" value="Meet up (we text the meeting spot)"></div>
                   <div class="full" id="spotWrap"><p class="fld-l">Find a meetup spot near you</p>
-                    <div class="spot-find"><input id="f-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Your ZIP code" aria-label="Your ZIP code"><button type="button" class="btn btn-ghost" id="geoBtn">Use my location</button></div>
+                    <div class="spot-find"><input id="f-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Your ZIP code" aria-label="Your ZIP code" aria-describedby="spotHelp"><button type="button" class="btn" id="geoBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Use my location</button></div>
+                    <p class="fineprint spot-help" id="spotHelp">ZIP estimates from the center of that area. Use my location uses your exact spot.</p>
                     <p class="fineprint spot-msg" id="spotMsg"></p>
                     <small class="fld-err" id="err-spot">Choose a meetup spot, or switch to Mail in.</small>
                     <div class="spots" id="spotList" role="radiogroup" aria-label="Meetup spot"></div>
+                    <button type="button" class="spot-more" id="spotMore" hidden aria-expanded="false" aria-controls="spotList">Show all Baton Rouge spots</button>
+                    <button type="button" class="spot-far" id="spotFar" hidden><b>None of these work for me</b><small>Mail it in from anywhere in the US instead.</small></button>
                     <input type="hidden" id="f-spot" name="spot" value="">
                     <p class="fineprint spot-times" id="spotTimes"></p></div>
                   <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Confirm my price</button>
@@ -1094,7 +1107,7 @@ const MIN_OFFER = 10; // anything lower becomes "we'll text you an offer"
 const PARTS_NOTE = "Account-locked phones must be Clean status (not Lost or Stolen), restored to the Hello screen, with proof of purchase and ID at meetup.";
 /* Meetup spots: public, camera-covered places (police lots, libraries, Starbucks, CC's Coffee House)
    spread out so most sellers have one within about 2 miles. Sellers enter a ZIP or share their
-   location and see the closest spots. Meetups run at set times so several sellers fit one trip.
+   location and see the closest spots, with a control to show every Baton Rouge spot. Meetups run at set times so several sellers fit one trip.
    Edit this list to add, remove or change spots; lat/lng are from the US Census geocoder. */
 const MEETUP_SPOTS = [
   {type: "police", name: "BRPD Headquarters, Safe Exchange Zone", addr: "9000 Airline Hwy", lat: 30.447289, lng: -91.09203, note: "Official safe exchange zone, 24/7 cameras"},
@@ -1591,40 +1604,73 @@ $("#toLock").addEventListener("click", () => go(10));
    Farther than MEETUP_RADIUS miles from Baton Rouge: mail-in instead. */
 const miles = (a, b) => { const r = x => x * Math.PI / 180, dLat = r(b[0] - a[0]), dLng = r(b[1] - a[1]); const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLng / 2) ** 2; return 7917.6 * Math.asin(Math.sqrt(h)); };
 const SPOT_KIND = { police: "Police lot", library: "Library", starbucks: "Starbucks", ccs: "CC's Coffee" };
-function renderSpots(from) {
-  const box = $("#spotList"); box.innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
-  const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); $("#f-spot").value = val; box.classList.remove("need"); $("#spotWrap").classList.remove("is-invalid"); $("#err-spot").style.display = ""; $("#spotTimes").textContent = MEETUP_TIMES; };
-  let list = MEETUP_SPOTS.map(sp => ({ ...sp, d: from ? miles(from, [sp.lat, sp.lng]) : null }));
-  if (from) list = list.sort((x, y) => x.d - y.d).slice(0, 4);
-  list.forEach(sp => {
+const NEARBY_SPOTS = 8; // show more than a handful so sellers near a ZIP edge still see convenient spots
+let spotFrom = null, spotsExpanded = false, selectedSpotVal = "";
+const spotVal = sp => `${sp.name} (${sp.addr})`;
+function hideSpotMore() {
+  const more = $("#spotMore"); if (!more) return;
+  more.hidden = true; more.setAttribute("aria-expanded", "false"); more.textContent = "Show all Baton Rouge spots";
+}
+function clearSpotList() {
+  $("#spotList").innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
+  selectedSpotVal = ""; spotsExpanded = false; spotFrom = null; hideSpotMore();
+  const far = $("#spotFar"); if (far) far.hidden = true;
+}
+function renderSpots(from, opts = {}) {
+  if (!opts.keepView) { spotsExpanded = false; selectedSpotVal = ""; }
+  spotFrom = from || null;
+  const box = $("#spotList"); box.innerHTML = "";
+  if (!opts.keepView) { $("#f-spot").value = ""; $("#spotTimes").textContent = ""; }
+  const pick = (btn, val) => { box.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === btn); x.setAttribute("aria-checked", x === btn); }); selectedSpotVal = val; $("#f-spot").value = val; box.classList.remove("need"); $("#spotWrap").classList.remove("is-invalid"); $("#err-spot").style.display = ""; $("#spotTimes").textContent = MEETUP_TIMES; };
+  let list = MEETUP_SPOTS.map(sp => ({ ...sp, d: spotFrom ? miles(spotFrom, [sp.lat, sp.lng]) : null }));
+  if (spotFrom) list = list.sort((x, y) => x.d - y.d);
+  const canCap = !!spotFrom && list.length > NEARBY_SPOTS;
+  let shown = list;
+  if (canCap && !spotsExpanded) {
+    shown = list.slice(0, NEARBY_SPOTS);
+    const sel = selectedSpotVal && list.find(sp => spotVal(sp) === selectedSpotVal);
+    if (sel && !shown.includes(sel)) shown = shown.concat(sel).sort((x, y) => x.d - y.d);
+  }
+  shown.forEach(sp => {
     const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
     b.innerHTML = `<b></b><small></small>`; b.querySelector("b").textContent = sp.name;
     b.querySelector("small").textContent = `${SPOT_KIND[sp.type]} · ${sp.addr}${sp.note ? " · " + sp.note : ""}`;
     if (sp.d != null) { const m = document.createElement("span"); m.className = "mi"; m.textContent = `${sp.d < 1 ? sp.d.toFixed(1) : Math.round(sp.d * 10) / 10} mi`; b.querySelector("b").appendChild(m); }
-    b.addEventListener("click", () => pick(b, `${sp.name} (${sp.addr})`));
+    const val = spotVal(sp);
+    b.addEventListener("click", () => pick(b, val));
+    if (opts.keepView && selectedSpotVal === val) { b.classList.add("on"); b.setAttribute("aria-checked", "true"); }
     box.appendChild(b);
   });
-  const far = document.createElement("button"); far.type = "button"; far.className = "far";
-  far.innerHTML = `<b>None of these work for me</b><small>Mail it in from anywhere in the US instead.</small>`;
-  far.addEventListener("click", () => document.querySelector('[data-for="f-meet"] button[data-val^="Mail"]').click());
-  box.appendChild(far);
+  const more = $("#spotMore");
+  if (canCap) {
+    more.hidden = false;
+    more.setAttribute("aria-expanded", spotsExpanded ? "true" : "false");
+    more.textContent = spotsExpanded ? "Show fewer nearby spots" : "Show all Baton Rouge spots";
+  } else hideSpotMore();
+  $("#spotFar").hidden = false;
+  if (opts.keepView && selectedSpotVal) { $("#f-spot").value = selectedSpotVal; $("#spotTimes").textContent = MEETUP_TIMES; }
 }
+$("#spotFar").addEventListener("click", () => document.querySelector('[data-for="f-meet"] button[data-val^="Mail"]').click());
 function placeSeller(pt, label) {
   const away = miles(BR_CENTER, pt);
   if (away > MEETUP_RADIUS) {
-    $("#spotList").innerHTML = ""; $("#f-spot").value = ""; $("#spotTimes").textContent = "";
+    clearSpotList();
     $("#spotMsg").textContent = `${label === "you" ? "You are" : label + " is"} about ${Math.round(away)} miles from Baton Rouge, outside our ${MEETUP_RADIUS}-mile meetup area. You can still sell: choose Mail in above.`;
     return;
   }
   $("#spotMsg").textContent = `Closest spots to ${label}:`;
   renderSpots(pt);
 }
+$("#spotMore").addEventListener("click", () => {
+  spotsExpanded = !spotsExpanded;
+  renderSpots(spotFrom, { keepView: true });
+});
 $("#f-zip").addEventListener("input", e => {
   const z = e.target.value.replace(/\D/g, "").slice(0, 5); e.target.value = z;
   if (z.length < 5) return;
   if (ZIP_POINTS[z]) placeSeller(ZIP_POINTS[z], z);
   else if (/^70[78]/.test(z)) { $("#spotMsg").textContent = "We couldn't place that ZIP. Pick any spot below, or choose Mail in."; renderSpots(); }
-  else { $("#spotList").innerHTML = ""; $("#f-spot").value = ""; $("#spotMsg").textContent = `${z} is outside our ${MEETUP_RADIUS}-mile meetup area around Baton Rouge. You can still sell: choose Mail in above.`; }
+  else { clearSpotList(); $("#spotMsg").textContent = `${z} is outside our ${MEETUP_RADIUS}-mile meetup area around Baton Rouge. You can still sell: choose Mail in above.`; }
 });
 $("#geoBtn").addEventListener("click", () => {
   if (!navigator.geolocation) { $("#spotMsg").textContent = "Location isn't available here. Enter your ZIP instead."; return; }
