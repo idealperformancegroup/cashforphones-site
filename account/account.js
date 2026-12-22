@@ -52,7 +52,8 @@
     log_in: "Please log in again."
   })[e.code] || "We couldn't reach your account. Check your connection and try again, or text us at 225-503-2623.";
 
-  /* Draws the account step inside box. onDone runs only once the deal is saved under the seller's account.
+  /* Draws the account step inside box. onDone({ locked }) runs only once the deal is saved under the seller's account.
+     locked is true when no payment is due: a member who already paid, or while the fee is waived. Otherwise send them to Stripe with the ref as client_reference_id.
      deal: { name, email, phone, ref, plan: "paid" | "free", phones: [{ device, details }], net, offer, preview, onDone }
      offer: one line about what joining costs right now. index.html owns it, so prices live in one place */
   function mount(box, deal) {
@@ -62,7 +63,7 @@
     const s = deal.preview ? null : read(), same = s && s.email === String(deal.email).trim().toLowerCase();
     const run = async (btn, note, work) => {
       if (busy) return; busy = true; const label = btn.textContent; btn.disabled = true; btn.textContent = "One moment..."; note.hidden = true;
-      try { await work(); busy = false; deal.onDone(); }
+      try { const locked = await work(); busy = false; deal.onDone({ locked: locked === true }); }
       catch (e) {
         busy = false;
         if (e.code === "exists") { mode = "have"; return draw(say(e)); }
@@ -93,8 +94,8 @@
       form.onsubmit = e => {
         e.preventDefault(); const p = input.value;
         if (fresh ? p.length < 8 : !p) { fld.classList.add("is-invalid"); return input.focus(); }
-        if (deal.preview) return deal.onDone(); // preview saves nothing
-        run(btn, note, async () => { await (fresh ? signUp({ name: deal.name, email: deal.email, phone: deal.phone, password: p }) : logIn(deal.email, p)); await lockIn(); });
+        if (deal.preview) return deal.onDone({ locked: deal.plan === "free" }); // preview saves nothing
+        run(btn, note, async () => { await (fresh ? signUp({ name: deal.name, email: deal.email, phone: deal.phone, password: p }) : logIn(deal.email, p)); return lockIn(); });
       };
       box.replaceChildren(form);
     }
@@ -107,5 +108,5 @@
 
   window.CFPAccount = { mount, mark, logIn, logOut, resetPassword, say, EMAIL, loggedIn: () => !!read(), email: () => (read() || {}).email || "",
     deals: () => authed("/rest/v1/cfp_deals?select=ref,plan,phones,seller_gets,carrier,tracking,message,created_at,locked_at,signed_at,shipped_at,received_at,approved_at,paid_out_at,canceled_at&order=created_at.desc", { method: "GET" }),
-    owner: { is: () => rpc("cfp_is_owner"), list: () => rpc("cfp_owner_list"), step: (id, step, on) => rpc("cfp_owner_step", { p_id: id, p_step: step, p_on: on }), note: (id, message, gets) => rpc("cfp_owner_note", { p_id: id, p_message: message, p_gets: gets }), passwordLink: id => authed("/functions/v1/cfp-account", { body: { action: "password_link", user_id: id } }) } };
+    owner: { is: () => rpc("cfp_is_owner"), list: () => rpc("cfp_owner_list"), step: (id, step, on) => rpc("cfp_owner_step", { p_id: id, p_step: step, p_on: on }), member: (user, on) => rpc("cfp_owner_member", { p_user: user, p_on: on }), note: (id, message, gets) => rpc("cfp_owner_note", { p_id: id, p_message: message, p_gets: gets }), passwordLink: id => authed("/functions/v1/cfp-account", { body: { action: "password_link", user_id: id } }) } };
 })();

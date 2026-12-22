@@ -84,7 +84,7 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const money = n => Number(n).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const day = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const STEPS = [["locked", "Deal locked in"], ["signed", "Agreement signed"], ["shipped", "Phone shipped"], ["received", "Buyer has your phone"], ["approved", "Phone checked and approved"], ["paid_out", "You got paid"]];
-const NEXT = { locked: "We're waiting for your payment to lock this in.", signed: "Confirm your fact sheet and sign. The link is in your email.", shipped: "Ship your phone, then send us the tracking number from the link in your deal kit email.", received: "Your phone is on its way to the buyer.", approved: "The buyer is checking that your phone matches your fact sheet.", paid_out: "The buyer pays us, then we send your money." };
+const NEXT = { locked: "We're waiting for your membership payment. Just paid? Give it a minute, then reload this page.", signed: "Confirm your fact sheet and sign. The link is in your email.", shipped: "Ship your phone, then send us the tracking number from the link in your deal kit email.", received: "Your phone is on its way to the buyer.", approved: "The buyer is checking that your phone matches your fact sheet.", paid_out: "The buyer pays us, then we send your money." };
 const show = (...kids) => main.replaceChildren(...kids.filter(Boolean));
 const note = (text, ok) => { const n = el("p", { className: "note" + (ok ? " ok" : ""), hidden: !text, textContent: text || "" }); n.setAttribute("role", "alert"); return n; };
 const help = () => { const p = el("p", { className: "foot" }, "Questions? Text us at "); p.append(el("a", { href: "sms:+12255032623", textContent: "225-503-2623" }), "."); return p; };
@@ -106,7 +106,7 @@ function resetView() {
 }
 function dealCard(d) {
   const next = STEPS.find(([k]) => !d[k + "_at"]), off = !!d.canceled_at;
-  const pill = off ? ["stop", "Canceled"] : d.paid_out_at ? ["done", "Paid"] : !d.locked_at && d.plan === "paid" ? ["wait", "Waiting for payment"] : ["", "In progress"];
+  const pill = off ? ["stop", "Canceled"] : d.paid_out_at ? ["done", "Paid"] : !d.locked_at ? ["wait", "Waiting for payment"] : ["", "In progress"];
   const list = el("ol", { className: "steps" });
   STEPS.forEach(([k, label]) => { const at = d[k + "_at"], isNext = !off && next && next[0] === k; list.append(el("li", { className: at ? "done" : isNext ? "next" : "" }, label, at ? el("small", { textContent: day(at) }) : isNext ? el("small", { textContent: NEXT[k] }) : null)); });
   const phones = el("ul", { className: "phones" }); d.phones.forEach(p => phones.append(el("li", {}, el("b", { textContent: p.device }), p.details ? ` ${p.details}` : "")));
@@ -129,15 +129,17 @@ function ownerView(deals, api = A.owner) {
   const cards = deals.map(d => {
     const n = note(), grid = el("div", { className: "toggles" });
     [...STEPS, ["canceled", "Canceled"]].forEach(([k, label]) => {
-      const on = !!d[k + "_at"], b = el("button", { type: "button", textContent: k === "locked" && d.plan === "paid" ? "Fee paid, locked in" : label, className: k === "canceled" ? "stop" : "" });
+      const on = !!d[k + "_at"], b = el("button", { type: "button", textContent: label, className: k === "canceled" ? "stop" : "" });
       b.setAttribute("aria-pressed", on); b.onclick = () => busy(b, n, async () => { await api.step(d.id, k, !on); await reload(); }); grid.append(b);
     });
+    const mem = el("button", { type: "button", textContent: d.member_paid_at ? "Membership paid" : "Mark membership paid" }); mem.setAttribute("aria-pressed", !!d.member_paid_at);
+    mem.onclick = () => busy(mem, n, async () => { await api.member(d.user_id, !d.member_paid_at); await reload(); }); grid.prepend(mem);
     const msg = el("textarea", { rows: 2, maxLength: 500, value: d.message || "" }), gets = el("input", { type: "number", min: 0, step: "0.01", inputMode: "decimal", value: d.seller_gets ?? "" });
     const saveBtn = el("button", { className: "btn btn-ghost", type: "button", textContent: "Save message and amount" }), linkBtn = el("button", { className: "btn btn-ghost", type: "button", textContent: "Make a new password link" });
     saveBtn.onclick = () => busy(saveBtn, n, async () => { await api.note(d.id, msg.value, gets.value === "" ? null : Number(gets.value)); await reload(); });
     linkBtn.onclick = () => busy(linkBtn, n, async () => { const { link } = await api.passwordLink(d.user_id); n.className = "note ok"; n.textContent = `Text this only to ${d.phone}. It works once and lasts about an hour: ${link}`; n.style.overflowWrap = "anywhere"; n.hidden = false; });
     return el("article", { className: "deal" },
-      el("div", {}, el("h2", { textContent: d.name }), el("p", { className: "small", textContent: `${d.ref} · ${d.plan === "paid" ? "$4.99 + 3%" : "Free + 4%"} · ${day(d.created_at)}` }), el("p", { className: "small", textContent: `${d.phone} · ${d.email}` })),
+      el("div", {}, el("h2", { textContent: d.name }), el("p", { className: "small", textContent: `${d.ref} · ${d.plan === "paid" ? "Paid membership + 3%" : "Free membership + 4%"} · ${day(d.created_at)}` }), el("p", { className: "small", textContent: `${d.phone} · ${d.email}` })),
       el("p", { textContent: d.phones.map(p => `${p.device} ${p.details || ""}`.trim()).join(", ") }),
       d.tracking ? el("p", { className: "small", textContent: `Tracking: ${[d.carrier, d.tracking].filter(Boolean).join(" ")}` }) : null,
       grid, el("label", {}, "Message the seller sees (never name the buyer)", msg), el("label", {}, "Seller gets", gets), n, el("div", { className: "row" }, saveBtn, linkBtn));
@@ -155,9 +157,9 @@ async function start() {
 function demo() {
   const ago = h => new Date(Date.now() - h * 36e5).toISOString();
   const rows = [
-    { id: 1, name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-7K4QX9", plan: "free", phones: [{ device: "iPhone 18 Pro", details: "256GB, like new, unlocked" }], seller_gets: 792, carrier: "UPS", tracking: "1Z999AA10123456784", message: "Your phone is due to arrive tomorrow by noon.", created_at: ago(30), locked_at: ago(30), signed_at: ago(29), shipped_at: ago(22) },
-    { id: 2, name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-3MR2TC", plan: "paid", phones: [{ device: "iPhone 16", details: "128GB, good, carrier locked" }], seller_gets: 291, created_at: ago(2) }];
-  const api = { list: async () => rows, step: async (id, k, on) => { rows.find(r => r.id === id)[k + "_at"] = on ? new Date().toISOString() : null; }, note: async (id, m, g) => Object.assign(rows.find(r => r.id === id), { message: m, seller_gets: g }), passwordLink: async () => ({ link: "https://cashforphones.us/account/#reset=sample" }) };
+    { id: 1, user_id: 1, member_paid_at: ago(30), name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-7K4QX9", plan: "paid", phones: [{ device: "iPhone 18 Pro", details: "256GB, like new, unlocked" }], seller_gets: 792, carrier: "UPS", tracking: "1Z999AA10123456784", message: "Your phone is due to arrive tomorrow by noon.", created_at: ago(30), locked_at: ago(30), signed_at: ago(29), shipped_at: ago(22) },
+    { id: 2, user_id: 2, name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-3MR2TC", plan: "paid", phones: [{ device: "iPhone 16", details: "128GB, good, carrier locked" }], seller_gets: 291, created_at: ago(2) }];
+  const api = { list: async () => rows, step: async (id, k, on) => { rows.find(r => r.id === id)[k + "_at"] = on ? new Date().toISOString() : null; }, member: async (u, on) => rows.filter(r => r.user_id === u).forEach(r => { r.member_paid_at = on ? new Date().toISOString() : null; if (on) r.locked_at = r.locked_at || r.member_paid_at; }), note: async (id, m, g) => Object.assign(rows.find(r => r.id === id), { message: m, seller_gets: g }), passwordLink: async () => ({ link: "https://cashforphones.us/account/#reset=sample" }) };
   DEMO === "owner" ? ownerView(rows, api) : DEMO === "login" ? logInView() : sellerView(rows);
 }
 out.onclick = async () => { if (DEMO) return logInView(); await A.logOut(); logInView(); };
