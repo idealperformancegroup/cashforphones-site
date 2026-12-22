@@ -89,7 +89,7 @@ const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.crea
 const money = n => Number(n).toLocaleString("en-US", { style: "currency", currency: "USD" });
 const day = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const STEPS = [["locked", "Deal locked in"], ["signed", "Agreement signed"], ["shipped", "Phone shipped"], ["received", "Buyer has your phone"], ["approved", "Phone checked and approved"], ["paid_out", "You got paid"]];
-const NEXT = { locked: "We're waiting for your membership payment. Just paid? Give it a minute, then reload this page.", signed: "Confirm your fact sheet and sign to go ahead. Lost your place? Text us and we'll help.", shipped: "Ship your phone, then add your tracking number below.", received: "Your phone is on its way to the buyer.", approved: "The buyer is checking that your phone matches your fact sheet.", paid_out: "The buyer pays us, then we send your money." };
+const NEXT = { locked: "We're waiting for your membership payment. Just paid? Give it a minute, then reload this page.", signed: "Confirm your fact sheet and sign to go ahead. Lost your place? Text us and we'll help.", shipped: "Wait for our text that says OK to ship. Then ship your phone and add your tracking number below.", received: "Your phone is on its way to the buyer.", approved: "The buyer is checking that your phone matches your fact sheet.", paid_out: "The buyer pays us, then we send your money." };
 const show = (...kids) => main.replaceChildren(...kids.filter(Boolean));
 const note = (text, ok) => { const n = el("p", { className: "note" + (ok ? " ok" : ""), hidden: !text, textContent: text || "" }); n.setAttribute("role", "alert"); return n; };
 const help = () => { const p = el("p", { className: "foot" }, "Questions? Text us at "); p.append(el("a", { href: "sms:+12255032623", textContent: "225-503-2623" }), "."); return p; };
@@ -122,7 +122,7 @@ function shipBox(d) {
     busy(btn, n, async () => { if (!DEMO) { await A.track(d.ref, by.value, t); await home(); } });
   };
   const to = el("p", { className: "msg", hidden: true }); box.append(to, form);
-  (DEMO ? Promise.resolve("Sample address\n123 Example St, Unit 1\nBaton Rouge, LA 70801") : A.shipTo(d.ref)).then(t => { to.textContent = t ? `Ship to:\n${t}` : "Text us at 225-503-2623 for the shipping address before you ship."; to.hidden = false; }).catch(() => {});
+  (DEMO ? Promise.resolve("Sample address\n123 Example St, Unit 1\nBaton Rouge, LA 70801") : A.shipTo(d.ref)).then(t => { to.textContent = t ? `Don't ship until we text you OK to ship. Then ship to:\n${t}` : "Don't ship until we text you OK to ship. We'll send the street address with it."; to.hidden = false; }).catch(() => {});
   return box;
 }
 function dealCard(d) {
@@ -192,7 +192,7 @@ function ownerView(deals, api = A.owner) {
       d.tracking ? el("p", { className: "small", textContent: `Tracking: ${[d.carrier, d.tracking].filter(Boolean).join(" ")}` }) : null,
       grid, el("label", {}, "Message the seller sees (never name the buyer)", msg), el("label", {}, "Seller gets", gets), n, el("div", { className: "row" }, saveBtn, linkBtn));
   });
-  show(ownerTabs("deals", api), el("h1", { textContent: "Seller deals" }), el("p", { className: "lead", textContent: deals.length ? "Tap a step when it happens. Tap it again to undo it. Check the price against GoHighLevel before you pay anyone." : "No sellers have locked in a deal yet." }), ...cards);
+  show(ownerTabs("deals", api), el("h1", { textContent: "Seller deals" }), el("p", { className: "lead", textContent: deals.length ? "Tap a step when it happens. Tap it again to undo it. Check the price in People before you pay anyone." : "No sellers have locked in a deal yet." }), ...cards);
 }
 async function home() { if (await A.owner.is()) ownerView(await A.owner.list()); else sellerView(await A.deals()); }
 async function start() {
