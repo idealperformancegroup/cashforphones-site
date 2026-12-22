@@ -883,12 +883,14 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                 <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
                 <h3 id="doneTitle">Your price is locked.</h3>
                 <div class="ref" id="ref">CFP-0000</div>
-                <p class="fineprint" id="smsLead">Check your texts right now — we just sent you a link to submit your IMEI and a few quick photos so we can verify your phone before we set up your meetup.</p>
+                <div id="bookWrap">
+                  <p class="fineprint" id="bookLead">Next: pick a time to meet. Meetups start between 10 AM and 6:45 PM, Monday to Saturday.</p>
+                  <a class="btn btn-primary sms-btn" id="bookBtn" href="book/">Pick a time to meet</a>
+                </div>
+                <p class="fineprint" id="mailNote" hidden>We'll text you the shipping details.</p>
+                <p class="fineprint" id="smsLead" style="margin-top:14px">We're also texting you a link for your IMEI and a few quick photos. Please send those before we meet so we can check the phone.</p>
                 <p class="fineprint sms-alt">Didn't get the text? Text us at <a href="sms:+12255032623" id="smsNum">225-503-2623</a>.</p>
                 <a class="btn btn-ghost sms-btn" id="smsBtn" href="sms:+12255032623">Text us at 225-503-2623</a>
-                <a id="bookBtn" href="#" hidden></a>
-                <p class="fineprint" id="mailNote" hidden></p>
-                <div id="bookWrap" hidden></div>
                 <div style="margin-top:14px"><button class="btn btn-ghost" id="again" type="button">Quote another device</button></div>
               </div>
             </div>
@@ -897,7 +899,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
       </div>
 
       <div class="qfoot">
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Paid same day</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Reply in 5 minutes</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Data wiped with you</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Baton Rouge + 15 miles</span><span>Not affiliated with Apple or Samsung</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Paid same day</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Meetups from 10 AM, Mon to Sat</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Data wiped with you</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Baton Rouge + 15 miles</span><span>Not affiliated with Apple or Samsung</span>
       </div>
     </div>
   </section>
@@ -911,7 +913,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
       </div>
       <div class="process">
         <article class="pcard"><div class="n">1</div><h3>Get your offer</h3><p>Answer a few quick questions. If your phone matches what you told us, this is what we pay. Lock in the price to hold it for your meetup. No obligation.</p></article>
-        <article class="pcard"><div class="n">2</div><h3>Verify, then meet up or mail in</h3><p>We'll text you a link to submit your IMEI and a few photos. After we verify the phone, pick a meetup spot near you: police safe exchange zones, libraries and coffee shops all over Baton Rouge. We meet within about 15 miles of the city. Farther out? Mail it in from anywhere in the US.</p></article>
+        <article class="pcard"><div class="n">2</div><h3>Pick a spot and time, or mail it in</h3><p>Choose a meetup spot near you: police safe exchange zones, libraries and coffee shops all over Baton Rouge. Then pick a time. We'll text you a link for your IMEI and a few photos so we can check the phone before we meet. We meet within about 15 miles of the city. Farther out? Mail it in from anywhere in the US.</p></article>
         <article class="pcard"><div class="n">3</div><h3>Get paid</h3><p>We check the device in about two minutes, reset it with you there, and pay you before you leave.</p><div class="pays"><span class="chip">Cash</span><span class="chip">Cash App</span><span class="chip">Zelle</span></div></article>
       </div>
       <div class="view-cta"><a class="btn btn-primary" href="#quote" data-v="quote">Get my free quote</a></div>
@@ -973,7 +975,8 @@ input:-webkit-autofill { animation-name: onautofillstart; }
         <h2>Frequently asked questions</h2>
       </div>
       <div class="faq">
-        <details open><summary>Do you buy stolen or lost phones?</summary><p>No. We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check. We verify every IMEI before meetup. Please bring a valid photo ID when we meet.</p></details>
+        <details open><summary>Where do we meet?</summary><p>At a public place near you in the Baton Rouge area, within about 15 miles of the city: a police safe exchange zone, a library or a coffee shop. Enter your ZIP at the end of your quote to see the closest spots, then pick a time. Meetups start between 10 AM and 6:45 PM, Monday to Saturday.</p></details>
+        <details><summary>Do you buy stolen or lost phones?</summary><p>No. We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check. We verify every IMEI before meetup. Please bring a valid photo ID when we meet.</p></details>
         <details><summary>Do you buy blacklisted phones?</summary><p>No. We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check. If you are not sure, choose "Not sure — check my IMEI for free" and we will verify the IMEI before meetup.</p></details>
         <details><summary>Do you really buy financed phones?</summary><p>Yes. A phone that's still being paid off is worth less than one that's paid off, because the carrier can block it if the balance isn't paid. Choose "Still paying it off" in the quote and the price already reflects that.</p></details>
         <details><summary>What if my screen is cracked or it won't turn on?</summary><p>We still buy it. Cracked screens, cracked backs and devices that won't power on all get an offer. Choose the matching condition in the quote.</p></details>
@@ -1107,7 +1110,7 @@ const MIN_OFFER = 10; // anything lower becomes "we'll text you an offer"
 const PARTS_NOTE = "Account-locked phones must be Clean status (not Lost or Stolen), restored to the Hello screen, with proof of purchase and ID at meetup.";
 /* Meetup spots: public, camera-covered places (police lots, libraries, Starbucks, CC's Coffee House)
    spread out so most sellers have one within about 2 miles. Sellers enter a ZIP or share their
-   location and see the closest spots, with a control to show every Baton Rouge spot. Meetups run at set times so several sellers fit one trip.
+   location and see the closest spots, with a control to show every Baton Rouge spot. MEETUP_TIMES should match the hours of the GoHighLevel calendar.
    Edit this list to add, remove or change spots; lat/lng are from the US Census geocoder. */
 const MEETUP_SPOTS = [
   {type: "police", name: "BRPD Headquarters, Safe Exchange Zone", addr: "9000 Airline Hwy", lat: 30.447289, lng: -91.09203, note: "Official safe exchange zone, 24/7 cameras"},
@@ -1147,7 +1150,7 @@ const MEETUP_SPOTS = [
 ];
 const ZIP_POINTS = {"70802":[30.4444,-91.1774],"70757":[30.4894,-91.5195],"70740":[30.3229,-91.4434],"70776":[30.2643,-91.0954],"70780":[30.2987,-91.1853],"70752":[30.5867,-91.4066],"70769":[30.3074,-90.9406],"70820":[30.365,-91.2041],"70809":[30.394,-91.071],"70814":[30.4852,-91.068],"70801":[30.4497,-91.186],"70818":[30.5425,-91.0499],"70817":[30.3751,-90.9804],"70836":[30.3912,-91.0903],"70764":[30.2169,-91.2828],"70719":[30.3774,-91.2982],"70739":[30.6011,-90.9653],"70714":[30.5872,-91.1276],"70788":[30.1322,-91.1778],"70721":[30.2237,-91.0843],"70783":[30.6855,-91.4038],"70736":[30.6322,-91.3384],"70767":[30.4811,-91.3307],"70737":[30.2224,-90.9222],"70807":[30.5437,-91.2197],"70808":[30.4041,-91.1391],"70770":[30.6438,-90.9969],"70785":[30.5571,-90.8192],"70706":[30.6072,-90.9074],"70733":[30.2997,-90.8127],"70762":[30.5783,-91.4647],"70806":[30.4488,-91.1248],"70810":[30.3324,-91.0915],"70815":[30.4555,-91.0663],"70805":[30.489,-91.1583],"70777":[30.7402,-91.0786],"70803":[30.4143,-91.1777],"70772":[30.437,-91.4687],"70726":[30.4256,-90.8861],"70755":[30.5933,-91.53],"70773":[30.6112,-91.3619],"70760":[30.7065,-91.4507],"70346":[30.1537,-91.0032],"70811":[30.5377,-91.1347],"70812":[30.5007,-91.1104],"70749":[30.6502,-91.3945],"70734":[30.2066,-90.997],"70816":[30.4318,-91.022],"70819":[30.4725,-91.0095],"70791":[30.652,-91.1544],"70729":[30.5877,-91.3449],"70710":[30.3529,-91.2622]}; // Census ZIP centers within 25 miles of Baton Rouge
 const BR_CENTER = [30.4515, -91.1871]; // downtown Baton Rouge
-const MEETUP_TIMES = "Meetups run at set times: 12 PM, 3 PM and 6 PM, Monday to Saturday. Pick your time on the next screen.";
+const MEETUP_TIMES = "Meetups start between 10 AM and 6:45 PM, Monday to Saturday. Pick your time on the next screen.";
 const MEETUP_RADIUS = 15; // miles from Baton Rouge we drive for a meetup; farther sellers mail it in
 const TEXT_TO = "2255032623"; // leads text this number
 const BOOKING_URL = "book/"; // our page that embeds the GoHighLevel "Get Paid Meetup" calendar
@@ -1585,8 +1588,16 @@ $("#lockForm").addEventListener("submit", e => {
   const ref = "CFP-" + Math.floor(1000 + Math.random() * 9000), v = estimate();
   $("#ref").textContent = ref;
   const firstName = name.value.trim().split(/\s+/)[0];
-  $("#doneTitle").textContent = firstName ? `Your price is locked, ${firstName}.` : "Your price is locked.";
+  $("#doneTitle").textContent = v ? (firstName ? `Your price is locked, ${firstName}.` : "Your price is locked.") : "We got your details.";
   const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, storage_unverified: state.storageUnknown ? "yes" : "no", tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
+  // Mail-ins don't need a meetup time, and a custom quote needs a price from us first
+  const mailIn = lead.meet.startsWith("Mail");
+  $("#bookWrap").hidden = mailIn || !v; $("#mailNote").hidden = !mailIn;
+  if (!v && !mailIn) { $("#mailNote").hidden = false; $("#mailNote").textContent = "We'll text you a price first. If it works for you, we'll set up the time."; }
+  else $("#mailNote").textContent = "We'll text you the shipping details.";
+  $("#smsLead").textContent = `We're also texting you a link for your IMEI and a few quick photos. Please send those before ${mailIn ? "you ship" : "we meet"} so we can check the phone.`;
+  // Handed to book/ in this tab only, so the name and phone stay out of the web address (and out of the Meta Pixel)
+  try { sessionStorage.setItem("cfpBooking", JSON.stringify({ name: lead.name, phone: lead.phone, spot: lead.spot })); } catch (e) {}
   $("#smsBtn").href = `sms:+1${TEXT_TO}`;
   $("#smsNum").textContent = TEXT_TO.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
   if (LEAD_WEBHOOK) { // sendBeacon survives the jump to the Messages app; fetch is the fallback
@@ -1598,6 +1609,8 @@ $("#lockForm").addEventListener("submit", e => {
   track("lock-in", "Lead", v || 0);
 });
 $("#again").addEventListener("click", startOver);
+$("#bookBtn").href = BOOKING_URL;
+$("#bookBtn").addEventListener("click", () => track("book-open", null));
 $("#smsBtn").addEventListener("click", () => track("text", "Contact", estimate() || 0));
 $("#pausedBack").addEventListener("click", hidePaused);
 $("#toLock").addEventListener("click", () => go(10));

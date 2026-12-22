@@ -27,6 +27,8 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
 h1 { margin: 0 0 6px; color: var(--ink); font: 800 clamp(24px, 6vw, 32px)/1.15 var(--f-display); letter-spacing: -.02em; }
 .lead { margin: 0 0 18px; }
+.spot { margin: 0 0 18px; padding: 10px 14px; border-radius: 12px; background: var(--primary-soft); }
+.spot b { color: var(--ink); }
 .cal { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; min-height: 640px; }
 .cal iframe { display: block; width: 100%; min-height: 640px; border: 0; overflow: hidden; }
 .alt { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; }
@@ -36,11 +38,12 @@ h1 { margin: 0 0 6px; color: var(--ink); font: 800 clamp(24px, 6vw, 32px)/1.15 v
 <body>
 <header>
   <a class="brand" href="../"><img src="../logo.webp" alt="">Cash for Phones</a>
-  <a class="back" href="../" id="back">← Back to my quote</a>
+  <a class="back" href="../" id="back">← Home</a>
 </header>
 <main>
-  <h1>Pick a time to get paid.</h1>
-  <p class="lead">Choose a time that works for you. We'll call to confirm within minutes of your booking and text you a safe meeting spot.</p>
+  <h1>Pick a time to meet.</h1>
+  <p class="lead">Choose a time that works for you. We'll text you to confirm the time and place, so please wait for that text before you head out.</p>
+  <p class="spot" id="spot" hidden>Meeting at <b id="spotName"></b></p>
   <div class="cal">
     <iframe id="nhiD8PR7XeS5nLiDav0u_booking" title="Book a meetup time" scrolling="no"></iframe>
   </div>
@@ -55,7 +58,12 @@ if (META_PIXEL_ID) {
 // Pass the seller's name and phone through to the calendar so they don't type them twice
 const CAL = "https://links.readytogrow.biz/widget/booking/nhiD8PR7XeS5nLiDav0u";
 const q = new URLSearchParams(location.search), pass = new URLSearchParams();
-["first_name", "last_name", "phone"].forEach(k => { if (q.get(k)) pass.set(k, q.get(k)); });
+let saved = {};
+try { saved = JSON.parse(sessionStorage.getItem("cfpBooking")) || {}; } catch (e) {}
+const [first, ...rest] = (saved.name || "").split(/\s+/);
+const seller = { first_name: q.get("first_name") || first, last_name: q.get("last_name") || rest.join(" "), phone: q.get("phone") || saved.phone };
+Object.entries(seller).forEach(([k, v]) => { if (v) pass.set(k, v); });
+if (saved.spot) { document.getElementById("spotName").textContent = saved.spot; document.getElementById("spot").hidden = false; }
 const src = CAL + (pass.toString() ? "?" + pass : "");
 document.getElementById("nhiD8PR7XeS5nLiDav0u_booking").src = src;
 document.getElementById("direct").href = src;

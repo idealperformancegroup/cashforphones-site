@@ -151,13 +151,14 @@ for (const m of ["iPhone 17 Pro Max", "iPhone 16 Pro Max", "iPhone 13"]) {
   if (bat != null && clean != null && bat > clean) add("parts", `${m}: weak battery $${bat} > clean $${clean}`);
 }
 if (!/Your price is locked\."/.test(html) || /Your price is locked, you/.test(html)) add("copy", "blank-name confirmation copy is wrong");
+if (!/id="bookBtn" href="book\/"/.test(html) || !/Meetups start between 10 AM and 6:45 PM/.test(html)) add("copy", "booking step after the quote is missing");
 if (!html.includes("id=\"partsOpts\"")) add("copy", "parts and battery step is missing");
 if (!/We do not buy blacklisted, lost, or stolen phones/.test(html)) add("copy", "blacklist / stolen-phone policy is missing from Our promise");
 if (!/Do you buy stolen or lost phones\?/.test(html)) add("copy", "stolen-phone FAQ is missing");
 if (!/Do you buy blacklisted phones\?/.test(html)) add("copy", "blacklisted-phone FAQ is missing");
 if (!/We can't buy blacklisted, lost, or stolen phones\. Every device must belong to you and pass a clean IMEI check\./.test(html)) add("copy", "blacklisted decline message is missing");
 if (/We'll still make you an offer/.test(html) || /\["We still buy"/.test(html)) add("copy", "blacklisted quote path is still on the page");
-if (!/Check your texts right now/.test(html) || !/Didn't get the text\? Text us at/.test(html) || !/225-503-2623/.test(html)) add("copy", "GHL SMS confirmation copy is missing");
+if (!/We're also texting you a link for your IMEI/.test(html) || !/Didn't get the text\? Text us at/.test(html) || !/225-503-2623/.test(html)) add("copy", "GHL SMS confirmation copy is missing");
 if (/Last step: pick a time to meet/.test(html) || /Also text us 2 quick photos/.test(html)) add("copy", "outdated post-submit meetup / photo instructions are still on the page");
 if (/Your offer · up to/.test(html) || /Price guaranteed for 10 minutes/.test(html) || /Guarantee ended/.test(html)) add("copy", "old offer / countdown framing is still on the page");
 if (!/If your phone matches what you told us, this is what we pay\. No haggling\./.test(html)) add("copy", "firm offer framing is missing");
