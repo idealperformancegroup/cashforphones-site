@@ -1,7 +1,8 @@
 -- Launch free: joining costs nothing while fee_waived is on. Whoever joins then stays a member (member_since), also after the fee starts.
 alter table public.cfp_sellers add column member_since timestamptz;
 alter table public.cfp_settings add column ship_to text check (char_length(ship_to) <= 400); -- where sellers ship; shown only after they sign. Never a buyer's name
-update public.cfp_settings set fee_waived = true;
+alter table public.cfp_settings alter column fee_cents set default 4999;
+update public.cfp_settings set fee_waived = true, fee_cents = 4999; -- $49.99 from January 1, 2027, free for whoever joins before then
 
 -- Everything the Max steps on the site send, as sent. It holds IMEIs, payout choice and signed text, so only an owner can read it.
 create table public.cfp_max_posts (
