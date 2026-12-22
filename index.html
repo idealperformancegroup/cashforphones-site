@@ -667,6 +667,26 @@ form.lock .fld input { padding: 27px 14px 7px; }
 .inv-sign span { border-top: 1px solid #18132a; padding-top: 5px; font-size: 12.5px; }
 .invoice-page { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
 .app[hidden] { display: none; }
+.track h1 { font: 800 27px/1.15 var(--f-display); color: var(--ink); margin: 14px 0 6px; }
+.track h1:focus { outline: none; }
+.track h2 { font: 800 19px/1.2 var(--f-display); color: var(--ink); margin: 20px 0 10px; }
+.track p { margin: 0 0 14px; line-height: 1.5; }
+.track a { overflow-wrap: anywhere; }
+.track pre { margin: 10px 0; padding: 12px; border-radius: 10px; background: var(--tint); color: var(--ink); font: 13.5px/1.5 var(--f-body); white-space: pre-wrap; overflow-wrap: anywhere; }
+.track form.lock { margin-bottom: 14px; }
+.track .submit-bar { position: static; background: none; box-shadow: none; margin-bottom: 0; }
+.carriers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.carriers label { position: relative; }
+.carriers input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.carriers span { display: grid; place-items: center; min-height: 50px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 700; color: var(--body); }
+.carriers input:checked + span { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.carriers input:focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
+.track-steps { list-style: none; margin: 0 0 14px; padding: 0; }
+.track-steps li { position: relative; padding: 0 0 16px 34px; font-size: 14.5px; line-height: 1.4; }
+.track-steps li::before { content: ""; position: absolute; left: 2px; top: 1px; width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 50%; background: var(--surface); z-index: 1; }
+.track-steps li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 20px; bottom: 0; border-left: 2px solid var(--line); }
+.track-steps li.on::before { content: "✓"; display: grid; place-items: center; color: #fff; background: var(--good); border-color: var(--good); font-size: 11px; font-weight: 800; }
+.track-steps b { display: block; color: var(--ink); }
 .on-invoice, .on-invoice body { height: auto; overflow: auto; }
 @media print {
   body * { visibility: hidden; }
@@ -1193,7 +1213,8 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                 <ol class="max-list">
                   <li>You confirm your fact sheet and sign the broker agreement.</li>
                   <li>You get your VIP seller code, our signed invoice, the c/o shipping address and packing steps.</li>
-                  <li>You ship the phone. The buyer checks it and pays us, and we pay you.</li></ol>
+                  <li>You ship the phone and send us the tracking number. We share it with the buyer.</li>
+                  <li>The buyer checks the phone and pays us, and we pay you.</li></ol>
                 <p class="mx-note" id="mxGoBlock" hidden></p>
                 <div class="submit-bar"><button class="btn btn-primary lock-btn" id="mxGo" type="button">Yes, go ahead with the deal</button>
                 <p class="fineprint">Not ready? Nothing happens until you say yes and sign.</p></div>
@@ -1464,8 +1485,8 @@ const MARGIN = { pct: 0.3, min: 50, max: Infinity }; // opening offer: 30% under
    payUrls: one Stripe Payment Link per phone count, because a link can't be told the amount. {1: 4.99 link, 2: 7.99 link (also used for 3 to 5), 6: 9.98 link, 7: ...}
    Max stays hidden on the live site until payUrls and webhook (its own GoHighLevel webhook) are filled in. The highest count with a link is the most phones one order takes.
    Open the page with ?preview=max to see it before then; preview mode sends no leads and no pixel events. */
-const MAX = { one: 4.99, few: 7.99, extra: 1.99, most: 20, fee: 0.03, ship: 20, shipEach: 5, minExtra: 20, payUrls: {}, webhook: "", terms: "broker-draft-6", sheet: "facts-draft-3", feeTerms: "fee-draft-5" }; // ship, shipEach: typical cost to mail the first phone and each one after it; minExtra: Max only shows when it leaves the seller at least this much more than cash
-const PREVIEW = new URLSearchParams(globalThis.location?.search).get("preview") === "max";
+const MAX = { one: 4.99, few: 7.99, extra: 1.99, most: 20, fee: 0.03, ship: 20, shipEach: 5, minExtra: 20, payUrls: {}, webhook: "", terms: "broker-draft-7", sheet: "facts-draft-3", feeTerms: "fee-draft-5" }; // ship, shipEach: typical cost to mail the first phone and each one after it; minExtra: Max only shows when it leaves the seller at least this much more than cash
+const PREVIEW = !/(^|\.)cashforphones\.us$/.test(globalThis.location?.hostname) && new URLSearchParams(globalThis.location?.search).get("preview") === "max"; // never on the live site
 const MAX_ON = PREVIEW || !!(MAX.payUrls[1] && MAX.payUrls[2] && MAX.webhook);
 const NEWS_ON = MAX_ON; // the newsletter box on the cash lock-in. Turn it on only once GoHighLevel saves the newsletter field
 const payLink = n => MAX.payUrls[n >= 2 && n <= 5 ? 2 : n];
@@ -1527,7 +1548,7 @@ const GOATCOUNTER = ""; // GoatCounter site code (the "xyz" in xyz.goatcounter.c
 const LEAD_WEBHOOK = "https://services.leadconnectorhq.com/hooks/Z0OrOPJjCM4N03FKXwma/webhook-trigger/6a38f7dc-8a41-45db-a56e-f6ed1c641115"; // optional: GoHighLevel inbound webhook URL; leads are also posted here when set
 
 /* Emailed links carry the seller's own details after the # sign. Take them out of the address bar before anything else, analytics included, can read them */
-const LINK = /^#(go|invoice)=/.test(location.hash) ? location.hash : "";
+const LINK = MAX_ON && /^#(go|invoice|track)=/.test(location.hash) ? location.hash : "";
 if (LINK) history.replaceState(null, "", location.pathname + location.search);
 const pack = x => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(x)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unpack = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
@@ -2254,7 +2275,7 @@ function countUp(el, to, ms = 900) {
   const t0 = performance.now(), go = t => { if (el.run !== me) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(go); };
   requestAnimationFrame(go);
 }
-const HOW_MAX = `<p><b>Step 1: We find your buyer ($4.99).</b> We search our network of direct buyers for one who's buying your phone at the best price in our network. The $4.99 pays for that information, and we guarantee it's accurate when you lock it in and ready to use.</p><p><b>Step 2: We broker the deal (3%).</b> Want to go ahead? We handle it with the buyer: you get your VIP code and our signed invoice, you ship the phone, and the buyer checks it and pays. We keep 3% and send you the rest.</p>`;
+const HOW_MAX = `<p><b>Step 1: We find your buyer ($4.99).</b> We search our network of direct buyers for one who's buying your phone at the best price in our network. The $4.99 pays for that information, and we guarantee it's accurate when you lock it in and ready to use.</p><p><b>Step 2: We broker the deal (3%).</b> Want to go ahead? We handle it with the buyer: you get your VIP code and our signed invoice, you ship the phone and send us the tracking number, and the buyer checks it and pays. We keep 3% and send you the rest.</p>`;
 /* Fact sheet: every answer the seller gave about each phone. They confirm it before they sign, and get a copy by email.
    Draft wording for the lawyer. It must not try to waive our duty to pass on money we collect. */
 function factRows(it) {
@@ -2309,7 +2330,7 @@ const contact = () => ({ ref: vip, name: facts.name, email: facts.email, phone: 
 const promise = n => n > 1 ? "I own these phones or have the right to sell them. None of them is stolen, lost or blacklisted. If I send one that is, that's my responsibility and I risk losing out on this deal." : "I own this phone or have the right to sell it. It is not stolen, lost or blacklisted. If I send one that is, that's my responsibility and I risk losing out on this deal.";
 const promiseFields = (at, n, imeis = []) => ({ not_stolen_promise: "yes", not_stolen_promise_at: at, not_stolen_promise_text: promise(n), not_stolen_promise_imeis: imeis.join(", ") });
 /* This says what we do. What the buyer does with a box that lacks these needs the buyer's agreement first */
-const boxRule = () => "Your box must have three things: your VIP seller code on the outside, the \"c/o Cash for Phones Louisiana\" line in the address, and our signed invoice inside. If any of them is missing, the box isn't part of this deal: we won't claim it with the buyer, collect a payment for you, or step in if something goes wrong.";
+const boxRule = () => "Your box must have three things: your VIP seller code on the outside, the \"c/o Cash for Phones Louisiana\" line in the address, and our signed invoice inside. If any of them is missing, the box isn't part of this deal: we won't claim it with the buyer, collect a payment for you, or step in if something goes wrong. Once you ship, send us the UPS or FedEx tracking number the same day. We share it with the buyer so they know your box is coming. Until we have it, the box isn't part of this deal.";
 const PAY_LINE = n => `You're paying for your buyer's information, not for the sale of your phone${n > 1 ? "s" : ""}. No refunds.`;
 const REVEAL = "I agree. Show me my buyer now.";
 const feeTerms = () => `${money2(packageFee(order.length))}. ${PAY_LINE(order.length)} ${REVEAL}`;
@@ -2320,13 +2341,13 @@ function termsHtml() {
     ["1. What we are", "Cash for Phones Louisiana (\"we\") is your broker. We are not buying your phone. The sale is between you and the direct buyer, and you own the phone until the buyer accepts it."],
     ["2. Your phones and price", `${phones}<br>Prices are from the buyer's list dated ${esc(PRICES.source_date)}. The fact sheet you confirmed for order ${esc(vip)} is part of this agreement.`],
     ["3. The two parts", `Part 1 is done. We found a direct buyer whose current list has your phone, and you bought that information for ${pay}. We guarantee it was accurate when you locked it in and can be used to make the sale. No refunds. Part 2 is this agreement. You are asking us to go ahead and broker the sale to that buyer, and we keep 3%. The two are separate.`],
-    ["4. What we do", "We matched your phone to a buyer at the price on their current list. Before you ship, we check that price again. The match is not a promise that the buyer has seen, approved or reserved your phone. We give you shipping instructions made for your phone and have it received under our account with the buyer. Then we collect the payment and pay you."],
+    ["4. What we do", "We matched your phone to a buyer at the price on their current list. Before you ship, we check that price again. The match is not a promise that the buyer has seen, approved or reserved your phone. We give you shipping instructions made for your phone, share your tracking number with the buyer and have the box received under our account with them. Then we collect the payment and pay you."],
     ["5. We collect the payment for you", "You appoint us as your agent to collect the buyer's payment, and you authorize us to tell buyers that we accept payment for you. When the buyer pays us, the buyer has paid you and owes you nothing more, even if we failed to pay you. We would still owe you the money."],
     ["6. What the sale costs", `We keep 3% of the final sale price. You pay for shipping, and for return shipping if a phone comes back. If the buyer gives a shipping credit, we pass it on to you.`],
-    ["7. The buyer decides the final price", "The buyer inspects the phone when it arrives and sets the final price. The buyer's list changes every Friday, and the list in effect on the day the box arrives applies. The price can also change if the phone doesn't match your details. If it's lower, we ask you first: accept it, or get the phone back."],
-    ["8. When you get paid", "We pay you within 1 business day after the buyer's payment clears."],
-    ["9. What must be in the box", `${boxRule()} If you dispute your information purchase with your bank, we turn off the code that came with it. We still pay you any money we already collected for your phone.`],
-    ["10. You ship the box", "You pack the box and ship it straight to the buyer at your own cost. We never handle it. Loss, damage or delay on the way is between you and the carrier, so insure the box for its full value and keep the tracking number."],
+    ["7. The buyer decides the final price", "The buyer inspects the phone when it arrives and sets the final price on their own invoice. The buyer's list changes every Friday, and the list in effect on the day the box arrives applies. The price can also change if the phone doesn't match your details. If it's lower, we ask you first: accept it, or get the phone back."],
+    ["8. When you get paid", "The buyer tells us they pay within 24 to 48 hours of receiving a box. We don't control that. We pay you within 1 business day after their payment clears."],
+    ["9. The box and the tracking number", `${boxRule()} If you dispute your information purchase with your bank, we turn off the code that came with it. We still pay you any money we already collected for your phone.`],
+    ["10. You ship the box", "You pack the box and ship it straight to the buyer at your own cost. We never handle it. Loss, damage or delay on the way is between you and the carrier, so insure the box for its full value and keep your receipt."],
     ["11. What we promise", "Your buyer is a real business that buys phones. We have an account with that buyer. The price we show you comes from that buyer's own price list. The sale we arrange is a real sale."],
     ["12. What we don't promise", "We're the broker, so we aren't responsible for how the buyer grades your phone, a change in the buyer's prices, or a box the carrier loses, damages or delays. You agree to hold us harmless for those things and for anything untrue on your fact sheet. None of this limits our responsibility for our own fraud or gross fault, for money we collected for you, for the promises in section 11, or for any right the law says you can't give up."],
     ["13. What you promise", "We approve this deal with the buyer based on what you told us, so our reputation depends on it. You own each phone or have the right to sell it. Each one is paid off, and none is stolen, lost or blacklisted. We don't check for this. If you send one that is, that's your responsibility and you risk losing out on this deal. Your fact sheet is true. You removed your accounts and data. If any of that is untrue, you're responsible for the costs it causes."],
@@ -2356,7 +2377,7 @@ function stagePay() {
   if (PREVIEW) $("#mxPayNote").textContent = `Preview: the live button opens Stripe to pay ${fee}.`;
 }
 /* After payment. The site can't check a payment, so on the live site this opens from the link in the paid email ("go" link), and that email has the buyer's real details */
-const buyerFacts = () => { const w = priceWeek(); return [`Their price list is dated ${new Date(PRICES.source_date + "T00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })} and changes every Friday.`, w.ok ? `This week's prices apply if your box arrives by ${w.by}. After that, the next week's list applies.` : `${w.miss} After that, the new list that starts ${w.change} applies.`, "They inspect each phone when it arrives. The price is for a phone that matches what you told us.", "They take UPS and FedEx, not USPS."]; };
+const buyerFacts = () => { const w = priceWeek(); return [`Their price list is dated ${new Date(PRICES.source_date + "T00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })} and changes every Friday.`, w.ok ? `This week's prices apply if your box arrives by ${w.by}. After that, the next week's list applies.` : `${w.miss} After that, the new list that starts ${w.change} applies.`, "They inspect each phone when it arrives. The price is for a phone that matches what you told us.", "They tell us they pay within 24 to 48 hours of receiving a box.", "They take UPS and FedEx, not USPS."]; };
 function goBlock() {
   const text = '<a href="sms:+12255032623">Text us at 225-503-2623</a>. You don\'t need to pay again.';
   return !bestBox(order) || caseByCase().length ? `<b>The buyer's list changed since you paid.</b> We need to check your phone with them again. ${text}` : !PREVIEW && priceWeek().stale ? `<b>We're loading the buyer's new price list.</b> Check back soon, or ${text.replace("Text", "text")}` : "";
@@ -2408,11 +2429,11 @@ function packageData() {
       `Write ${signed.code} on the outside of the box, on the c/o line of the shipping label too.`, "Put our signed invoice inside the box, on top of the padding.",
       "Ship with UPS or FedEx only. The buyer won't pay for a USPS package they say didn't reach them.",
       ...(n > 2 ? ["More than two phones in a box usually needs a lithium battery mark on the outside. Ask the UPS or FedEx counter to put it on."] : []),
-      `Insure it for ${fmt(box.gross)} and keep the tracking number. Text it to us at 225-503-2623.`,
+      `Insure it for ${fmt(box.gross)} and keep the receipt.`, "Send us the tracking number the same day, with the tracking link in this deal kit. No tracking number, no deal.",
       "You ship straight to the buyer at your own cost. If the carrier loses or damages the box, the claim is between you and the carrier."
     ],
     timing: w.ok ? [`Your box must arrive by ${w.by} to get this week's price.`, "A box that arrives on Friday or later gets the next week's price."] : [`${w.stale ? "The buyer has posted a newer price list." : `${w.miss} The buyer's new list starts ${w.change}.`} We text you the new price before you ship.`, `Once you say yes, send it so it arrives Monday to Thursday, by ${w.stale ? w.by : w.next}.`],
-    paid: ["The buyer checks each phone against the details you gave us.", "If the buyer offers less, we ask you before anything is sold.", `The buyer pays us, and we pay you by ${signed.pay} within 1 business day after the payment clears.`, `You get ${fmt(box.net)}${box.credit ? `, plus the buyer's ${fmt(box.credit)} shipping credit` : ""}, if the buyer confirms the listed price.`]
+    paid: ["The buyer checks each phone against the details you gave us and writes up their own invoice. They tell us they pay within 24 to 48 hours of receiving a box.", "If the buyer offers less, we ask you before anything is sold.", `The buyer pays us, and we pay you by ${signed.pay} within 1 business day after the payment clears.`, `You get ${fmt(box.net)}${box.credit ? `, plus the buyer's ${fmt(box.credit)} shipping credit` : ""}, if the buyer confirms the listed price.`]
   };
 }
 function packageHtml(p) {
@@ -2426,16 +2447,17 @@ function packageHtml(p) {
     ${p.phones.map(x => `<div class="pkg-sec"><h4>${esc(x.title)}</h4>${p.many ? `<p class="tagcode">${esc(x.code)}</p>` : ""}<p>${esc(x.line)}</p><p>IMEI or serial ${esc(x.imei)}. Buyer's price ${fmt(x.gross)}, you get ${fmt(x.net)}.</p>${x.notes ? `<p>Your note to the buyer: ${esc(x.notes)}</p>` : ""}<h5>Reset it</h5>${list("ol", x.reset)}<h5>Pack it</h5>${list("ol", x.pack)}</div>`).join("")}
     <div class="pkg-sec"><h4>Close and send the box</h4>${list("ol", p.box)}</div>
     <div class="pkg-sec"><h4>When to ship</h4>${list("ul", p.timing)}</div>
+    <div class="pkg-sec"><h4>After you ship</h4><p>Send us your tracking number. We share it with the buyer, then update you at each step.</p><button class="btn btn-primary" id="openTrack" type="button" style="margin-top:10px">Send my tracking number</button></div>
     <div class="pkg-sec"><h4>How you get paid</h4>${list("ul", p.paid)}</div>`;
 }
 /* The same deal kit as plain text, for the email GoHighLevel sends. The buyer's name and address are never in this page */
 function packageText(p) {
   const num = x => x.map((t, i) => `${i + 1}. ${t}`).join("\n");
-  return [`YOU SAID GO AHEAD\nStep 1 is done: you have your buyer's information. This is step 2: we broker the sale and keep 3%. Everything you need to ship is below.`, `YOUR VIP SELLER CODE: ${p.code}\nIt's private and made for this order only. Write it on the box. It tells the buyer whose phone it is and which price you accepted.\n${boxRule()}`, `BEFORE YOU SHIP\n${num(p.first)}`, ...p.phones.map(x => `${x.title.toUpperCase()} (${x.code})\n${x.line}\nIMEI or serial ${x.imei}. Buyer's price ${fmt(x.gross)}, you get ${fmt(x.net)}.${x.notes ? `\nYour note to the buyer: ${x.notes}` : ""}\n\nReset it\n${num(x.reset)}\n\nPack it\n${num(x.pack)}`), `CLOSE AND SEND THE BOX\n${num(p.box)}`, `WHEN TO SHIP\n${p.timing.join("\n")}`, `HOW YOU GET PAID\n${p.paid.join("\n")}`].join("\n\n");
+  return [`YOU SAID GO AHEAD\nStep 1 is done: you have your buyer's information. This is step 2: we broker the sale and keep 3%. Everything you need to ship is below.`, `YOUR VIP SELLER CODE: ${p.code}\nIt's private and made for this order only. Write it on the box. It tells the buyer whose phone it is and which price you accepted.\n${boxRule()}`, `BEFORE YOU SHIP\n${num(p.first)}`, ...p.phones.map(x => `${x.title.toUpperCase()} (${x.code})\n${x.line}\nIMEI or serial ${x.imei}. Buyer's price ${fmt(x.gross)}, you get ${fmt(x.net)}.${x.notes ? `\nYour note to the buyer: ${x.notes}` : ""}\n\nReset it\n${num(x.reset)}\n\nPack it\n${num(x.pack)}`), `CLOSE AND SEND THE BOX\n${num(p.box)}`, `WHEN TO SHIP\n${p.timing.join("\n")}`, `AFTER YOU SHIP\nSend us your tracking number here: ${trackUrl()}\nWe share it with the buyer, then update you at each step.`, `HOW YOU GET PAID\n${p.paid.join("\n")}`].join("\n\n");
 }
 function stagePackage() {
   if (!PREVIEW) { $("#mxKitNote").innerHTML = "<b>You're set.</b> Your deal kit is on its way to your email, with your code, the address and packing steps."; $("#mxPackage").innerHTML = '<p class="mx-note">Don\'t ship yet. Wait for our text that says OK to ship.</p>'; return; }
-  $("#mxPackage").innerHTML = packageHtml(packageData()); $("#printInvoice").addEventListener("click", () => showInvoice(invoiceData())); }
+  $("#mxPackage").innerHTML = packageHtml(packageData()); $("#printInvoice").addEventListener("click", () => showInvoice(invoiceData())); $("#openTrack").addEventListener("click", () => showTrack(trackData())); }
 /* ---- The invoice that goes in the box. In an emailed link its data sits after the # sign, which browsers don't send to any server.
    Anyone could edit a link like that, so the invoice itself says it only counts while the code is active with us ---- */
 function invoiceData() {
@@ -2452,18 +2474,71 @@ function invoiceHtml(v) {
     <p><b>Valid only when signed and while code ${esc(v.c)} is active.</b> Text 225-503-2623 to confirm it.</p>
     <div class="inv-sign"><span>Signed for Cash for Phones Louisiana</span><span>Date</span></div></div>`;
 }
-/* Shows the invoice alone, ready to print. "Back" returns to the deal kit; a link from an email has nothing to go back to */
-function showInvoice(v, back = true) {
+/* Shows one page alone (the invoice or the tracking form). "Back" returns to the deal kit; a link from an email has nothing to go back to */
+function showPage(html, name) {
   const page = document.createElement("main"), app = document.querySelector(".app"), title = document.title, root = document.documentElement;
-  page.className = "invoice-page";
-  page.innerHTML = invoiceHtml(v) + `<div class="submit-bar" style="margin-top:14px">${back ? '<button class="btn btn-ghost" data-back type="button">Back</button>' : ""}<button class="btn btn-primary" data-print type="button">Print</button></div>`;
-  page.querySelector("[data-print]").addEventListener("click", () => print());
-  if (back) page.querySelector("[data-back]").addEventListener("click", () => { page.remove(); app.hidden = false; root.classList.remove("on-invoice"); document.title = title; });
-  app.hidden = true; document.body.appendChild(page); root.classList.add("on-invoice"); document.title = `Invoice ${v.c}`; scrollTo(0, 0);
+  page.className = "invoice-page"; page.innerHTML = html;
+  page.addEventListener("click", e => { if (!e.target.closest("[data-back]")) return; page.remove(); app.hidden = false; root.classList.remove("on-invoice"); document.title = title; });
+  app.hidden = true; document.body.appendChild(page); root.classList.add("on-invoice"); document.title = name; scrollTo(0, 0);
+  return page;
 }
-function openInvoice() {
-  const m = LINK.match(/^#invoice=([\w-]+)$/); if (!m) return;
-  try { showInvoice(unpack(m[1]), false); }
+const backBtn = back => back ? '<button class="btn btn-ghost" data-back type="button">Back</button>' : "";
+function showInvoice(v, back = true) {
+  const page = showPage(invoiceHtml(v) + `<div class="submit-bar" style="margin-top:14px">${backBtn(back)}<button class="btn btn-primary" data-print type="button">Print</button></div>`, `Invoice ${v.c}`);
+  page.querySelector("[data-print]").addEventListener("click", () => print());
+}
+/* ---- The tracking number. The seller opens this from the deal kit email. The link carries only what's needed to find the order, never a price:
+   GoHighLevel builds the message to the buyer from what it saved at signing, so an edited link can't change it ---- */
+const trackData = () => ({ c: signed.code, n: facts.name, e: facts.email, t: facts.phone, d: order.map(it => it.model).join(", ") });
+const trackUrl = () => `${location.origin}${location.pathname}#track=${pack(trackData())}`;
+const trackPage = (by, num) => by === "UPS" ? `https://www.ups.com/track?tracknum=${num}` : `https://www.fedex.com/fedextrack/?trknbr=${num}`;
+/* UPS numbers start with 1Z and end in a check digit. FedEx numbers are 12, 15, 20 or 22 digits; only the 12-digit check is used here */
+function trackProblem(by, num) {
+  if (!num) return "Enter the tracking number from your receipt.";
+  if (/^1Z/.test(num) && by === "FedEx") return "That's a UPS number. Choose UPS above.";
+  if (/^9[1-5]\d{18,20}$/.test(num) && !/^96/.test(num) && by === "UPS") return "That looks like a USPS or FedEx number. UPS numbers start with 1Z.";
+  if (by === "UPS") {
+    if (!/^1Z[0-9A-Z]{15}\d$/.test(num)) return "UPS numbers start with 1Z and have 18 letters and numbers.";
+    const v = [...num.slice(2, 17)].map(c => /\d/.test(c) ? +c : (c.charCodeAt(0) - 63) % 10), sum = v.reduce((t, x, i) => t + (i % 2 ? 2 * x : x), 0);
+    return (10 - sum % 10) % 10 === +num[17] ? "" : "One letter or number looks wrong. Check it against your receipt.";
+  }
+  if (!/^(\d{12}|\d{15}|\d{20}|\d{22})$/.test(num)) return "FedEx numbers have 12, 15, 20 or 22 digits and no letters.";
+  if (num.length === 12 && [...num.slice(0, 11)].reduce((t, x, i) => t + x * [3, 1, 7][i % 3], 0) % 11 % 10 !== +num[11]) return "One number looks wrong. Check it against your receipt.";
+  return "";
+}
+/* What we paste into the buyer's group chat. GoHighLevel uses this same layout with its own saved fields */
+const buyerLines = () => { const box = bestBox(order); return order.map((it, i) => `${phoneCode(signed.code, i)}: ${it.model}, ${phoneLine(it)}: ${fmt(box.lines[i].gross)}`).join("\n"); };
+const buyerMessage = (by, num) => `Box on the way to you, c/o Cash for Phones Louisiana\n${buyerLines()}\nTotal: ${fmt(bestBox(order).gross)} (your list dated ${PRICES.source_date})\nCarrier: ${by}\nTracking: ${num}\nOur signed invoice is in the box. Please credit it to my account and send me your invoice when you're done inspecting.`;
+const SELLER_STEPS = [["We have your tracking number", "We share it with your buyer."], ["The buyer has your box", "They check the phone. If they offer less, we ask you first."], ["The buyer paid", "We get your payment ready."], ["Your money is on the way", "Sent the way you chose when you signed."]];
+function showTrack(v, back = true) {
+  const text = '<a href="sms:+12255032623">text us at 225-503-2623</a>';
+  const page = showPage(`<div class="track"><b>Cash for Phones Louisiana</b><h1 tabindex="-1">Send your tracking number</h1><p>Order <b>${esc(v.c)}</b><br>${esc(v.d)}</p>
+    <form class="lock" novalidate><div class="full"><p class="fld-l">Who has your box?</p><div class="carriers" role="radiogroup" aria-label="Carrier"><label><input type="radio" name="by" value="UPS" checked><span>UPS</span></label><label><input type="radio" name="by" value="FedEx"><span>FedEx</span></label></div></div>
+    <label class="fld full" id="fld-track"><input id="t-num" name="num" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder=" " aria-describedby="err-track"><span>Tracking number</span><small class="fld-err" id="err-track" role="alert"></small></label>
+    <div class="full submit-bar"><button class="btn btn-primary" type="submit">Send tracking number</button>${backBtn(back)}<p class="fineprint">It's on your receipt or shipping label. Sent the wrong one? Send the right one here and it replaces it.</p></div></form>
+    <p class="mx-note"><b>No tracking number, no deal.</b> It's how the buyer knows your box is coming and that it's part of our account.</p></div>`, `Tracking for ${v.c}`);
+  const form = page.querySelector("form"), num = page.querySelector("#t-num"), err = page.querySelector("#err-track"), clean = () => num.value.toUpperCase().replace(/[^0-9A-Z]/g, "");
+  const say = t => { err.textContent = t; err.style.display = t ? "block" : ""; page.querySelector("#fld-track").classList.toggle("is-invalid", !!t); };
+  num.addEventListener("input", () => { say(""); if (/^1Z/.test(clean())) form.by.value = "UPS"; else if (/^\d{12}/.test(clean())) form.by.value = "FedEx"; });
+  form.addEventListener("submit", e => {
+    e.preventDefault(); const by = form.by.value, n = clean(), bad = trackProblem(by, n);
+    if (bad) { say(bad); return num.focus(); }
+    if (!PREVIEW) {
+      if (!MAX.webhook) { say("We can't take it here right now. Text it to us at 225-503-2623."); return; }
+      sendMax({ ref: v.c, name: v.n, email: v.e, phone: v.t, tracking_carrier: by, tracking_number: n, tracking_link: trackPage(by, n), tracking_at: new Date().toISOString(), progress: "max-tracking", progress_at: new Date().toISOString(), tags: "website-quote,funnel:cashforphones,step:max-tracking", page: location.origin + location.pathname });
+    }
+    page.querySelector(".track").innerHTML = `<b>Cash for Phones Louisiana</b><h1 tabindex="-1">Tracking number sent</h1><p>Order <b>${esc(v.c)}</b><br>${by} <a href="${trackPage(by, n)}" target="_blank" rel="noopener">${n}</a></p>
+      <p class="mx-note">We'll confirm by text or email. If you don't hear from us within a day, ${text}.</p>
+      <h2>What happens next</h2><ol class="track-steps">${SELLER_STEPS.map(([a, b], i) => `<li${i ? "" : ' class="on"'}><b>${a}</b><span>${b}</span></li>`).join("")}</ol><p>We send you a short update at each step.</p>
+      ${PREVIEW && signed ? `<div class="pkg-sec"><h4>Preview only: the alert we get</h4><p>Copy this and paste it into the buyer's group chat.</p><pre>${esc(buyerMessage(by, n))}</pre><button class="btn btn-primary" data-copy type="button">Copy message</button></div>` : ""}
+      <div class="submit-bar">${backBtn(back)}</div>`;
+    page.querySelector("[data-copy]")?.addEventListener("click", async e => { const b = e.target; try { await navigator.clipboard.writeText(page.querySelector("pre").textContent); b.textContent = "Copied"; } catch (x) { getSelection().selectAllChildren(page.querySelector("pre")); b.textContent = "Selected. Press copy on your device"; } });
+    page.querySelector("h1").focus(); scrollTo(0, 0);
+  });
+}
+function openLink() {
+  const m = LINK.match(/^#(invoice|track)=([\w-]+)$/); if (!m) return;
+  try { (m[1] === "track" ? showTrack : showInvoice)(unpack(m[2]), false); }
   catch (e) { /* a broken link just shows the site */ }
 }
 /* Details: a screen of its own, so the form is never hidden below the offer */
@@ -2550,7 +2625,7 @@ function sendMax(data) {
   const body = new URLSearchParams(data);
   if (!(navigator.sendBeacon && navigator.sendBeacon(MAX.webhook, body))) fetch(MAX.webhook, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => {});
 }
-openInvoice();
+openLink();
 $("#mxDetails").addEventListener("submit", submitDetails);
 $("#mxDetails").addEventListener("input", e => { const f = e.target.closest(".mf"); if (f) setInvalid(f, false); $("#mxNo").hidden = true; });
 $("#orderBar").addEventListener("click", () => { mxStage = 2; go(12); });
@@ -2604,7 +2679,7 @@ $("#mxSign").addEventListener("submit", e => {
     // GoHighLevel sends the deal kit only for a code whose information purchase Stripe has confirmed
     sendMax({
       ...contact(), ...phoneFields("max", "max-signed"), payout_method: signed.pay, phones: order.length, device: order.map(it => it.model).join(", "), ...dealFields(box),
-      fact_sheet_version: facts.version, fact_sheet_confirmed_at: facts.at, agreement_version: signed.terms, signed_name: signed.name, signed_at: signed.at, agreement_text: plainText(termsHtml()), browser: navigator.userAgent, invoice_url: invoiceUrl(), deal_kit_text: packageText(packageData()),
+      fact_sheet_version: facts.version, fact_sheet_confirmed_at: facts.at, agreement_version: signed.terms, signed_name: signed.name, signed_at: signed.at, agreement_text: plainText(termsHtml()), browser: navigator.userAgent, invoice_url: invoiceUrl(), tracking_url: trackUrl(), buyer_lines: buyerLines(), deal_kit_text: packageText(packageData()),
       tags: "website-quote,funnel:cashforphones,step:max-signed", page: location.origin + location.pathname
     });
     track("max-signed", null);
