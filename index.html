@@ -1476,7 +1476,7 @@ const BLACK_OPTS = [
 ];
 /* Offers come from the weekly buyer sheets in prices.js (built by tools/build_prices.py).
    Offer = the better buyer's price for that grade, minus add-on deductions, minus our margin. */
-const MARGIN = { pct: 0.3, min: 50, max: Infinity }; // opening offer: 30% under the buyer price for that exact phone, never less than $50 profit
+const MARGIN = { pct: 0.25, min: 50, max: Infinity }; // opening offer: 25% under the buyer price for that exact phone, never less than $50 profit
 /* Max offer: a brokered sale to one buyer in our network, at that buyer's listed price. The seller gives full phone details, sees the exact price,
    then pays the match fee to lock it in. We never say who the buyer is. If they go ahead, they confirm the fact sheet and sign, and we broker the sale for MAX.fee.
    Match fee (covers the search and locks in the match; it isn't a payment for the sale): 1 phone = one, 2 to 5 = few, each phone past 5 adds extra.

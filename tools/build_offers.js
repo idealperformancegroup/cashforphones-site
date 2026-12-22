@@ -5,7 +5,7 @@ Run it after every price refresh (the 12-hour price audit does), so the sheet al
 
 Every number comes from the page's own quote(), so the bot can never offer more than the site.
 Each condition shows three numbers, open -> counter -> max:
-  open     what the bot offers first: the site's quote, 30% under the buyer sheet
+  open     what the bot offers first: the site's quote, 25% under the buyer sheet
   counter  its one step up when the seller pushes back
   max      walk-away price: 20% under the buyer sheet, never less than $50 profit
 Buyer sheet prices are left out on purpose, so the bot can't leak them.
@@ -21,7 +21,7 @@ const pick = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (
 const code = [pick("const MARGIN", "const TEXT_TO"), pick("const GRADES =", "function estimate()")].join("\n").replace(/^const /gm, "var ");
 const { quote, WALKAWAY_MARGIN } = new Function("PRICES", "window", code + "\nreturn { quote, WALKAWAY_MARGIN };")(PRICES, window);
 
-// open = the site's quote (30% under the buyer), max = walk-away (20% under), counter = halfway
+// open = the site's quote (25% under the buyer), max = walk-away (20% under), counter = halfway
 const ladder = (open, max) => {
   if (open == null) return "text offer";
   if (max == null || max <= open + 5) return `${open} (no haggle)`;
