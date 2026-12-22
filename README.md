@@ -2,7 +2,7 @@
 
 Single-page site for Cash for Phones Louisiana, served by GitHub Pages at https://cashforphones.us.
 
-- `index.html` holds the whole site. Pricing rules (margin and financed handling) sit in the config block at the top of the script. We do not buy blacklisted, lost, or stolen phones.
+- `index.html` holds the whole site. Pricing rules (margin and fallbacks) sit in the config block at the top of the script. We do not buy blacklisted, lost, or stolen phones.
 - `prices.js` holds the buyer prices. It's generated, so don't edit it by hand.
 
 ## Weekly price update
@@ -15,7 +15,7 @@ The scripts that read the buyer sheets are kept out of this public repo, along w
 
 Never name a buyer in this repo. `prices.js` still holds the price numbers, because the page needs them to work out a quote.
 
-Offer = the safe buyer price for the grade the answers map to, minus cracked-back and battery deductions, minus our margin (30% of the buyer price for that phone, at least $50), rounded down to $5. Aftermarket screens quote at Grade D. Account-locked / iCloud / MDM / Knox phones are priced from the parts tabs of buyers that accept them, with the same 30% margin and $50 floor; anything under $10 becomes a text offer. Those phones must be Clean status, not Lost or Stolen, restored to the Hello screen, with proof of purchase and ID. Blacklisted, lost, or stolen phones get no offer. The chat bot offer sheet opens at that price and can go up to a 20% margin (at least $50).
+Offer = the safe buyer price for the grade the answers map to, minus cracked-back and battery deductions, minus our margin (30% of the buyer price for that phone, at least $50), rounded down to $5. Aftermarket screens quote at Grade D. A phone that isn't paid off gets the carrier-locked price: no buyer whose prices we use has a paid-off rule. The cash side doesn't ask which carrier, so carrier-locked offers use the best price a buyer pays for that phone locked to AT&T. Account-locked / iCloud / MDM / Knox phones are priced from the parts tabs of buyers that accept them, with the same 30% margin and $50 floor; anything under $10 becomes a text offer. Those phones must be Clean status, not Lost or Stolen, restored to the Hello screen, with proof of purchase and ID. Blacklisted, lost, or stolen phones get no offer. The chat bot offer sheet opens at that price and can go up to a 20% margin (at least $50).
 
 ## Cash now and Max
 
@@ -44,7 +44,7 @@ The Max steps: phone details, matching, exact quote, pay to lock in the match, t
 - **Newsletter.** Optional and never pre-ticked, on both paths. Sends `newsletter: yes`, the wording and the time; the stand-alone form uses `step:newsletter`. Every email needs an unsubscribe link and our mailing address. It isn't consent to marketing texts.
 - **Match first, charge second.** `noMatchYet()` turns payment off when the buyer prices something case by case, or when `prices.js` is older than the last Friday. So Max stops taking orders every Friday until the new buyer list is loaded.
 - The signed order also carries `invoice_url`, a link that opens the printable invoice. The site never signs it: someone at the company signs it when they text the seller OK to ship. The order data in this link and in `go_ahead_url` is after the `#`, so it isn't sent to the web host, and the page clears it from the address bar before analytics load. Anyone with the link can read it.
-- Max is not offered on financed, account-locked or unverified-storage phones, and shows only when it leaves the seller at least `MAX.minExtra` ahead of cash.
+- Max takes phones that aren't paid off, priced as carrier locked, and the fact sheet tells the buyer a balance is owed. It is not offered on account-locked or unverified-storage phones, and shows only when it leaves the seller at least `MAX.minExtra` ahead of cash.
 - **Flow with Max on.** Sellers answer what they want ("Skip the rest" sits under each question), then choose Max or cash on step 14 before any price shows. Cash shows the cash offer, then "up to" Max. Max asks whatever was skipped, then the exact details. "Up to" is always a real listed price, with its best-case answers written under it.
 
 - `TEXT_TO` is the number that leads text. `LEAD_WEBHOOK` can be set to a GoHighLevel inbound webhook URL. `META_PIXEL_ID` is the Meta Pixel on `index.html` and `book/index.html`.

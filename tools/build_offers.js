@@ -47,7 +47,7 @@ for (const [brand, title] of BRANDS) {
     // Quick price: the first number the bot gives when a seller only names the model
     const top = quote(brand, model, { storage: 0, lock: 0, black: 0, usage: 2, cond: 0, damage: 0 });
     const base = d.st[0] === "*" ? "" : `${d.st[0]}, `;
-    lines.push(top ? `${model} | QUICK PRICE | up to $${top} (${base}paid off and unlocked, used, no cracks, everything works). Damage, carrier lock or financing bring it down. We do not buy blacklisted, lost, or stolen phones.` : `${model} | QUICK PRICE | no set price, hand off to Hen`);
+    lines.push(top ? `${model} | QUICK PRICE | up to $${top} (${base}unlocked, used, no cracks, everything works). Damage or a carrier lock bring it down. It does not have to be paid off. We do not buy blacklisted, lost, or stolen phones.` : `${model} | QUICK PRICE | no set price, hand off to Hen`);
     d.st.forEach((st, si) => {
       const name = st === "*" ? `${model} (any storage)` : `${model} ${st}`;
       for (const [lockName, lock] of LOCKS) {
@@ -79,7 +79,7 @@ const rules = [
   "OPEN is the first offer. COUNTER is the one step up if the seller pushes back. MAX is the most we ever pay for that phone in that condition. Never go above MAX.",
   "All offers are \"up to\" amounts, confirmed after a quick in-person check. Payment is cash, Cash App or Zelle.",
   "\"text offer\" means there is no set price: hand off to Hen. We do not buy blacklisted, lost, or stolen phones. Prepaid-carrier (Straight Talk, Tracfone, Total, Xfinity) and other brands: hand off to Hen. Account-locked / iCloud / MDM / Knox phones are parts quotes: Clean status only, not Lost or Stolen, restored to the Hello screen, proof of purchase and ID required. Anything under $10 or under $50 profit is a text offer.",
-  "Conditions: Like new = no visible scratches. Good = light scratches. Fair = heavy scratches or dents. Something doesn't work = Face ID, camera, speaker, buttons or charging. Financed = still paying it off. Aftermarket screens and batteries under 80% are confirmed at inspection and can lower the offer."
+  "Conditions: Like new = no visible scratches. Good = light scratches. Fair = heavy scratches or dents. Something doesn't work = Face ID, camera, speaker, buttons or charging. Financed = still paying it off, same price as carrier locked. A phone does not have to be paid off. Aftermarket screens and batteries under 80% are confirmed at inspection and can lower the offer."
 ];
 const txt = [...rules, "", ...sections.flatMap(([t, l]) => [`== ${t} ==`, ...l, ""])].join("\n");
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

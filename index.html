@@ -1028,13 +1028,13 @@ input:-webkit-autofill { animation-name: onautofillstart; }
               <div class="opts" id="partsOpts"></div>
             </div>
             <div class="step" data-step="7">
-              <h3>Is it paid off and unlocked?</h3>
-              <p class="hint">An accurate answer keeps your offer the same when we meet. Carrier-locked offers use the lowest price a buyer pays for that lock, including AT&amp;T.</p>
+              <h3>Is it locked to a carrier?</h3>
+              <p class="hint">Your phone doesn't have to be paid off. Carrier-locked offers cover the major carriers, including AT&amp;T.</p>
               <div class="opts" id="lockOpts"></div>
             </div>
             <div class="step" data-step="8">
               <h3>Is it blacklisted?</h3>
-              <p class="hint">Blacklisted means reported lost, stolen or unpaid, so carriers block it. We only buy phones with a clean IMEI.</p>
+              <p class="hint">Blacklisted means reported lost, stolen or unpaid, so carriers block it. We only buy phones with a clean IMEI. Still making payments is fine.</p>
               <div class="opts" id="blackOpts"></div>
               <div class="decline-card" id="blackDecline" hidden>
                 <h3>We can't buy this phone</h3>
@@ -1099,11 +1099,12 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                     <label class="fld full" id="fld-cemail"><input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder=" "><span>Email</span><small class="fld-err">Enter a valid email address.</small></label>
                     <label class="max-own full" id="c-newsF"><input type="checkbox" id="c-news"><span><b>Optional.</b> <span class="news-t"></span></span></label>
                     <p class="fineprint full">We save your details and phone answers so we can send your quote and follow up about this sale.</p></div>
-                  <label class="mf" id="mxCarrierF">Locked to which carrier?<select id="mx-carrier"><option value="">Choose one</option><option>AT&amp;T</option><option>T-Mobile</option><option>Verizon</option><option>Another carrier</option></select><small class="fld-err">Choose the carrier.</small></label>
+                  <label class="mf" id="mxCarrierF"><span id="mxCarrierL">Locked to which carrier?</span><select id="mx-carrier"><option value="">Choose one</option><option>AT&amp;T</option><option>T-Mobile</option><option>Verizon</option><option>Another carrier</option></select><small class="help" id="mxOwe" hidden>It doesn't have to be paid off. We price it as carrier locked, and you keep making your payments.</small><small class="fld-err">Choose the carrier.</small></label>
                   <label class="mf" id="mxColorF">Color<select id="mx-color"></select><small class="fld-err">Choose the color.</small></label>
                   <label class="mf" id="mxColorTextF">Color<input id="mx-colortext" maxlength="30" autocomplete="off"><small class="fld-err">Enter the color.</small></label>
                   <label class="mf" id="mxBattF">Battery health<select id="mx-batt"><option value="">Choose one</option><option value="90">90% to 100%</option><option value="80">80% to 89%</option><option value="low">Under 80%</option><option value="service">It says Service</option><option value="none">I can't check it</option></select><small class="help" id="mxBattHelp"></small><small class="fld-err">Choose the battery health.</small></label>
                   <label class="mf" id="mxMsgF">Repair messages<select id="mx-msg"><option value="0">None</option><option value="1">1 message</option><option value="2">2 messages</option><option value="3">3 or more</option></select><small class="help">Settings → General → About. Look for notes about a screen, battery or camera.</small></label>
+                  <label class="mf" id="mxFromF">Is it the original phone?<select id="mx-from"><option value="">Choose one</option><option value="own">Yes, never swapped or refurbished</option><option value="swap">No, it's a replacement from Apple, a carrier or insurance</option><option value="refurb">No, it's refurbished or a store demo</option><option value="none">I don't know</option></select><small class="fld-err">Choose one.</small></label>
                   <label class="mf full" id="mxImeiF"><span id="mxImeiL">IMEI</span><input id="mx-imei" inputmode="numeric" maxlength="20" autocomplete="off"><small class="help" id="mxImeiHelp"></small><small class="fld-err" id="mxImeiErr"></small></label>
                   <label class="max-own full" id="mxLensF"><input type="checkbox" id="mx-lens"><span>A camera lens is cracked</span></label>
                   <label class="max-own full" id="mxFaceF"><input type="checkbox" id="mx-face"><span>Face ID doesn't work</span></label>
@@ -1351,7 +1352,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
       <div class="faq">
         <details open><summary>Do you buy stolen or lost phones?</summary><p>No. We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check. We verify every IMEI before meetup. Please bring a valid photo ID when we meet.</p></details>
         <details><summary>Do you buy blacklisted phones?</summary><p>No. We can't buy blacklisted, lost, or stolen phones. Every device must belong to you and pass a clean IMEI check. If you are not sure, choose "Not sure — check my IMEI for free" and we will verify the IMEI before meetup.</p></details>
-        <details><summary>Do you really buy financed phones?</summary><p>Yes. A phone that's still being paid off is worth less than one that's paid off, because the carrier can block it if the balance isn't paid. Choose "Still paying it off" in the quote and the price already reflects that.</p></details>
+        <details><summary>Do you really buy financed phones?</summary><p>Yes. Your phone doesn't have to be paid off. We price it the same as a carrier-locked phone, so choose "Still paying it off" in the quote. You stay responsible for the balance with your carrier, and the phone can't be blacklisted when we meet.</p></details>
         <details><summary>What if my screen is cracked or it won't turn on?</summary><p>We still buy it. Cracked screens, cracked backs and devices that won't power on all get an offer. Choose the matching condition in the quote.</p></details>
         <details><summary>Do you buy iCloud or Google locked phones?</summary><p>Yes, as parts, when a buyer in our network accepts that lock. The phone must be Clean status, not Lost or Stolen, restored to the Hello screen, and you need proof of purchase and a valid ID at the meetup. Damaged and dead phones are priced for parts through our buyer network.</p></details>
         <details><summary>Can I mail my phone in?</summary><p>Yes, from anywhere in the US. Lock in your price, choose "Mail it in", and we'll text you the shipping details. When it arrives we inspect it, send you the final price, and pay you.</p></details>
@@ -1380,7 +1381,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
   </div>
 </div>
 
-<script src="prices.js?v=2026-12-22-2eb7fd55"></script>
+<script src="prices.js?v=2026-12-22-4cf8307c"></script>
 <script>
 /* ============================================================
    PRICING CONFIG (PLACEHOLDER NUMBERS)
@@ -1439,14 +1440,14 @@ const CATALOG = {
   }
 };
 const LOCK_OPTS = [
-  { b: "Paid off and unlocked", s: "Works with any carrier", tag: ["Top price", "g"], c: "Unlocked" },
-  { b: "Paid off, carrier locked", s: "Locked to AT&T, Verizon, T-Mobile or another carrier", c: "Carrier locked" },
-  { b: "Still paying it off", s: "There's a balance left on the phone", tag: ["We buy it", "w"], c: "Financed" },
+  { b: "Unlocked and paid off", s: "Works with any carrier", tag: ["Top price", "g"], c: "Unlocked" },
+  { b: "Carrier locked, paid off", s: "Locked to AT&T, Verizon, T-Mobile or another carrier", c: "Carrier locked" },
+  { b: "Still paying it off", s: "That's fine. It's the same price as a carrier-locked phone", tag: ["We buy it", "w"], c: "Financed" },
   { b: "Signed into an account I can't remove", s: "iCloud or Google lock. Must be Clean status, not Lost or Stolen, restored to the Hello screen. Proof of purchase and ID required.", tag: ["Parts value", "b"], c: "Account locked" }
 ];
 const USAGE_OPTS = [
-  { b: "New, sealed in the box", s: "Never opened", tag: ["Top price", "g"], c: "New, sealed" },
-  { b: "New, box opened", s: "Never used. Plastic still on, 0 battery cycles. Used even once? Pick Used.", c: "New, opened" },
+  { b: "New, sealed in the box", s: "Never opened or activated", tag: ["Top price", "g"], c: "New, sealed" },
+  { b: "New, box opened", s: "Never used, or sealed but already activated. Plastic still on, 0 battery cycles. Used even once? Pick Used.", c: "New, opened" },
   { b: "Used", s: "It's been set up or used", c: "Used" }
 ];
 const COND_OPTS = [
@@ -1482,7 +1483,7 @@ const MARGIN = { pct: 0.3, min: 50, max: Infinity }; // opening offer: 30% under
    payUrls: one Stripe Payment Link per phone count, because a link can't be told the amount. {1: 4.99 link, 2: 7.99 link (also used for 3 to 5), 6: 9.98 link, 7: ...}
    Max stays hidden on the live site until payUrls and webhook (its own GoHighLevel webhook) are filled in. The highest count with a link is the most phones one order takes.
    Open the page with ?preview=max to see it before then; preview mode sends no leads and no pixel events. */
-const MAX = { one: 4.99, few: 7.99, extra: 1.99, most: 20, fee: 0.03, minExtra: 20, payUrls: {}, webhook: "", terms: "broker-draft-8", sheet: "facts-draft-3", feeTerms: "fee-draft-6" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
+const MAX = { one: 4.99, few: 7.99, extra: 1.99, most: 20, fee: 0.03, minExtra: 20, payUrls: {}, webhook: "", terms: "broker-draft-9", sheet: "facts-draft-4", feeTerms: "fee-draft-6" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
 const PREVIEW = !/(^|\.)cashforphones\.us$/.test(globalThis.location?.hostname) && new URLSearchParams(globalThis.location?.search).get("preview") === "max"; // never on the live site
 const MAX_ON = PREVIEW || !!(MAX.payUrls[1] && MAX.payUrls[2] && MAX.webhook);
 const NEWS_ON = MAX_ON; // the newsletter box on the cash lock-in. Turn it on only once GoHighLevel saves the newsletter field
@@ -1491,7 +1492,6 @@ const mostPhones = () => { if (PREVIEW) return MAX.most; let n = 5; while (n < M
 const packageFee = n => n < 2 ? MAX.one : MAX.few + Math.max(0, n - 5) * MAX.extra;
 const WALKAWAY_MARGIN = { pct: 0.2, min: 50, max: Infinity }; // the most the chat bot may go up to when haggling: 20% under, $50 floor
 const LOCKED_FALLBACK = 0.8; // no carrier-locked prices on the sheets (iPads): unlocked price x this
-const FINANCED_FACTOR = 0.8; // still being paid off: locked price x this, to cover the risk of it being blacklisted later
 const MIN_OFFER = 10; // anything lower becomes "we'll text you an offer"
 const PARTS_NOTE = "Account-locked phones must be Clean status (not Lost or Stolen), restored to the Hello screen, with proof of purchase and ID at meetup.";
 /* Meetup spots: public, camera-covered places (police lots, libraries, Starbucks, CC's Coffee House)
@@ -1811,7 +1811,7 @@ function goMax() {
   path = "max"; if ([9, 10, 14].includes(state.step)) maxFrom = state.step;
   const m = missing(); if (m.length) return go(m[0]);
   if (maxOffer()) { noMaxWhy = ""; return openMax(); }
-  noMaxWhy = state.lock > 1 ? "Max only takes phones that are paid off, with no account lock." : state.storageUnknown ? "Max needs the exact storage size." : bestBox([...order, thisPhone()]) ? "Max wouldn't beat cash by enough on this phone." : "No buyer in our network is taking this exact phone right now.";
+  noMaxWhy = state.lock === 3 ? "Max doesn't take phones locked to an account." : state.storageUnknown ? "Max needs the exact storage size." : bestBox([...order, thisPhone()]) ? "Max wouldn't beat cash by enough on this phone." : "No buyer in our network is taking this exact phone right now.";
   if (order.length) { mxStage = 2; noMaxWhy += " It wasn't added to your order."; moved = noMaxWhy; return go(12); }
   path = "cash"; go(9);
 }
@@ -1867,7 +1867,6 @@ function quote(brand, model, a, m = MARGIN) {
   if (p == null && grade === "O") p = g.A;
   if (p == null && grade === "BC") p = g.B != null && g.C != null ? (g.B + g.C) / 2 : g.C;
   if (p == null) return null;
-  if (a.lock === 2) { p *= FINANCED_FACTOR; std = std && std * FINANCED_FACTOR; }
   const margin = Math.min(m.max, Math.max(minMargin, (p - deds) * m.pct)); // a share of what the buyer pays for this exact phone
   const v = Math.floor((p - deds - margin) / 5) * 5;
   return v >= MIN_OFFER ? v : null;
@@ -2032,17 +2031,18 @@ const mathRow = (a, b, c = "") => `<div class="${c}"><dt>${a}</dt><dd>${b}</dd><
 const saleMath = box => mathRow(box.n > 1 ? `Buyer's price, all ${box.n} phones` : "Buyer's price", money2(box.gross)) + mathRow("Less our 3% success fee", "-" + money2(box.fee)) + mathRow("You get", money2(box.take), "total");
 const shipNote = box => `<b>Shipping is not included.</b> You choose how to ship, standard or overnight, so the cost varies.${box.credit ? ` The buyer adds ${fmt(box.credit)} toward shipping on this order, and we pass it on to you.` : ""}`;
 const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
-/* What one buyer lists for one phone. Returns {gross, ask} or null when they don't list it; ask = things they price case by case */
+/* What one buyer lists for one phone. A phone that is still being paid off is priced as carrier locked. Returns {gross, ask} or null when they don't list it; ask = things they price case by case */
 function netPrice(buyer, it) {
-  const d = buyer[it.brand]?.[it.model], a = it.a, x = it.d || {}, locked = a.lock === 1, ask = [];
+  const d = buyer[it.brand]?.[it.model], a = it.a, x = it.d || {}, locked = a.lock === 1 || a.lock === 2, ask = [];
   const g = (d?.P[it.storage] || d?.P["*"])?.[locked ? "L" : "U"]; if (!g) return null;
   if (locked && x.carrier === "AT&T" && d.no_att?.includes(it.storage)) return null;
   if (locked && x.carrier === "Another carrier") ask.push("the carrier");
   const col = a.usage === 0 ? 0 : a.usage === 1 ? 1 : 2;
   let grade = a.usage === 0 ? "S" : a.usage === 1 ? "O" : ["A", "B", "BC"][a.cond ?? 0], ded = 0;
+  if (d.no?.[locked ? "L" : "U"]?.includes(grade) && !(a.damage > 0)) return null; // the buyer's list says they aren't buying it in this condition
   if (locked && x.carrier === "AT&T" && grade === "S") grade = "O"; // AT&T phones sealed in the box are bought at the open-box price
   if (a.damage === 1 || a.damage === 3) grade = worse(grade, "C");
-  if (a.damage === 2 || a.damage === 3) { if (d.back) ded += d.back; else grade = worse(grade, "C"); }
+  if (a.damage === 2 || a.damage === 3) { if (d.back) ded += d.back; else { grade = worse(grade, "C"); ask.push("the cracked back"); } }
   if (a.damage === 4) { grade = worse(grade, "D"); ask.push("the part that doesn't work"); }
   if (a.damage === 5) grade = "DOA";
   if (a.parts === 1 || a.parts === 3) grade = worse(grade, "D");
@@ -2053,6 +2053,8 @@ function netPrice(buyer, it) {
   if (x.face) { grade = worse(grade, "D"); ask.push("Face ID"); }
   if (x.lens) { if (d.lens) ded += d.lens; else ask.push("the cracked lens"); }
   if (x.msg) { if (d.msg) ded += d.msg * x.msg; else ask.push("the repair messages"); if (x.msg > 2) ask.push("the repair messages"); }
+  if (x.from === "swap") ded += (locked ? d.swap_l : d.swap_u) || 0; // replacement phone
+  if (x.from === "refurb") { if (d.refurb) ded += d.refurb; else ask.push("the refurbished or demo phone"); }
   if (locked && x.color && d.colors?.[x.color]) ded += d.colors[x.color][col];
   let p = null; // a grade the buyer left blank uses the next lower one they list
   if (grade === "DOA") p = g.DOA; else for (let i = GRADES.indexOf(grade); i < GRADES.length - 1 && p == null; i++) p = g[GRADES[i]];
@@ -2076,9 +2078,9 @@ function bestBox(items) {
   return best;
 }
 const thisPhone = () => ({ brand: state.brand, model: state.model, storage: storagesFor()[state.storage] || "*", a: { ...state } });
-/* Shown on the offer screen, before the full details. Only for paid-off phones a buyer takes by mail, and only when the seller comes out ahead by MAX.minExtra */
+/* Shown on the offer screen, before the full details. Only for phones a buyer takes by mail (paid off or not, never account locked), and only when the seller comes out ahead by MAX.minExtra */
 function maxOffer() {
-  if (!MAX_ON || !state.model || state.lock > 1 || state.storageUnknown || state.black === 2 || order.length >= mostPhones()) return null;
+  if (!MAX_ON || !state.model || state.lock === 3 || state.storageUnknown || state.black === 2 || order.length >= mostPhones()) return null;
   // Skipped questions use the best real case, and the card says which case that is
   const sts = storagesFor(), pick = (k, all) => state[k] != null ? [state[k]] : all; let best = null;
   for (const storage of sts[0] === "*" ? [state.storage] : pick("storage", sts.map((_, i) => i))) for (const lock of pick("lock", [0, 1])) for (const usage of pick("usage", [0, 1, 2])) {
@@ -2103,7 +2105,7 @@ function maxBack() {
 }
 function editPhone(it) {
   Object.assign(state, { ...it.a, brand: it.brand }); renderSwitch(); updateStage(true); mxStage = 1; go(12);
-  const d = it.d; $("#mx-carrier").value = d.carrier; $("#mx-color").value = d.color; $("#mx-colortext").value = d.color; $("#mx-batt").value = d.batt; $("#mx-msg").value = d.msg;
+  const d = it.d; $("#mx-carrier").value = d.carrier; $("#mx-color").value = d.color; $("#mx-colortext").value = d.color; $("#mx-batt").value = d.batt; $("#mx-msg").value = d.msg; $("#mx-from").value = d.from;
   $("#mx-imei").value = d.imei; $("#mx-lens").checked = d.lens; $("#mx-face").checked = d.face; $("#mx-notes").value = d.notes;
 }
 function showMax() { stage(mxStage || (order.length ? 2 : 1)); }
@@ -2121,16 +2123,16 @@ function stage(n, match = false) {
 /* Colors that change some buyer's price for this phone. Everything else is a free text answer */
 const colorCuts = () => [...new Set((PRICES.network || []).flatMap(b => Object.keys(b[state.brand]?.[state.model]?.colors || {})))];
 function stageDetails() {
-  const used = state.usage === 2, iphone = state.brand === "iphone", cuts = state.lock === 1 ? colorCuts() : [], tablet = state.brand === "ipad";
+  const used = state.usage === 2, iphone = state.brand === "iphone", cuts = state.lock ? colorCuts() : [], tablet = state.brand === "ipad";
   $("#mxDetails").reset(); $("#mxWho").hidden = !!who; document.querySelectorAll("#mxDetails .is-invalid").forEach(x => setInvalid(x, false)); $("#mxNo").hidden = true;
   $("#mxModel").textContent = [state.model, ...answerLabels()].join(" · ");
-  $("#mxCarrierF").hidden = state.lock !== 1;
+  $("#mxCarrierF").hidden = !state.lock; $("#mxCarrierL").textContent = state.lock === 2 ? "Which carrier is it on?" : "Locked to which carrier?"; $("#mxOwe").hidden = state.lock !== 2;
   $("#mxColorF").hidden = !cuts.length; $("#mxColorTextF").hidden = !!cuts.length;
   $("#mx-color").innerHTML = ['<option value="">Choose one</option>', ...cuts.map(c => `<option>${esc(c)}</option>`), "<option>Another color</option>"].join("");
   $("#mxBattF").hidden = !used || state.damage === 5;
   $("#mxBattHelp").textContent = iphone ? "Settings → Battery → Battery Health." : tablet ? "Many iPads don't show this. Choose \"I can't check it\" if yours doesn't." : "Samsung Members app → Phone diagnostics → Battery status.";
   $("#mxMsgF").hidden = !used || !iphone || state.damage === 5;
-  $("#mxLensF").hidden = !used; $("#mxFaceF").hidden = !used || !iphone || state.damage >= 4 || /SE/.test(state.model);
+  $("#mxFromF").hidden = !iphone; $("#mxLensF").hidden = !used; $("#mxFaceF").hidden = !used || !iphone || state.damage >= 4 || /SE/.test(state.model);
   $("#mxImeiL").textContent = tablet ? "Serial number or IMEI" : "IMEI";
   $("#mx-imei").inputMode = tablet ? "text" : "numeric";
   $("#mxImeiHelp").textContent = tablet ? "Settings → General → About." : state.usage === 0 ? "It's on the barcode label of the sealed box. Don't open the box." : state.damage === 5 ? "Look on the SIM tray, the back of the phone or the original box." : "Dial *#06# and it shows on the screen.";
@@ -2144,12 +2146,12 @@ function submitDetails(e) {
   const imeiMsg = tablet ? (/^[A-Z0-9]{8,17}$/.test(imei) ? "" : "Enter the serial number or IMEI.") : !/^\d{15}$/.test(imei) ? "An IMEI has 15 digits." : !luhn(imei) ? "That IMEI has a typo. Check each digit." : "";
   const dupe = !imeiMsg && order.some(o => o.d.imei === imei) ? "This phone is already in your order." : "";
   $("#mxImeiErr").textContent = imeiMsg || dupe;
-  const bad = [...(who ? [] : [["#fld-cname", !/\S+\s+\S+/.test(v("#c-name"))], ["#fld-cphone", v("#c-phone").replace(/\D/g, "").length < 10], ["#fld-cemail", !/^\S+@\S+\.\S+$/.test(v("#c-email"))]]), ["#mxCarrierF", on("#mxCarrierF") && !v("#mx-carrier")], ["#mxColorF", on("#mxColorF") && !v("#mx-color")], ["#mxColorTextF", on("#mxColorTextF") && !v("#mx-colortext")], ["#mxBattF", on("#mxBattF") && !v("#mx-batt")], ["#mxImeiF", !!(imeiMsg || dupe)]];
+  const bad = [...(who ? [] : [["#fld-cname", !/\S+\s+\S+/.test(v("#c-name"))], ["#fld-cphone", v("#c-phone").replace(/\D/g, "").length < 10], ["#fld-cemail", !/^\S+@\S+\.\S+$/.test(v("#c-email"))]]), ["#mxCarrierF", on("#mxCarrierF") && !v("#mx-carrier")], ["#mxColorF", on("#mxColorF") && !v("#mx-color")], ["#mxColorTextF", on("#mxColorTextF") && !v("#mx-colortext")], ["#mxBattF", on("#mxBattF") && !v("#mx-batt")], ["#mxFromF", on("#mxFromF") && !v("#mx-from")], ["#mxImeiF", !!(imeiMsg || dupe)]];
   bad.forEach(([sel, b]) => setInvalid($(sel), b));
   const first = bad.find(b => b[1]); if (first) { $(first[0]).querySelector("input, select").focus(); return; }
   who = who || { name: v("#c-name"), phone: v("#c-phone"), email: v("#c-email"), news: $("#c-news").checked, at: new Date().toISOString() }; vip = vip || newCode();
   const it = thisPhone(), batt = on("#mxBattF") ? v("#mx-batt") : "";
-  it.d = { carrier: on("#mxCarrierF") ? v("#mx-carrier") : "", color: on("#mxColorF") ? v("#mx-color") : v("#mx-colortext"), batt, msg: on("#mxMsgF") ? +v("#mx-msg") : 0, imei, lens: on("#mxLensF") && $("#mx-lens").checked, face: on("#mxFaceF") && $("#mx-face").checked, notes: v("#mx-notes") };
+  it.d = { carrier: on("#mxCarrierF") ? v("#mx-carrier") : "", color: on("#mxColorF") ? v("#mx-color") : v("#mx-colortext"), batt, msg: on("#mxMsgF") ? +v("#mx-msg") : 0, from: on("#mxFromF") ? v("#mx-from") : "", imei, lens: on("#mxLensF") && $("#mx-lens").checked, face: on("#mxFaceF") && $("#mx-face").checked, notes: v("#mx-notes") };
   // The exact battery answer wins over the earlier one
   const other = it.a.parts === 1 || it.a.parts === 3, weak = batt === "low" || batt === "service" || ((batt === "none" || !batt) && it.a.parts >= 2);
   if (it.a.parts != null) it.a.parts = other ? (weak ? 3 : 1) : weak ? 2 : 0;
@@ -2163,7 +2165,7 @@ function submitDetails(e) {
   order.push(it); changed(); const asks = caseByCase();
   saveLead(asks.length ? "max-needs-buyer-answer" : "max-quoted", asks.length ? { ask_buyer_about: asks.join(", ") } : {}); stage(2, true);
 }
-const phoneLine = it => [it.storage !== "*" ? it.storage : "", it.d.color === "Another color" ? "" : it.d.color, it.d.carrier ? (it.d.carrier === "Another carrier" ? "Carrier locked" : it.d.carrier + " locked") : "Unlocked", USAGE_OPTS[it.a.usage].c, it.a.usage === 2 ? COND_OPTS[it.a.cond ?? 0].c : "", it.a.damage ? DAMAGE_OPTS[it.a.damage].c : "", it.a.parts ? PARTS_OPTS[it.a.parts].c : "", it.d.lens ? "Cracked lens" : "", it.d.face ? "Face ID not working" : "", it.d.msg ? plural(it.d.msg, "repair message") : ""].filter(Boolean).join(" · ");
+const phoneLine = it => [it.storage !== "*" ? it.storage : "", it.d.color === "Another color" ? "" : it.d.color, it.d.carrier ? (it.d.carrier === "Another carrier" ? "Carrier locked" : it.d.carrier + " locked") : "Unlocked", it.a.lock === 2 ? "Not paid off" : "", USAGE_OPTS[it.a.usage].c, it.a.usage === 2 ? COND_OPTS[it.a.cond ?? 0].c : "", it.a.damage ? DAMAGE_OPTS[it.a.damage].c : "", it.a.parts ? PARTS_OPTS[it.a.parts].c : "", it.d.lens ? "Cracked lens" : "", it.d.face ? "Face ID not working" : "", it.d.msg ? plural(it.d.msg, "repair message") : "", { swap: "Replacement phone", refurb: "Refurbished or demo" }[it.d.from]].filter(Boolean).join(" · ");
 /* The buyer's list changes every Friday and the price is set by the day the box arrives */
 function priceWeek(now = new Date()) {
   const day = o => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + o); return d; }, name = d => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
@@ -2288,12 +2290,12 @@ function factRows(it) {
   const a = it.a, d = it.d, yes = v => v ? "Yes" : "No", used = a.usage === 2;
   return [
     ["Storage", it.storage === "*" ? "Not asked for this model" : it.storage], ["Color", d.color === "Another color" ? "Other" : d.color],
-    ["Carrier", a.lock === 0 ? "Unlocked" : d.carrier === "Another carrier" ? "Locked to another carrier" : `Locked to ${d.carrier}`], [it.brand === "ipad" ? "Serial or IMEI" : "IMEI", d.imei],
-    ["New or used", USAGE_OPTS[a.usage].b],
+    ["Carrier", a.lock === 0 ? "Unlocked" : (a.lock === 2 ? "On " : "Locked to ") + (d.carrier === "Another carrier" ? "another carrier" : d.carrier)], [it.brand === "ipad" ? "Serial or IMEI" : "IMEI", d.imei],
+    ["New or used", USAGE_OPTS[a.usage].b], ...(d.from ? [["Original phone", { own: "Yes", swap: "No, it's a replacement", refurb: "No, refurbished or a demo", none: "Seller isn't sure" }[d.from]]] : []),
     ...(used ? [["Wear", `${COND_OPTS[a.cond ?? 0].b}: ${COND_OPTS[a.cond ?? 0].s.toLowerCase()}`], ["Damage", DAMAGE_OPTS[a.damage ?? 0].b], ["Replaced or aftermarket parts", yes(a.parts === 1 || a.parts === 3)],
       ["Battery", { 90: "90% to 100%", 80: "80% to 89%", low: "Under 80%", service: "Says Service", none: "Seller couldn't check" }[d.batt] || (a.parts >= 2 ? "Weak" : "Not checked, phone won't turn on")],
       ...(it.brand === "iphone" ? [["Repair messages", d.msg > 2 ? "3 or more" : d.msg || "None"]] : []), ["Cracked camera lens", yes(d.lens)], ...(it.brand === "iphone" && a.damage < 4 && !/SE/.test(it.model) ? [["Face ID works", yes(!d.face)]] : [])] : []),
-    ["Paid off", "Yes"], ["Blacklist", "Seller says it's clean"], ...(d.notes ? [["Seller's note", d.notes]] : [])
+    ["Paid off", a.lock === 2 ? "No, the seller still owes a balance and will keep paying it" : "Yes"], ["Blacklist", "Seller says it's clean"], ...(d.notes ? [["Seller's note", d.notes]] : [])
   ];
 }
 const factTerms = () => [
@@ -2318,8 +2320,8 @@ function phoneFields(choice, progress, cash = 0, news = who?.news) {
   const max = choice === "max", its = max && order.length ? order : [{ ...thisPhone(), d: null }], it = its[0], a = it.a, box = max && order.length ? bestBox(order) : null, up = max ? null : maxOffer();
   const spot = max || $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value;
   const cond = a.damage === 5 ? "Doesn't Power On" : a.damage === 1 || a.damage === 3 ? "Cracked Screen" : a.damage === 2 ? "Cracked Back" : a.damage === 4 || a.usage == null ? "" : a.usage < 2 || a.cond === 0 ? "Like New" : a.cond === 1 ? "Good" : "";
-  const line = x => [x.model, x.storage !== "*" && x.a.storage != null ? x.storage + (x.a.storageUnknown ? " (not checked)" : "") : "", x.a.usage != null ? USAGE_OPTS[x.a.usage].c : "", x.a.cond != null ? COND_OPTS[x.a.cond].c : "", x.a.damage != null ? DAMAGE_OPTS[x.a.damage].c : "", x.a.parts != null ? PARTS_OPTS[x.a.parts].c : "", x.d?.carrier ? "Locked to " + x.d.carrier : x.a.lock != null ? LOCK_OPTS[x.a.lock].c : "",
-    ...(x.d ? [x.d.color, x.d.batt && "battery " + x.d.batt, x.d.msg ? plural(x.d.msg, "repair message") : "", x.d.lens && "cracked lens", x.d.face && "Face ID doesn't work", x.d.notes && "note: " + x.d.notes, "IMEI " + x.d.imei] : [])].filter(Boolean).join(", ");
+  const line = x => [x.model, x.storage !== "*" && x.a.storage != null ? x.storage + (x.a.storageUnknown ? " (not checked)" : "") : "", x.a.usage != null ? USAGE_OPTS[x.a.usage].c : "", x.a.cond != null ? COND_OPTS[x.a.cond].c : "", x.a.damage != null ? DAMAGE_OPTS[x.a.damage].c : "", x.a.parts != null ? PARTS_OPTS[x.a.parts].c : "", x.d?.carrier ? (x.a.lock === 2 ? "Not paid off, on " : "Locked to ") + x.d.carrier : x.a.lock != null ? LOCK_OPTS[x.a.lock].c : "",
+    ...(x.d ? [x.d.color, x.d.batt && "battery " + x.d.batt, x.d.msg ? plural(x.d.msg, "repair message") : "", x.d.lens && "cracked lens", { swap: "replacement phone", refurb: "refurbished or demo", none: "may be a replacement" }[x.d.from], x.d.face && "Face ID doesn't work", x.d.notes && "note: " + x.d.notes, "IMEI " + x.d.imei] : [])].filter(Boolean).join(", ");
   const cashAmt = max ? box?.cash || 0 : cash, maxAmt = max ? box?.take || 0 : up?.take || 0;
   const sum = [`Chose: ${max ? "Max quote" : "cash today"}`, `Got to: ${progress}`, ...its.map((x, i) => `Phone ${i + 1}: ${line(x)}`), `Cash price: ${cashAmt ? fmt(cashAmt) : "none"}`, `Max price shown: ${maxAmt ? (max ? "" : "up to ") + fmt(maxAmt) : "none"}`, max ? "" : `Meetup: ${$("#f-meet").value}${spot ? ", " + spot : ""}`, `Newsletter: ${news ? "yes" : "no"}`].filter(Boolean);
   return { offer_choice: choice, progress, progress_at: new Date().toISOString(), make: MAKES[it.brand] || "Other", model: it.model || "", storage: it.a.storage != null && it.storage !== "*" ? it.storage : "", condition: cond, carrier_or_unlocked: it.d?.carrier || (a.lock === 0 ? "Unlocked" : a.lock === 1 ? "Carrier locked" : ""), paid_off: a.lock === 2 ? "No" : a.lock === 0 || a.lock === 1 ? "Yes" : "",
@@ -2356,7 +2358,7 @@ function termsHtml() {
     ["10. You ship the box", "You pack the box and ship it straight to the buyer at your own cost. We never handle it. Loss, damage or delay on the way is between you and the carrier, so insure the box for its full value and keep your receipt."],
     ["11. What we promise", "Your buyer is a real business that buys phones. We have an account with that buyer. The price we show you comes from that buyer's own price list. The sale we arrange is a real sale."],
     ["12. What we don't promise", "We're the broker, so we aren't responsible for how the buyer grades your phone, a change in the buyer's prices, or a box the carrier loses, damages or delays. You agree to hold us harmless for those things and for anything untrue on your fact sheet. None of this limits our responsibility for our own fraud or gross fault, for money we collected for you, for the promises in section 11, or for any right the law says you can't give up."],
-    ["13. What you promise", "We approve this deal with the buyer based on what you told us, so our reputation depends on it. You own each phone or have the right to sell it. Each one is paid off, and none is stolen, lost or blacklisted. We don't check for this. If you send one that is, that's your responsibility and you risk losing out on this deal. Your fact sheet is true. You removed your accounts and data. If any of that is untrue, you're responsible for the costs it causes."],
+    ["13. What you promise", "We approve this deal with the buyer based on what you told us, so our reputation depends on it. You own each phone or have the right to sell it, and none is stolen, lost or blacklisted. A phone doesn't have to be paid off, but you must tell us if you still owe money on it. You stay responsible for that balance and agree to keep paying it. If the carrier blocks the phone because it wasn't paid, that's your responsibility. We don't check for this. If you send one that is, that's your responsibility and you risk losing out on this deal. Your fact sheet is true. You removed your accounts and data. If any of that is untrue, you're responsible for the costs it causes."],
     ["14. The rest", "Louisiana law applies, along with any consumer protection your own state gives you. This is the whole agreement."]
   ];
   return (PREVIEW ? '<p><em class="draft">Draft for lawyer review</em></p>' : "") + sec.map(([h, t]) => `<h4>${h}</h4><p>${t}</p>`).join("");
