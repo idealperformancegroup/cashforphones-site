@@ -1232,6 +1232,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                 <form class="lock" id="lockForm" novalidate>
                   <label class="fld" id="fld-name"><input id="f-name" name="name" required autocomplete="name" placeholder=" "><span>Your name</span><small class="fld-err" id="err-name">Enter your name.</small></label>
                   <label class="fld" id="fld-phone"><input id="f-phone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Mobile number</span><small class="fld-err" id="err-phone">Enter a 10-digit mobile number.</small></label>
+                  <label class="fld full" id="fld-email"><input id="f-email" name="email" required type="email" inputmode="email" autocomplete="email" placeholder=" "><span>Email</span><small class="fld-err">Enter a valid email address.</small></label>
                   <div class="full"><p class="fld-l">Get paid by</p>
                     <div class="pills" data-for="f-pay" role="radiogroup" aria-label="Get paid by"><button type="button" class="on">Cash</button><button type="button">Cash App</button><button type="button">Zelle</button></div>
                     <input type="hidden" id="f-pay" name="pay" value="Cash"></div>
@@ -1248,19 +1249,18 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                     <button type="button" class="spot-far" id="spotFar" hidden><b>None of these work for me</b><small>Mail it in from anywhere in the US instead.</small></button>
                     <input type="hidden" id="f-spot" name="spot" value="">
                     <p class="fineprint spot-times" id="spotTimes"></p></div>
-                  <label class="fld full" id="fld-email" hidden><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder=" "><span>Email (optional)</span><small class="fld-err">Enter a valid email address to get the newsletter.</small></label>
                   <label class="max-own full" id="f-newsF" hidden><input type="checkbox" id="f-news"><span><b>Optional.</b> <span class="news-t"></span></span></label>
                   <label class="max-own full"><input type="checkbox" id="f-own"><span id="ownT"></span></label>
                   <small class="fld-err full" id="err-fown">Check the box to continue. We can't buy a phone that is stolen, lost or blacklisted.</small>
                   <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Confirm my price</button>
-                  <p class="fineprint">We use your name, mobile number, and IMEI only to quote and verify this sale. We never sell your information. <a class="privacy-link" href="#privacy" id="privacyFromForm">Privacy Policy</a></p></div>
+                  <p class="fineprint">We use your name, mobile number, email, and IMEI only to quote and verify this sale. We never sell your information. <a class="privacy-link" href="#privacy" id="privacyFromForm">Privacy Policy</a></p></div>
                 </form>
               </div>
               <div class="done-card" id="doneView" hidden>
                 <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
                 <h3 id="doneTitle">Your price is locked.</h3>
                 <div class="ref" id="ref">CFP-0000</div>
-                <p class="fineprint" id="smsLead">Check your texts right now — we just sent you a link to submit your IMEI and a few quick photos so we can verify your phone before we set up your meetup.</p>
+                <p class="fineprint" id="smsLead">Check your texts right now — we just sent a link to <b id="smsTo">your phone</b> to submit your IMEI and a few quick photos so we can verify your phone before we set up your meetup.</p>
                 <p class="fineprint sms-alt">Didn't get the text? Text us at <a href="sms:+12255032623" id="smsNum">225-503-2623</a>.</p>
                 <a class="btn btn-ghost sms-btn" id="smsBtn" href="sms:+12255032623">Text us at 225-503-2623</a>
                 <a id="bookBtn" href="#" hidden></a>
@@ -2146,7 +2146,7 @@ function submitDetails(e) {
   const imeiMsg = tablet ? (/^[A-Z0-9]{8,17}$/.test(imei) ? "" : "Enter the serial number or IMEI.") : !/^\d{15}$/.test(imei) ? "An IMEI has 15 digits." : !luhn(imei) ? "That IMEI has a typo. Check each digit." : "";
   const dupe = !imeiMsg && order.some(o => o.d.imei === imei) ? "This phone is already in your order." : "";
   $("#mxImeiErr").textContent = imeiMsg || dupe;
-  const bad = [...(who ? [] : [["#fld-cname", !/\S+\s+\S+/.test(v("#c-name"))], ["#fld-cphone", v("#c-phone").replace(/\D/g, "").length < 10], ["#fld-cemail", !/^\S+@\S+\.\S+$/.test(v("#c-email"))]]), ["#mxCarrierF", on("#mxCarrierF") && !v("#mx-carrier")], ["#mxColorF", on("#mxColorF") && !v("#mx-color")], ["#mxColorTextF", on("#mxColorTextF") && !v("#mx-colortext")], ["#mxBattF", on("#mxBattF") && !v("#mx-batt")], ["#mxFromF", on("#mxFromF") && !v("#mx-from")], ["#mxImeiF", !!(imeiMsg || dupe)]];
+  const bad = [...(who ? [] : [["#fld-cname", !/\S+\s+\S+/.test(v("#c-name"))], ["#fld-cphone", !phoneDigits(v("#c-phone"))], ["#fld-cemail", !EMAIL_OK.test(v("#c-email"))]]), ["#mxCarrierF", on("#mxCarrierF") && !v("#mx-carrier")], ["#mxColorF", on("#mxColorF") && !v("#mx-color")], ["#mxColorTextF", on("#mxColorTextF") && !v("#mx-colortext")], ["#mxBattF", on("#mxBattF") && !v("#mx-batt")], ["#mxFromF", on("#mxFromF") && !v("#mx-from")], ["#mxImeiF", !!(imeiMsg || dupe)]];
   bad.forEach(([sel, b]) => setInvalid($(sel), b));
   const first = bad.find(b => b[1]); if (first) { $(first[0]).querySelector("input, select").focus(); return; }
   who = who || { name: v("#c-name"), phone: v("#c-phone"), email: v("#c-email"), news: $("#c-news").checked, at: new Date().toISOString() }; vip = vip || newCode();
@@ -2567,14 +2567,17 @@ function syncFilled(input) {
   const fld = input.closest(".fld"); if (!fld) return;
   fld.classList.toggle("is-filled", !!input.value);
 }
+/* The ten digits of a US number, or "" when it can't be one: an extra or missing digit, or an area code or prefix that starts with 0 or 1 */
+const phoneDigits = t => { const d = t.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""); return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? d : ""; };
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 function setInvalid(el, on) { el.classList.toggle("is-invalid", !!on); }
-["#f-name", "#f-phone"].forEach(sel => {
+["#f-name", "#f-phone", "#f-email"].forEach(sel => {
   const input = $(sel);
   ["input", "change", "blur"].forEach(ev => input.addEventListener(ev, () => { syncFilled(input); if (input.value.trim()) setInvalid(input.closest(".fld"), false); }));
   input.addEventListener("animationstart", e => { if (e.animationName === "onautofillstart" || e.animationName === "onAutoFillStart") { syncFilled(input); } });
 });
 document.addEventListener("animationstart", e => {
-  if ((e.animationName === "onautofillstart" || e.animationName === "onAutoFillStart") && e.target.matches("#f-name, #f-phone")) syncFilled(e.target);
+  if ((e.animationName === "onautofillstart" || e.animationName === "onAutoFillStart") && e.target.matches("#f-name, #f-phone, #f-email")) syncFilled(e.target);
 }, true);
 
 $("#back").addEventListener("click", () => {
@@ -2589,14 +2592,13 @@ $("#blackDeclineReset").addEventListener("click", startOver);
 $("#lockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (!$("#doneView").hidden) return; // already locked in: don't send a second Lead or webhook
-  const name = $("#f-name"), ph = $("#f-phone");
-  const nameBad = !name.value.trim(), phoneBad = ph.value.replace(/\D/g, "").length < 10;
-  setInvalid($("#fld-name"), nameBad); setInvalid($("#fld-phone"), phoneBad);
+  const name = $("#f-name"), ph = $("#f-phone"), em = $("#f-email");
+  const nameBad = !name.value.trim(), phoneBad = !phoneDigits(ph.value), email = em.value.trim(), emailBad = !EMAIL_OK.test(email);
+  setInvalid($("#fld-name"), nameBad); setInvalid($("#fld-phone"), phoneBad); setInvalid($("#fld-email"), emailBad);
   $("#err-name").textContent = nameBad ? "Enter your name." : "";
-  $("#err-phone").textContent = phoneBad ? (ph.value.trim() ? "Enter a 10-digit mobile number." : "Enter your mobile number.") : "";
-  if (nameBad || phoneBad) { (nameBad ? name : ph).focus(); return; }
-  const email = $("#f-email").value.trim(), wantsNews = NEWS_ON && $("#f-news").checked, emailBad = (email || wantsNews) && !/^\S+@\S+\.\S+$/.test(email);
-  setInvalid($("#fld-email"), !!emailBad); if (emailBad) return $("#f-email").focus();
+  $("#err-phone").textContent = phoneBad ? (ph.value.trim() ? "Check this number. It needs a real area code and 10 digits." : "Enter your mobile number.") : "";
+  if (nameBad || phoneBad || emailBad) { (nameBad ? name : phoneBad ? ph : em).focus(); return; }
+  const wantsNews = NEWS_ON && $("#f-news").checked;
   const spotWrap = $("#spotWrap");
   if (!$("#f-meet").value.startsWith("Mail") && !$("#f-spot").value) {
     $("#spotList").classList.add("need"); spotWrap.classList.add("is-invalid");
@@ -2608,9 +2610,10 @@ $("#lockForm").addEventListener("submit", e => {
   const own = $("#f-own"); $("#err-fown").style.display = own.checked ? "" : "block"; if (!own.checked) return own.focus();
   const ref = "CFP-" + Math.floor(1000 + Math.random() * 9000), v = estimate();
   $("#ref").textContent = ref;
+  $("#smsTo").textContent = phoneDigits(ph.value).replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"); // so a typo is easy to spot
   const firstName = name.value.trim().split(/\s+/)[0];
   $("#doneTitle").textContent = firstName ? `Your price is locked, ${firstName}.` : "Your price is locked.";
-  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, storage_unverified: state.storageUnknown ? "yes" : "no", ...(email ? { email } : {}), ...phoneFields("cash", "cash-locked-in", v || 0, wantsNews), ...promiseFields(new Date().toISOString(), 1), tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
+  const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, storage_unverified: state.storageUnknown ? "yes" : "no", email, ...phoneFields("cash", "cash-locked-in", v || 0, wantsNews), ...promiseFields(new Date().toISOString(), 1), tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
   $("#smsBtn").href = `sms:+1${TEXT_TO}`;
   $("#smsNum").textContent = TEXT_TO.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
   if (LEAD_WEBHOOK && !PREVIEW) { // sendBeacon survives the jump to the Messages app; fetch is the fallback
@@ -2644,7 +2647,7 @@ setInterval(holdTick, 1000); document.addEventListener("visibilitychange", holdT
 $("#mxAccept").addEventListener("click", () => { if (!holdLeft()) return holdTick(); if (!noMatchYet()) { saveLead("max-unlock-clicked"); stage(3); } });
 $("#maxToCash").addEventListener("click", () => { const it = order.pop(); Object.assign(state, { ...cashAnswers(it), brand: it.brand }); changed(); path = "cash"; if (who) [["#f-name", who.name], ["#f-phone", who.phone], ["#f-email", who.email]].forEach(([q, t]) => { $(q).value = t; syncFilled($(q)); }); go(10); });
 ["#m-name", "#m-email", "#m-phone", "#m-state", "#m-sign"].forEach(sel => $(sel).addEventListener("input", e => { syncFilled(e.target); setInvalid(e.target.closest(".fld"), false); }));
-["#c-name", "#c-email", "#c-phone", "#f-email"].forEach(sel => $(sel).addEventListener("input", e => { syncFilled(e.target); setInvalid(e.target.closest(".fld"), false); }));
+["#c-name", "#c-email", "#c-phone"].forEach(sel => $(sel).addEventListener("input", e => { syncFilled(e.target); setInvalid(e.target.closest(".fld"), false); }));
 $("#n-email").addEventListener("input", e => { syncFilled(e.target); setInvalid($("#fld-news"), false); }); $("#n-ok").addEventListener("change", () => { $("#err-news").style.display = ""; });
 $("#ownT").textContent = promise(1);
 $("#f-own").addEventListener("change", () => { $("#err-fown").style.display = ""; });
@@ -2654,10 +2657,10 @@ $("#mxGo").addEventListener("click", () => { if (goBlock()) return stage(4); sav
 document.querySelectorAll(".how-t").forEach(x => x.innerHTML = HOW_MAX);
 /* ---- Newsletter by email: ways to make money, phone deals and updates. Optional, never pre-ticked, and saved apart from the sale ---- */
 const NEWS_TEXT = "Send me ways to make money, plus phone deals and updates. Unsubscribe anytime.";
-$("#fld-email").hidden = $("#f-newsF").hidden = !NEWS_ON;
+$("#f-newsF").hidden = !NEWS_ON;
 document.querySelectorAll(".news-t").forEach(x => x.textContent = NEWS_TEXT);
 $("#mxNews").addEventListener("submit", e => {
-  e.preventDefault(); const el = $("#n-email"), bad = !/^\S+@\S+\.\S+$/.test(el.value.trim()), ok = $("#n-ok").checked;
+  e.preventDefault(); const el = $("#n-email"), bad = !EMAIL_OK.test(el.value.trim()), ok = $("#n-ok").checked;
   setInvalid($("#fld-news"), bad); $("#err-news").style.display = ok ? "" : "block"; if (bad || !ok) return (bad ? el : $("#n-ok")).focus();
   if (!PREVIEW) sendMax({ email: el.value.trim(), newsletter: "yes", newsletter_consent: NEWS_TEXT, newsletter_at: new Date().toISOString(), tags: "funnel:cashforphones,step:newsletter", page: location.origin + location.pathname });
   $("#mxNews").hidden = true; $("#newsDone").hidden = false; $("#newsDone").textContent = PREVIEW ? "Preview: nothing was sent. On the live site, you'd be signed up now." : "You're signed up. Look for a welcome email.";
@@ -2665,7 +2668,7 @@ $("#mxNews").addEventListener("submit", e => {
 $("#mxFacts").addEventListener("submit", e => {
   e.preventDefault();
   const [name, email, ph, st, ok] = ["#m-name", "#m-email", "#m-phone", "#m-state", "#m-true"].map($);
-  const bad = [[name, !/\S+\s+\S+/.test(name.value.trim())], [email, !/^\S+@\S+\.\S+$/.test(email.value.trim())], [ph, ph.value.replace(/\D/g, "").length < 10], [st, !/^[a-z]{2}$/i.test(st.value.trim())]];
+  const bad = [[name, !/\S+\s+\S+/.test(name.value.trim())], [email, !EMAIL_OK.test(email.value.trim())], [ph, !phoneDigits(ph.value)], [st, !/^[a-z]{2}$/i.test(st.value.trim())]];
   bad.forEach(([el, b]) => setInvalid(el.closest(".fld"), b));
   $("#err-true").style.display = ok.checked ? "" : "block";
   const first = bad.find(b => b[1]); if (first || !ok.checked) { (first ? first[0] : ok).focus(); return; }
