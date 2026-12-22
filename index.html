@@ -692,7 +692,8 @@ form.lock .fld input { padding: 27px 14px 7px; }
 .on-invoice, .on-invoice body { height: auto; overflow: auto; }
 @media print {
   body * { visibility: hidden; }
-  .invoice, .invoice * { visibility: visible; }
+  .invoice, .invoice *, .copies, .copies * { visibility: visible; }
+  .copies .submit-bar { display: none; }
   .invoice { position: absolute; inset: 0 0 auto; margin: 0; border: 0; }
   html, body { height: auto; overflow: visible; }
   .invoice tr { break-inside: avoid; }
@@ -1066,7 +1067,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                   <tr><th scope="row">Paid</th><td>In a few days, after the buyer inspects it and pays</td><td>Same day</td></tr>
                   <tr><th scope="row">Details</th><td>Exact, including IMEI</td><td>Just the basics</td></tr>
                   <tr data-in="paid"><th scope="row">Membership</th><td><span class="mem-price"></span>, one time<span class="mem-sale"> (holiday price)</span></td><td>Not needed</td></tr>
-                  <tr data-in="free"><th scope="row">Membership</th><td>Waived right now</td><td>Not needed</td></tr>
+                  <tr data-in="free"><th scope="row">Membership</th><td class="mem-waived"></td><td>Not needed</td></tr>
                   <tr data-in="paid"><th scope="row">If you go ahead</th><td>We keep a 3% success fee</td><td>No fee</td></tr>
                   <tr data-in="free"><th scope="row">When it sells</th><td>We keep a 4% success fee</td><td>No fee</td></tr>
                   <tr><th scope="row">Shipping</th><td>You pay it. The cost depends on how you ship.</td><td>None</td></tr></tbody></table>
@@ -1085,7 +1086,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                 <div><span class="eyebrow">Want a Max quote instead?</span><div class="amt" id="maxAmt">$0</div></div>
                 <p class="gap" id="maxGap"></p>
                 <p class="summary" id="maxSummary"></p>
-                <p class="fineprint">Cash pays less because we buy it and take the risk. Max pays more because you ship it to the buyer and <span data-in="paid">we only earn 3% of the sale. Membership is a separate <span class="mem-price"></span>.</span><span data-in="free">we only earn 4%, once it sells. The membership is waived right now.</span></p>
+                <p class="fineprint">Cash pays less because we buy it and take the risk. Max pays more because you ship it to the buyer and <span data-in="paid">we only earn 3% of the sale. Membership is a separate <span class="mem-price"></span>.</span><span data-in="free">we only earn 4%, once it sells. <span class="mem-offer"></span></span></p>
                 <button class="btn" id="toMax" type="button">Yes, get my Max quote</button>
                 <p class="fineprint">Your exact quote is free to see. Next, you add the exact details of your phone. Not near Baton Rouge? Max works from anywhere in the US.</p>
               </div>
@@ -1164,11 +1165,13 @@ input:-webkit-autofill { animation-name: onautofillstart; }
               </div>
               <div class="mx-stage" data-mx="8" hidden>
                 <h3 id="mxAccountH" tabindex="-1">Become a member to lock in</h3>
+                <div class="mx-note"><b>What members get</b><ul class="max-list" style="margin:8px 0 0"><li>A Max deal with a direct buyer, set up and brokered for you</li><li>A login to see where your deal stands</li><li>Member-only phone deals by email</li><li>New ideas and ways to make money by email</li></ul></div>
+                <p class="fineprint">You can unsubscribe from the emails anytime and keep your membership.</p>
                 <div id="mxAccount"></div>
               </div>
               <div class="mx-stage" data-mx="5" hidden>
                 <h3>Confirm your fact sheet</h3>
-                <p class="hint">This is what the buyer is told. Read it, fix anything that's wrong, and confirm it's true. We email you a copy.</p>
+                <p class="hint">This is what the buyer is told. Read it, fix anything that's wrong, and confirm it's true. You get a copy at the end.</p>
                 <p class="mx-note"><b>Our name goes on this too.</b> We tell the buyer we approve this deal based on what you say here. That trust is why they'll work with you, so please be as exact as you can.</p>
                 <form class="lock" id="mxFacts" novalidate>
                   <div class="facts full" id="mxSheet"></div>
@@ -1178,7 +1181,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                   <label class="fld" id="fld-mstate"><input id="m-state" name="state" required maxlength="2" autocomplete="address-level1" placeholder=" "><span>State you're shipping from (LA)</span><small class="fld-err">Enter the 2-letter state.</small></label>
                   <label class="max-own full"><input type="checkbox" id="m-true"><span id="mxTrueT"></span></label>
                   <small class="fld-err full" id="err-true">Check the box to confirm.</small>
-                  <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Confirm and email my fact sheet</button>
+                  <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Confirm my fact sheet</button>
                   <p class="fineprint">Next: sign the broker agreement.</p></div>
                 </form>
                 <div style="margin-top:12px"><p class="fineprint">Something wrong? Don't confirm it. <a href="sms:+12255032623">Text us at 225-503-2623</a> and we'll fix it with you.</p></div>
@@ -1191,7 +1194,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                   <div class="full"><p class="fld-l">How we pay you</p>
                     <div class="pills" data-for="m-pay" role="radiogroup" aria-label="How we pay you"><button type="button" class="on">Zelle</button><button type="button">Cash App</button><button type="button">PayPal</button></div>
                     <input type="hidden" id="m-pay" value="Zelle"></div>
-                  <label class="max-own full"><input type="checkbox" id="m-agree"><span>I read the broker agreement and agree to it. I agree to sign electronically and get my copy by email. I can ask for a paper copy at 225-503-2623.</span></label>
+                  <label class="max-own full"><input type="checkbox" id="m-agree"><span>I read the broker agreement and agree to it. I agree to sign electronically and get my copy on the next screen. I can ask for a paper copy at 225-503-2623.</span></label>
                   <small class="fld-err full" id="err-own">Check the box to continue.</small>
                   <label class="fld full mx-sign" id="fld-msign"><input id="m-sign" autocomplete="off" placeholder=" "><span>Type your full name to sign</span><small class="fld-err">Type the same name you put on the fact sheet.</small></label>
                   <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Sign and continue</button>
@@ -1233,7 +1236,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                 <p class="fineprint">Not ready? Nothing happens until you say yes and sign.</p></div>
               </div>
               <div class="mx-stage" data-mx="7" hidden>
-                <p class="mx-note" id="mxKitNote"><b>Preview.</b> Nothing was charged or sent. On the live site, this deal kit is emailed after they sign, with the shipping address filled in.</p>
+                <p class="mx-note" id="mxKitNote"><b>Preview.</b> Nothing was charged or sent. On the live site, they see this deal kit right after they sign, and we text them the street address with our OK to ship.</p>
                 <div id="mxPackage"></div>
               </div>
             </div>
@@ -1497,19 +1500,21 @@ const MARGIN = { pct: 0.25, min: 50, max: Infinity }; // opening offer: 25% unde
    then becomes a member to lock in the match. We never say who the buyer is. If they go ahead, they confirm the fact sheet and sign, and we broker the sale for that plan's success fee.
    plan: "paid" = one membership per person, any number of phones, then 3% of the sale. "free" = the membership is waived and we keep 4%. Change it here to switch.
    MEMBER holds the membership price: the holiday price until the end of saleTo, Louisiana time, then the regular price. The page changes by itself, so the end date is real.
-   payUrls: one Stripe Payment Link for each price, {sale: 3.99 link, regular: 4.99 link}. With no link for today's price, Max hides itself.
-   Max stays hidden on the live site until webhook (its own GoHighLevel webhook) is filled in, and payUrls too for the paid plan.
+   payUrls: one Stripe Payment Link for each price, {sale: 3.99 link, regular: 49.99 link}. With no link for today's price, Max hides itself.
+   On the free plan, joining is free until saleTo and costs MEMBER.regular after it. The page tells sellers that date, so new Max quotes stop then until plan is "paid" with a payment link.
+   People already in a deal can still send tracking and log in (DEALS_ON).
+   Max stays hidden on the live site until webhook (where Max records are saved) is filled in, and payUrls too for the paid plan.
    Open the page with ?preview=max to see it before then; preview mode sends no leads and no pixel events. */
-const MAX = { plan: "paid", most: 20, minExtra: 20, payUrls: {}, webhook: "", terms: "broker-11", sheet: "facts-4", feeTerms: "fee-7" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
+const MAX = { plan: "free", most: 20, minExtra: 20, payUrls: {}, webhook: "https://ujbxgeppdjugzaetjnoj.supabase.co/functions/v1/cfp-max", terms: "broker-12", sheet: "facts-4", feeTerms: "fee-7" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
 const PREVIEW = !/(^|\.)cashforphones\.us$/.test(globalThis.location?.hostname) && new URLSearchParams(globalThis.location?.search).get("preview") === "max"; // never on the live site
-const MEMBER = { sale: 3.99, regular: 4.99, saleTo: "2027-01-01T00:00-06:00" };
+const MEMBER = { sale: 3.99, regular: 49.99, saleTo: "2027-01-01T00:00-06:00" };
 const onSale = (t = Date.now()) => t < Date.parse(MEMBER.saleTo), memberPrice = () => onSale() ? MEMBER.sale : MEMBER.regular, usd = n => "$" + n.toFixed(2);
 const chiDate = t => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });
 const saleEnd = chiDate(Date.parse(MEMBER.saleTo) - 1), saleNext = chiDate(Date.parse(MEMBER.saleTo));
 /* One line on what joining costs right now, used everywhere */
-const memberOffer = () => free() ? `The ${usd(MEMBER.regular)} membership is waived right now. You don't need a card.` : `Membership is ${usd(memberPrice())}${onSale() ? `, our holiday price through ${saleEnd}. It goes to ${usd(MEMBER.regular)} on ${saleNext}` : ""}. You pay once, and it covers all your phones.`;
+const memberOffer = () => free() ? `Holiday special: the ${usd(MEMBER.regular)} membership fee is waived until ${saleNext}. Join free.` : `Membership is ${usd(memberPrice())}${onSale() ? `, our holiday price through ${saleEnd}. It goes to ${usd(MEMBER.regular)} on ${saleNext}` : ""}. You pay once, and it covers all your phones.`;
 const payLink = () => MAX.payUrls[onSale() ? "sale" : "regular"];
-const MAX_ON = PREVIEW || !!(MAX.webhook && (MAX.plan === "free" || payLink()));
+const DEALS_ON = PREVIEW || !!MAX.webhook, MAX_ON = PREVIEW || !!(MAX.webhook && (MAX.plan === "free" ? onSale() : payLink()));
 let plan = MAX.plan; // the plan this seller is on
 const free = () => plan === "free", feeRate = () => free() ? 0.04 : 0.03, feePct = () => free() ? "4%" : "3%";
 const versionName = () => free() ? "Free + 4%" : `${usd(memberPrice())} member + 3%`; // saved with every Max seller, so the two can be compared
@@ -1573,7 +1578,7 @@ const GOATCOUNTER = ""; // GoatCounter site code (the "xyz" in xyz.goatcounter.c
 const LEAD_WEBHOOK = "https://services.leadconnectorhq.com/hooks/Z0OrOPJjCM4N03FKXwma/webhook-trigger/6a38f7dc-8a41-45db-a56e-f6ed1c641115"; // optional: GoHighLevel inbound webhook URL; leads are also posted here when set
 
 /* Emailed links carry the seller's own details after the # sign. Take them out of the address bar before anything else, analytics included, can read them */
-const LINK = MAX_ON && /^#(go|invoice|track)=/.test(location.hash) ? location.hash : "";
+const LINK = DEALS_ON && /^#(go|invoice|track)=/.test(location.hash) ? location.hash : "";
 /* Stripe sends the seller back to ?paid=<checkout session>. This tab still holds their order, so they carry on without waiting for the email.
    It isn't proof of payment: check Stripe for the code before sending a deal kit */
 const ACCOUNT_JS = "account/account.js"; // the member sign-up at lock-in. Empty turns the step off
@@ -2393,7 +2398,7 @@ function termsHtml() {
   const sec = [
     ["1. What we are", "Cash for Phones Louisiana (\"we\") is your broker. We are not buying your phone. The sale is between you and the direct buyer, and you own the phone until the buyer accepts it."],
     ["2. Your phones and price", `${phones}<br>Prices are from the buyer's list dated ${esc(PRICES.source_date)}. The fact sheet you confirmed for order ${esc(vip)} is part of this agreement.`],
-    ["3. " + (free() ? "What you asked us to do" : "The two parts"), free() ? "We searched our network and found a direct buyer whose current list has your phone. We guarantee the match and price were accurate when we showed them to you. You are asking us to go ahead and broker the sale to that buyer. We waived your membership fee." : `Part 1 is done. We searched our network, found a direct buyer whose current list has your phone, and you became a member for ${pay} to lock in that match. The membership is one time and covers all your phones. We guarantee the match and price were accurate when you locked them in. No refunds. Part 2 is this agreement. You are asking us to go ahead and broker the sale to that buyer, and we keep 3%. The two are separate.`],
+    ["3. " + (free() ? "What you asked us to do" : "The two parts"), free() ? "We searched our network and found a direct buyer whose current list has your phone. We guarantee the match and price were accurate when we showed them to you. You are asking us to go ahead and broker the sale to that buyer. Your membership was free when you joined." : `Part 1 is done. We searched our network, found a direct buyer whose current list has your phone, and you became a member for ${pay} to lock in that match. The membership is one time and covers all your phones. We guarantee the match and price were accurate when you locked them in. No refunds. Part 2 is this agreement. You are asking us to go ahead and broker the sale to that buyer, and we keep 3%. The two are separate.`],
     ["4. What we do", "We matched your phone to a buyer at the price on their current list. Before you ship, we check that price again. We handle the buyer for you, so we don't share their name or contact details. The match is not a promise that the buyer has seen, approved or reserved your phone. We give you shipping instructions made for your phone, share your tracking number with the buyer and have the box received under our account with them. Then we collect the payment and pay you."],
     ["5. We collect the payment for you", "You appoint us as your agent to collect the buyer's payment, and you authorize us to tell buyers that we accept payment for you. When the buyer pays us, the buyer has paid you and owes you nothing more, even if we failed to pay you. We would still owe you the money."],
     ["6. What the sale costs", `${free() ? "You owe us no fee unless the buyer pays. When they do, we keep 4%" : "We keep 3%"} of the final sale price. Shipping is not included. You choose how to ship and pay for it, and for return shipping if a phone comes back. If the buyer gives a shipping credit, we pass it on to you.`],
@@ -2474,8 +2479,8 @@ function packageData() {
   const box = bestBox(order), n = order.length, many = n > 1;
   return {
     code: signed.code, many,
-    ship: ["c/o Cash for Phones Louisiana", `Order ${signed.code}`, "[Street address with unit number]"],
-    first: [`You promised that ${many ? "none of these phones is" : "this phone isn't"} stolen, lost or blacklisted. If you send one that is, that's your responsibility and you risk losing out on this deal. If anything has changed, don't ship. Text us at 225-503-2623.`, `Reply to this email with a photo of your ID and photos of the front, back and screen${many ? " of each phone" : ""}.`, "Wait for our text that says OK to ship. We check the buyer's price again and send you the signed invoice first."],
+    ship: ["c/o Cash for Phones Louisiana", `Order ${signed.code}`, "Street address: we text it to you with our OK to ship"],
+    first: [`You promised that ${many ? "none of these phones is" : "this phone isn't"} stolen, lost or blacklisted. If you send one that is, that's your responsibility and you risk losing out on this deal. If anything has changed, don't ship. Text us at 225-503-2623.`, `Text us at 225-503-2623 with a photo of your ID and photos of the front, back and screen${many ? " of each phone" : ""}.`, "Wait for our text that says OK to ship. We check the buyer's price again and send you the signed invoice first."],
     phones: order.map((it, i) => ({ title: it.model, code: phoneCode(signed.code, i), line: phoneLine(it), notes: it.d.notes, imei: it.d.imei, gross: box.lines[i].gross, net: box.lines[i].net, pack: packSteps(it), reset: resetSteps(it) })),
     box: [
       ...(many ? ["Wrap each phone separately and tape its own code to the wrap, not to the phone.", "Put all the phones in one strong box with at least 2 inches of padding between them and the sides."] : ["Use a strong box with at least 2 inches of padding on every side."]),
@@ -2503,14 +2508,28 @@ function packageHtml(p) {
     <div class="pkg-sec"><h4>After you ship</h4><p>Send us your tracking number. We share it with the buyer, then update you at each step.</p><button class="btn btn-primary" id="openTrack" type="button" style="margin-top:10px">Send my tracking number</button></div>
     <div class="pkg-sec"><h4>How you get paid</h4>${list("ul", p.paid)}</div>`;
 }
-/* The same deal kit as plain text, for the email GoHighLevel sends. The shipping address is never in this page, and no email names the buyer */
+/* The same deal kit as plain text, saved with the signature so it can be sent again. The shipping address is never in this page, and no email names the buyer */
 function packageText(p) {
   const num = x => x.map((t, i) => `${i + 1}. ${t}`).join("\n");
-  return [`YOU SAID GO AHEAD\n${free() ? "Your match is locked in, and we waived your membership fee. We broker the sale and keep 4% once your phone sells." : "Step 1 is done: your match is locked in. This is step 2: we broker the sale and keep 3%."} Everything you need to ship is below.`, `YOUR VIP SELLER CODE: ${p.code}\nIt's private and made for this order only. Write it on the box. It tells the buyer whose phone it is and which price you accepted.\n${boxRule()}`, `BEFORE YOU SHIP\n${num(p.first)}`, ...p.phones.map(x => `${x.title.toUpperCase()} (${x.code})\n${x.line}\nIMEI or serial ${x.imei}. Buyer's price ${fmt(x.gross)}, you get ${money2(x.net)}.${x.notes ? `\nYour note to the buyer: ${x.notes}` : ""}\n\nReset it\n${num(x.reset)}\n\nPack it\n${num(x.pack)}`), `CLOSE AND SEND THE BOX\n${num(p.box)}`, `WHEN TO SHIP\n${p.timing.join("\n")}`, `AFTER YOU SHIP\nSend us your tracking number here: ${trackUrl()}\nWe share it with the buyer, then update you at each step.`, `HOW YOU GET PAID\n${p.paid.join("\n")}`].join("\n\n");
+  return [`YOU SAID GO AHEAD\n${free() ? "Your match is locked in, and your membership is free. We broker the sale and keep 4% once your phone sells." : "Step 1 is done: your match is locked in. This is step 2: we broker the sale and keep 3%."} Everything you need to ship is below.`, `YOUR VIP SELLER CODE: ${p.code}\nIt's private and made for this order only. Write it on the box. It tells the buyer whose phone it is and which price you accepted.\n${boxRule()}`, `BEFORE YOU SHIP\n${num(p.first)}`, ...p.phones.map(x => `${x.title.toUpperCase()} (${x.code})\n${x.line}\nIMEI or serial ${x.imei}. Buyer's price ${fmt(x.gross)}, you get ${money2(x.net)}.${x.notes ? `\nYour note to the buyer: ${x.notes}` : ""}\n\nReset it\n${num(x.reset)}\n\nPack it\n${num(x.pack)}`), `CLOSE AND SEND THE BOX\n${num(p.box)}`, `WHEN TO SHIP\n${p.timing.join("\n")}`, `AFTER YOU SHIP\nSend us your tracking number here: ${trackUrl()}\nWe share it with the buyer, then update you at each step.`, `HOW YOU GET PAID\n${p.paid.join("\n")}`].join("\n\n");
 }
+let signSaved = true; // false when the signature didn't reach us
 function stagePackage() {
-  if (!PREVIEW) { $("#mxKitNote").innerHTML = "<b>You're set.</b> Your deal kit is on its way to your email, with your code, the address and packing steps."; $("#mxPackage").innerHTML = '<p class="mx-note">Don\'t ship yet. Wait for our text that says OK to ship.</p>'; return; }
-  $("#mxPackage").innerHTML = packageHtml(packageData()); $("#printInvoice").addEventListener("click", () => showInvoice(invoiceData())); $("#openTrack").addEventListener("click", () => showTrack(trackData())); }
+  const hold = !PREVIEW && !free(); // on the paid plan, the kit goes out only once Stripe confirms the membership
+  if (!PREVIEW) $("#mxKitNote").innerHTML = hold ? "<b>You're set.</b> We'll text you your deal kit, with your code, the address and packing steps."
+    : signSaved ? `<b>You're set. Don't ship yet.</b> Wait for our text that says OK to ship. It has the street address and our signed invoice. Save this page now, because it closes with this tab.`
+    : `<b>We couldn't confirm that we got your signature.</b> <button class="btn btn-ghost" id="signAgain" type="button">Send it again</button> Or <a href="sms:+12255032623">text us at 225-503-2623</a> with your code, ${esc(signed.code)}.`;
+  $("#signAgain")?.addEventListener("click", sendSignature);
+  if (hold) { $("#mxPackage").innerHTML = '<p class="mx-note">Don\'t ship yet. Wait for our text that says OK to ship.</p>'; return; }
+  $("#mxPackage").innerHTML = '<div class="submit-bar" style="margin-bottom:14px"><button class="btn btn-ghost" id="saveCopies" type="button">Save or print my copies</button></div>' + packageHtml(packageData());
+  $("#saveCopies").addEventListener("click", showCopies); $("#printInvoice").addEventListener("click", () => showInvoice(invoiceData())); $("#openTrack").addEventListener("click", () => showTrack(trackData()));
+}
+/* The seller's own copies: deal kit, fact sheet and the agreement they signed */
+function showCopies() {
+  const part = (h, t) => `<h2>${h}</h2><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t)}</p>`;
+  const page = showPage(`<div class="copies"><h1 tabindex="-1">Your copies</h1><p>Order <b>${esc(signed.code)}</b>. Signed by ${esc(signed.name)} on ${esc(new Date(signed.at).toLocaleString("en-US"))}.</p><div class="submit-bar" style="margin:14px 0">${backBtn(true)}<button class="btn btn-primary" data-print type="button">Print or save as PDF</button></div>${part("Deal kit", packageText(packageData()))}${part("Fact sheet", facts.text)}${part("Broker agreement", signed.text)}</div>`, `Order ${signed.code}`);
+  page.querySelector("[data-print]").addEventListener("click", () => print());
+}
 /* ---- The invoice that goes in the box. In an emailed link its data sits after the # sign, which browsers don't send to any server.
    Anyone could edit a link like that, so the invoice itself says it only counts while the code is active with us ---- */
 function invoiceData() {
@@ -2582,7 +2601,7 @@ function showTrack(v, back = true) {
     }
     accountMark(v.c, "shipped", { carrier: by, tracking: n });
     page.querySelector(".track").innerHTML = `<b>Cash for Phones Louisiana</b><h1 tabindex="-1">Tracking number sent</h1><p>Order <b>${esc(v.c)}</b><br>${by} <a href="${trackPage(by, n)}" target="_blank" rel="noopener">${n}</a></p>
-      <p class="mx-note">We'll confirm by text or email. If you don't hear from us within a day, ${text}.</p>
+      <p class="mx-note">We'll confirm by text. If you don't hear from us within a day, ${text}.</p>
       <h2>What happens next</h2><ol class="track-steps">${SELLER_STEPS.map(([a, b], i) => `<li${i ? "" : ' class="on"'}><b>${a}</b><span>${b}</span></li>`).join("")}</ol><p>We send you a short update at each step.</p>
       ${PREVIEW && signed ? `<div class="pkg-sec"><h4>Preview only: the alert we get</h4><p>Copy this and paste it into the buyer's group chat.</p><pre>${esc(buyerMessage(by, n))}</pre><button class="btn btn-primary" data-copy type="button">Copy message</button></div>` : ""}
       <div class="submit-bar">${backBtn(back)}</div>`;
@@ -2662,6 +2681,7 @@ $("#lockForm").addEventListener("submit", e => {
   const lead = { ref, name: name.value.trim(), phone: ph.value.trim(), device: state.model || CATALOG[state.brand].label, details: answerLabels().join(", "), offer: v ? fmt(v) : "custom quote", amount: v || 0, pay: $("#f-pay").value, meet: $("#f-meet").value, spot: $("#f-meet").value.startsWith("Mail") ? "" : $("#f-spot").value, storage_unverified: state.storageUnknown ? "yes" : "no", email, ...phoneFields("cash", "cash-locked-in", v || 0, wantsNews), ...promiseFields(new Date().toISOString(), 1), tags: "website-quote,funnel:cashforphones,step:lock-in", page: location.href };
   $("#smsBtn").href = `sms:+1${TEXT_TO}`;
   $("#smsNum").textContent = TEXT_TO.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+  if (wantsNews && !PREVIEW) sendNews(email);
   if (LEAD_WEBHOOK && !PREVIEW) { // sendBeacon survives the jump to the Messages app; fetch is the fallback
     const form = new URLSearchParams(lead); // form-encoded: allowed cross-site, and GoHighLevel reads it as fields
     if (!(navigator.sendBeacon && navigator.sendBeacon(LEAD_WEBHOOK, form)))
@@ -2682,6 +2702,7 @@ function sendMax(data) {
   const body = new URLSearchParams(data);
   if (!(navigator.sendBeacon && navigator.sendBeacon(MAX.webhook, body))) fetch(MAX.webhook, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => {});
 }
+const sendNews = email => sendMax({ email, newsletter: "yes", newsletter_consent: NEWS_TEXT, newsletter_at: new Date().toISOString(), tags: "funnel:cashforphones,step:newsletter", page: location.origin + location.pathname });
 openLink();
 $("#mxDetails").addEventListener("submit", submitDetails);
 $("#mxDetails").addEventListener("input", e => { const f = e.target.closest(".mf"); if (f) setInvalid(f, false); $("#mxNo").hidden = true; });
@@ -2692,14 +2713,14 @@ $("#mxBuyer").addEventListener("click", e => { if (e.target.closest("[data-unloc
 setInterval(holdTick, 1000); document.addEventListener("visibilitychange", holdTick);
 /* The seller account. account.js draws the form in #mxAccount and calls onDone once they have an account and the deal is saved.
    It runs when a seller locks in their match, on both plans. It never gets the IMEI, the buyer's price or the shipping address. While ACCOUNT_JS is empty, sellers go straight on */
-if (MAX_ON && ACCOUNT_JS) { const el = document.createElement("script"); el.src = ACCOUNT_JS; document.head.appendChild(el); }
+if (DEALS_ON && ACCOUNT_JS) { const el = document.createElement("script"); el.src = ACCOUNT_JS; document.head.appendChild(el); }
 function accountStep(next) {
   if (!ACCOUNT_JS && !window.CFPAccount) return next();
   document.querySelectorAll(".mx-stage").forEach(x => x.hidden = x.dataset.mx !== "8"); $("#panel").scrollTop = 0; $("#stepLabel").textContent = "Max sale \u00b7 Your account"; $("#mxAccountH").focus({ preventScroll: true });
   const run = ++accountRun, box = $("#mxAccount"); box.innerHTML = "";
   if (!window.CFPAccount) { box.innerHTML = '<p class="mx-note">We couldn\'t load the account form. Check your connection. <button class="btn btn-ghost" type="button">Try again</button></p>'; box.querySelector("button").onclick = () => { const el = document.createElement("script"); el.src = ACCOUNT_JS; el.onload = el.onerror = () => { if (run === accountRun && accountOpen()) accountStep(next); }; document.head.appendChild(el); }; return; }
   CFPAccount.mount(box, { name: who.name, email: who.email, phone: phoneDigits(who.phone), ref: vip, plan, offer: memberOffer(), phones: order.map(it => ({ device: it.model, details: phoneLine(it) })), net: bestBox(order).net, preview: PREVIEW,
-    onDone: info => { if (run !== accountRun || !accountOpen()) return; saveLead("max-account"); holdLeft() ? next(info) : stage(2); } }); // the 10 minutes can run out here
+    onDone: info => { if (run !== accountRun || !accountOpen()) return; saveLead("max-account", { member_emails: "yes" }); holdLeft() ? next(info) : stage(2); } }); // the 10 minutes can run out here
 }
 const accountMark = (...a) => { try { Promise.resolve(window.CFPAccount?.mark(...a)).catch(() => {}); } catch (e) { /* the sale goes on without it */ } };
 $("#mxAccept").addEventListener("click", () => { if (!holdLeft()) return holdTick(); if (!noMatchYet()) { saveLead("max-unlock-clicked"); accountStep(info => {
@@ -2718,6 +2739,7 @@ document.querySelectorAll(".how-t").forEach(x => x.innerHTML = HOW_MAX);
 function paintOffer() { // the price on the page, for the plan it's showing
   document.querySelectorAll(".mem-price").forEach(x => x.textContent = usd(memberPrice())); document.querySelectorAll(".mem-sale").forEach(x => x.hidden = !onSale());
   document.querySelectorAll(".mem-offer").forEach(x => x.textContent = memberOffer());
+  document.querySelectorAll(".mem-waived").forEach(x => x.textContent = `${usd(MEMBER.regular)}, waived until ${saleNext}`);
 }
 /* ---- Newsletter by email: ways to make money, phone deals and updates. Optional, never pre-ticked, and saved apart from the sale ---- */
 const NEWS_TEXT = "Send me ways to make money, plus phone deals and updates. Unsubscribe anytime.";
@@ -2726,8 +2748,8 @@ document.querySelectorAll(".news-t").forEach(x => x.textContent = NEWS_TEXT);
 $("#mxNews").addEventListener("submit", e => {
   e.preventDefault(); const el = $("#n-email"), bad = !EMAIL_OK.test(el.value.trim()), ok = $("#n-ok").checked;
   setInvalid($("#fld-news"), bad); $("#err-news").style.display = ok ? "" : "block"; if (bad || !ok) return (bad ? el : $("#n-ok")).focus();
-  if (!PREVIEW) sendMax({ email: el.value.trim(), newsletter: "yes", newsletter_consent: NEWS_TEXT, newsletter_at: new Date().toISOString(), tags: "funnel:cashforphones,step:newsletter", page: location.origin + location.pathname });
-  $("#mxNews").hidden = true; $("#newsDone").hidden = false; $("#newsDone").textContent = PREVIEW ? "Preview: nothing was sent. On the live site, you'd be signed up now." : "You're signed up. Look for a welcome email.";
+  if (!PREVIEW) sendNews(el.value.trim());
+  $("#mxNews").hidden = true; $("#newsDone").hidden = false; $("#newsDone").textContent = PREVIEW ? "Preview: nothing was sent. On the live site, you'd be signed up now." : "You're signed up.";
 });
 $("#mxFacts").addEventListener("submit", e => {
   e.preventDefault();
@@ -2748,20 +2770,26 @@ $("#mxSign").addEventListener("submit", e => {
   const badSign = !sign.value.trim() || same(sign.value) !== same(facts.name), boxes = agree.checked;
   setInvalid($("#fld-msign"), badSign); $("#err-own").style.display = boxes ? "" : "block";
   if (badSign || !boxes) { (!boxes ? agree : sign).focus(); return; }
-  signed = { code: vip, name: sign.value.trim(), pay: $("#m-pay").value, at: new Date().toISOString(), terms: termsVersion() };
-  if (!PREVIEW) {
-    const box = bestBox(order);
-    // On the paid plan, the deal kit goes out only for a code whose membership payment Stripe has confirmed
-    sendMax({
-      ...contact(), ...phoneFields("max", "max-signed"), payout_method: signed.pay, phones: order.length, device: order.map(it => it.model).join(", "), ...dealFields(box),
-      fact_sheet_version: facts.version, fact_sheet_confirmed_at: facts.at, agreement_version: signed.terms, signed_name: signed.name, signed_at: signed.at, agreement_text: plainText(termsHtml()), browser: navigator.userAgent, invoice_url: invoiceUrl(), tracking_url: trackUrl(), buyer_lines: buyerLines(), deal_kit_text: packageText(packageData()),
-      tags: "website-quote,funnel:cashforphones,step:max-signed", page: location.origin + location.pathname
-    });
-    track("max-signed", null);
-  }
+  signed = { code: vip, name: sign.value.trim(), pay: $("#m-pay").value, at: new Date().toISOString(), terms: termsVersion(), text: plainText(termsHtml()) };
   accountMark(vip, "signed");
-  stage(7);
+  if (PREVIEW) return stage(7);
+  track("max-signed", null);
+  sendSignature();
 });
+/* The one record we can't lose, so this waits for the server to say it was saved, and lets the seller send it again */
+async function sendSignature() {
+  const box = bestBox(order), btns = document.querySelectorAll("#mxSign button[type=submit], #signAgain"); btns.forEach(b => b.disabled = true);
+  // On the paid plan, the deal kit goes out only for a code whose membership payment Stripe has confirmed
+  const data = {
+    ...contact(), ...phoneFields("max", "max-signed"), payout_method: signed.pay, phones: order.length, device: order.map(it => it.model).join(", "), ...dealFields(box),
+    fact_sheet: facts.text, fact_sheet_version: facts.version, fact_sheet_confirmed_at: facts.at, agreement_version: signed.terms, signed_name: signed.name, signed_at: signed.at, agreement_text: signed.text, browser: navigator.userAgent, invoice_url: invoiceUrl(), tracking_url: trackUrl(), buyer_lines: buyerLines(), deal_kit_text: packageText(packageData()),
+    tags: "website-quote,funnel:cashforphones,step:max-signed", page: location.origin + location.pathname
+  };
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 12000);
+  try { signSaved = (await fetch(MAX.webhook, { method: "POST", body: new URLSearchParams(data), signal: stop.signal })).ok; } catch (e) { signSaved = false; }
+  clearTimeout(t); btns.forEach(b => b.disabled = false);
+  stage(7);
+}
 const dealFields = box => ({
   details: order.map((it, i) => `${phoneCode(vip, i)}: ${it.model}, ${phoneLine(it)}, battery ${it.d.batt || "n/a"}, IMEI ${it.d.imei}, buyer ${fmt(box.lines[i].gross)}, seller ${money2(box.lines[i].net)}${it.d.notes ? `, note: ${it.d.notes}` : ""}`).join("\n"),
   buyer_slot: box.id + 1, buyer_price: box.gross, fee: box.fee, seller_gets: box.net, shipping_credit: box.credit, cash_offer: box.cash, prices_dated: PRICES.source_date
@@ -2890,9 +2918,9 @@ document.querySelectorAll(".pills").forEach(g => g.addEventListener("click", e =
 }));
 ["iphone", "samsung", "ipad"].forEach(k => { if (window.PRICES?.[k]) { CATALOG[k].models = Object.keys(PRICES[k]).map(n => [n, bestQuote(k, n)]); KIND_RANGE[k] = "Up to " + fmt(Math.max(...CATALOG[k].models.map(m => m[1]))); } });
 /* Site copy that only applies once Max is on. The page text stays as it is until then. */
+if (DEALS_ON && ACCOUNT_JS && !PREVIEW) document.querySelectorAll(".member-link").forEach(x => x.hidden = false);
 if (MAX_ON) {
-  $("#privacyClose").insertAdjacentHTML("beforebegin", "<p>If you sell through Max, we share your phone's details, IMEI and fact sheet with the direct buyer, and we use your contact and payment details to run the sale and pay you. Your open quote is kept in this browser tab until you close it.</p><p>When you become a member, we save your name, email, mobile number and deal details so you can log in and check your deal's status.</p><p>If you sign up for our newsletter, we email you ways to make money, phone deals and updates until you unsubscribe with the link in any email.</p>");
-  if (ACCOUNT_JS && !PREVIEW) document.querySelectorAll(".member-link").forEach(x => x.hidden = false);
+  $("#privacyClose").insertAdjacentHTML("beforebegin", "<p>If you sell through Max, we share your phone's details, IMEI and fact sheet with the direct buyer, and we use your contact and payment details to run the sale and pay you. Your open quote is kept in this browser tab until you close it.</p><p>When you become a member, we save your name, email, mobile number and deal details so you can log in and check your deal's status. We also email you member deals and ways to make money. You can unsubscribe anytime.</p><p>If you sign up for our newsletter, we email you ways to make money, phone deals and updates until you unsubscribe with the link in any email.</p>");
   const put = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
   ["iphone", "samsung", "ipad"].forEach(k => {
     let top = 0; for (const n of PRICES.network) for (const m in n[k] || {}) for (const st in n[k][m].P) top = Math.max(top, ...Object.values(n[k][m].P[st].U || {}));
