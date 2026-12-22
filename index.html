@@ -2892,7 +2892,7 @@ document.querySelectorAll(".pills").forEach(g => g.addEventListener("click", e =
 /* Site copy that only applies once Max is on. The page text stays as it is until then. */
 if (MAX_ON) {
   $("#privacyClose").insertAdjacentHTML("beforebegin", "<p>If you sell through Max, we share your phone's details, IMEI and fact sheet with the direct buyer, and we use your contact and payment details to run the sale and pay you. Your open quote is kept in this browser tab until you close it.</p><p>When you become a member, we save your name, email, mobile number and deal details so you can log in and check your deal's status.</p><p>If you sign up for our newsletter, we email you ways to make money, phone deals and updates until you unsubscribe with the link in any email.</p>");
-  if (ACCOUNT_JS) document.querySelectorAll(".member-link").forEach(x => x.hidden = false);
+  if (ACCOUNT_JS && !PREVIEW) document.querySelectorAll(".member-link").forEach(x => x.hidden = false);
   const put = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
   ["iphone", "samsung", "ipad"].forEach(k => {
     let top = 0; for (const n of PRICES.network) for (const m in n[k] || {}) for (const st in n[k][m].P) top = Math.max(top, ...Object.values(n[k][m].P[st].U || {}));
