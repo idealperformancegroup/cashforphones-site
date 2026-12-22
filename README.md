@@ -21,15 +21,19 @@ Offer = the safe buyer price for the grade the answers map to, minus cracked-bac
 
 After the quote, sellers see two prices: Max (a brokered sale to a buyer in our network) and Cash now (Baton Rouge meetup only while Max is on). The rules are in `MAX` at the top of the script in `index.html`.
 
-The Max steps: phone details, exact price, fact sheet, broker agreement, payment, package.
+The seller ships the box straight to the buyer. The emailed instructions are the "deal kit"; "box" always means what the seller ships.
+
+The Max steps: phone details, exact price, fact sheet, broker agreement, payment, deal kit.
 
 - **Prices** come from `PRICES.network` in `prices.js`: one table per approved buyer, exactly as that buyer lists it, with no name. One order goes to one buyer, the one that leaves the seller the most after fees, shipping and that buyer's shipping credit. Approve buyers in `MAX_NETWORK` in the private price tools.
-- **Package fee**: 1 phone $4.99, 2 to 5 phones $7.99, each phone past 5 adds $1.99. We also keep 3% of the sale.
+- **Information fee** (it buys the details needed to make the sale happen, not the sale; no refund after the reveal): 1 phone $4.99, 2 to 5 phones $7.99, each phone past 5 adds $1.99. We also keep 3% of the sale.
 - **Payment links**: a Stripe Payment Link can't be told the amount, so `MAX.payUrls` needs one link per phone count: `{1: "4.99 link", 2: "7.99 link", 6: "9.98 link", 7: "11.97 link"}`. The 2 link covers 2 to 5. An order can't have more phones than the highest count that has a link, with no gaps.
 - **Switch**: Max is hidden until `payUrls[1]`, `payUrls[2]` and `MAX.webhook` are set. Use a webhook that is only for Max, because the normal one texts the cash-offer link. Preview it with `?preview=max`, which sends no leads and no pixel events.
-- **What it sends**: `step:max-fact-sheet` when the seller confirms the fact sheet (email them `fact_sheet`), then `step:max-signed` just before Stripe opens. Both carry the same `ref`, the VIP seller code, which is also Stripe's `client_reference_id`. Only email `package_text` and the buyer's address after Stripe confirms payment for that `ref` and the amount matches `package_fee`.
+- **What it sends**: `step:max-fact-sheet` when the seller confirms the fact sheet (email them `fact_sheet`), then `step:max-signed` just before Stripe opens. Both carry the same `ref`, the VIP seller code, which is also Stripe's `client_reference_id`. Only email `deal_kit_text` and the buyer's address after Stripe confirms payment for that `ref` and the amount matches `information_fee`.
 - **Never put a buyer's name or address in this repo.** Those belong in the paid email.
-- The fact sheet and agreement are drafts until a lawyer approves them. When the wording changes, change `MAX.sheet` or `MAX.terms` too, because the version is saved with each signature.
+- The fact sheet and agreement are drafts until a lawyer approves them. When the wording changes, change `MAX.sheet`, `MAX.terms` or `MAX.feeTerms` (the checkbox before payment) too, because the version is saved with each signature. There are no refunds after the reveal, by Hen's decision.
+- **Match first, charge second.** `noMatchYet()` turns payment off when the buyer prices something case by case, or when `prices.js` is older than the last Friday. So Max stops taking orders every Friday until the new buyer list is loaded.
+- The signed order also carries `invoice_url`, a link that opens the printable invoice. The site never signs it: someone at the company signs it when they text the seller OK to ship. The order data is after the `#`, so it isn't sent to the web host, but anyone with the link can read it.
 - Max is not offered on financed, account-locked or unverified-storage phones, and shows only when it leaves the seller at least `MAX.minExtra` ahead of cash.
 - "Become a phone buyer" has its own switch, `BIZ_LIVE`, and is off even when Max is on. Leave it off until the legal steps are done. It posts to `MAX.webhook` with the tag `interest:become-a-buyer`.
 
