@@ -569,18 +569,50 @@ form.lock .mf.is-invalid input, form.lock .mf.is-invalid select { border-color: 
 .skip-link { display: block; width: 100%; margin-top: 14px; padding: 13px; border: 0; background: none; font: 700 14.5px/1.3 var(--f-body); color: var(--primary); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .skip-link[hidden] { display: none; }
 @media (max-width: 600px) { .picks { grid-template-columns: 1fr; } }
-.match-top { display: flex; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
-.match-top b { color: var(--ink); font-size: 28px; font-weight: 800; }
-.match-top span { font-size: 13.5px; color: var(--muted); }
-.match-bar { height: 10px; margin: 6px 0 14px; border-radius: 10px; background: var(--primary-soft); overflow: hidden; }
-.match-bar i { display: block; height: 100%; width: 0; border-radius: 10px; background: var(--primary); transition: width .1s linear; }
-.match-list { list-style: none; margin: 0 0 14px; padding: 0; min-height: 290px; font-size: 14.5px; }
-.match-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0 9px 28px; border-bottom: 1px solid var(--line); position: relative; }
-.match-list li::before { content: "✓"; position: absolute; left: 4px; font-weight: 800; color: var(--good); }
-.match-list li.now { color: var(--muted); }
-.match-list li.now::before { content: "•"; color: var(--primary); }
-.match-list li.wait::before { content: "!"; color: var(--warn); }
-.match-list b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+/* The search panel. It moves while the site works through real checks, then turns green when the match is done */
+.scan { --scan: #b79bff; padding: 22px 18px 14px; margin-bottom: 14px; border-radius: 20px; text-align: center; color: #e9e3ff; background: radial-gradient(120% 70% at 50% 0, #4a21b8 0, #241549 55%, #18132a 100%); overflow: hidden; }
+.scan h3 { color: #fff; margin: 12px 0 2px; }
+.scan h3:focus { outline: none; }
+@media (max-width: 600px) { .scan h3 { min-height: 2.1em; display: grid; place-items: center; } }
+.scan-eye { position: relative; width: 104px; height: 104px; margin: 0 auto; display: grid; place-items: center; }
+.ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255,255,255,.12); border-top-color: var(--scan); border-right-color: var(--scan); animation: spin 1.3s linear infinite; }
+.ring.two { inset: 11px; border-width: 2px; border-color: transparent; border-bottom-color: #ffd36b; animation: spin 2.1s linear infinite reverse; }
+.scan-phone { position: relative; width: 34px; height: 58px; border: 2.5px solid #fff; border-radius: 9px; overflow: hidden; background: rgba(255,255,255,.08); }
+.scan-phone i { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: linear-gradient(to bottom, transparent, rgba(183,155,255,.75)); border-bottom: 2px solid #fff; animation: sweep 1.25s ease-in-out infinite alternate; }
+.scan-ok { position: absolute; width: 58px; height: 58px; color: #fff; opacity: 0; stroke-dasharray: 24; stroke-dashoffset: 24; }
+.scan-say { min-height: 1.5em; margin: 0 0 12px; font: 600 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #cdbcff; }
+.match-bar { position: relative; height: 24px; border-radius: 24px; background: rgba(255,255,255,.14); overflow: hidden; }
+.match-bar i { display: block; height: 100%; width: 0; border-radius: 24px; background: linear-gradient(45deg, rgba(255,255,255,.22) 25%, transparent 25% 50%, rgba(255,255,255,.22) 50% 75%, transparent 75%) 0 0 / 28px 28px, linear-gradient(90deg, #6d3df0, #a47bff); box-shadow: 0 0 18px rgba(164,123,255,.7); transition: width .12s linear; animation: stripes .7s linear infinite; }
+.match-bar b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); font-variant-numeric: tabular-nums; }
+.scan-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 12px 0 4px; font-size: 14px; }
+.scan-row b { font: 800 30px/1.1 var(--f-display); color: #fff; font-variant-numeric: tabular-nums; }
+.match-list { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.35; text-align: left; }
+.match-list li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0 7px 28px; border-top: 1px solid rgba(255,255,255,.12); position: relative; color: #e9e3ff; transition: opacity .25s; }
+.match-list li::before { content: "✓"; position: absolute; left: 0; top: 7px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #0b3d20; background: #6ee7a0; animation: tickPop .3s ease-out; }
+.match-list li.todo { opacity: .5; }
+.match-list li.todo::before { content: ""; background: none; border: 1.5px solid rgba(255,255,255,.4); animation: none; }
+.match-list li.now::before { content: ""; background: none; border: 2px solid rgba(255,255,255,.25); border-top-color: #fff; animation: spin .7s linear infinite; }
+.match-list li.wait::before { content: "!"; color: #4a3200; background: #ffd36b; }
+.match-list b { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+.scan-foot { margin: 10px 0 0; font-size: 12.5px; color: #b9aee0; font-variant-numeric: tabular-nums; }
+.scan.done { --scan: #6ee7a0; }
+.scan.done .ring { animation: none; border-color: #6ee7a0; background: rgba(34,160,90,.35); }
+.scan.done .ring.two, .scan.done .scan-phone { opacity: 0; }
+.scan.done .scan-ok { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease-out; }
+.scan.done .match-bar i { background: #22a05a; box-shadow: 0 0 18px rgba(110,231,160,.6); animation: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sweep { from { transform: translateY(-20px); } to { transform: translateY(54px); } }
+@keyframes stripes { to { background-position: 28px 0, 0 0; } }
+@keyframes tickPop { from { transform: scale(.3); } 70% { transform: scale(1.2); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+@keyframes cardFlip { from { opacity: 0; transform: perspective(900px) rotateY(80deg); } }
+@keyframes unblur { from { filter: blur(8px); } }
+.buyer-card.in { animation: cardIn .45s ease-out; }
+.buyer-card.flip { animation: cardFlip .6s cubic-bezier(.2,.8,.2,1); }
+.buyer-card.flip .shown { animation: unblur .7s ease-out .5s backwards; }
+.buyer-card.flip div:nth-child(2) .shown { animation-delay: .7s; }
+.buyer-card.flip div:nth-child(3) .shown { animation-delay: .9s; }
+@media (prefers-reduced-motion: reduce) { .scan *, .scan *::before, .buyer-card, .buyer-card * { animation: none !important; transition: none !important; } }
 #mxMatchH:focus { outline: none; }
 .mx-phones { display: grid; gap: 8px; margin: 0 0 12px; }
 .mx-phone { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
@@ -1067,11 +1099,15 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                 </form>
               </div>
               <div class="mx-stage" data-mx="0" hidden>
-                <h3 id="mxMatchH" tabindex="-1">Matching your phone to a direct buyer</h3>
-                <p class="hint">We check your answers against the buyer's own price list. You don't pay anything for this.</p>
-                <div class="match-top"><b id="mxPct">0%</b><span id="mxSecs">0.0 seconds</span></div>
-                <div class="match-bar" id="mxBar" role="progressbar" aria-label="Matching your phone" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-                <ol class="match-list" id="mxChecks" aria-live="polite"></ol>
+                <div class="scan" id="mxScan">
+                  <div class="scan-eye" aria-hidden="true"><i class="ring"></i><i class="ring two"></i><span class="scan-phone"><i></i></span><svg class="scan-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+                  <h3 id="mxMatchH" tabindex="-1">Searching for your buyer</h3>
+                  <p class="scan-say" id="mxSay" role="status"></p>
+                  <div class="match-bar" id="mxBar" role="progressbar" aria-label="Searching for your buyer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b id="mxPct">0%</b></div>
+                  <div class="scan-row"><span id="mxAmtL">Your price</span><b id="mxAmt">$ ···</b></div>
+                  <ol class="match-list" id="mxChecks"></ol>
+                  <p class="scan-foot"><span id="mxSecs"></span>Free to search. You pay nothing for this.</p>
+                </div>
                 <div class="submit-bar" id="mxSeeBar" hidden><button class="btn btn-primary lock-btn" id="mxSee" type="button">See my price</button></div>
               </div>
               <div class="mx-stage" data-mx="2" hidden>
@@ -2056,7 +2092,7 @@ function stage(n, match = false) {
   document.querySelectorAll(".mx-stage").forEach(x => x.hidden = +x.dataset.mx !== (match ? 0 : n));
   [...$("#mxStages").children].forEach((li, i) => { li.className = i + 1 < n ? "on" : i + 1 === n ? "on now" : ""; if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
   $("#stepLabel").textContent = "Max sale · " + ["Phone details", "Your exact quote", "See your buyer", "Your buyer", "Fact sheet", "Broker agreement", "Your deal kit"][n - 1];
-  if (match) { $("#stepLabel").textContent = "Max sale · Matching"; holdTick(); return stageMatch(); }
+  if (match) { $("#stepLabel").textContent = "Max sale · Searching"; holdTick(); return stageMatch(); }
   [stageDetails, stagePrice, stagePay, stageBuyer, stageFacts, stageAgreement, stagePackage][n - 1](); holdTick();
   track("max-stage-" + n, null);
 }
@@ -2132,20 +2168,22 @@ let matchTimer = 0, matchThen = null, matchRun = 0;
 function matchChecks() {
   const box = bestBox(order), it = order[order.length - 1], l = box.lines[box.n - 1], many = box.n > 1, stop = noMatchYet();
   return [
-    ["Reading your phone's details", [it.model, it.storage !== "*" ? it.storage : "", it.d.carrier ? "carrier locked" : "unlocked"].filter(Boolean).join(", ")],
-    ["Grading its condition", GRADE_WORDS[l.grade]],
-    ["Opening the buyer's price list", `Dated ${new Date(PRICES.source_date + "T00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}`],
-    ["Finding your phone's price", fmt(l.gross + l.ded)],
-    ["Applying color, carrier and damage cuts", l.ded ? `-${fmt(l.ded)}` : "No extra cuts"],
-    [many ? `Counting shipping for ${box.n} phones in one box` : "Counting shipping", `About ${fmt(box.ship - box.credit)}`],
-    ["Matching to a direct buyer", stop ? caseByCase().length ? "Buyer must answer first" : "Waiting for the new list" : `Matched at ${fmt(l.gross)}`, !!stop]
+    ["Your phone's details", [it.model, it.storage !== "*" ? it.storage : "", it.d.carrier ? "carrier locked" : "unlocked"].filter(Boolean).join(", "), false, "Reading your phone's details..."],
+    ["Condition", GRADE_WORDS[l.grade], false, "Grading its condition..."],
+    ["Direct buyer price list", `Dated ${new Date(PRICES.source_date + "T00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}`, false, "Searching our direct buyer network..."],
+    ["Price for your model", fmt(l.gross + l.ded), false, "Finding your phone on the list...", l.gross + l.ded, "Buyer's price"],
+    ["Color, carrier and damage", l.ded ? `-${fmt(l.ded)}` : "No extra cuts", false, "Checking for price cuts...", l.gross, "Buyer's price for yours"],
+    [many ? `Shipping for ${box.n} phones and our 3%` : "Shipping and our 3%", `About -${fmt(box.ship - box.credit + box.fee)}`, false, "Counting shipping and our 3%...", box.take, many ? `Take home, ${box.n} phones` : "You take home, about"],
+    ["Match", stop ? caseByCase().length ? "Buyer must answer first" : "Waiting for the new list" : `Matched at ${fmt(l.gross)}`, !!stop, "Matching your buyer..."]
   ];
 }
 async function stageMatch() {
   const run = matchRun, it = order[order.length - 1], list = $("#mxChecks"), again = !!matchThen || order.length > 1; let shown = -1;
-  $("#mxMatchH").textContent = `Matching your ${it.model} to a direct buyer`; $("#mxMatchH").focus({ preventScroll: true });
+  const amount = $("#mxAmt"); let amtNow = 0, amtRun = 0;
+  $("#mxScan").classList.remove("done"); $("#mxMatchH").textContent = `Searching for a buyer for your ${it.model}`; $("#mxMatchH").focus({ preventScroll: true });
+  $("#mxSay").textContent = "Loading today's prices..."; $("#mxAmtL").textContent = "Your price"; amount.textContent = "$ ···";
   $("#mxSeeBar").hidden = true; list.innerHTML = ""; $("#mxPct").textContent = "0%"; $("#mxBar i").style.width = "0"; $("#mxSecs").textContent = "";
-  $("#scrModel").textContent = it.model; $("#scrLabel").textContent = "Matching"; $("#scrAmt").classList.remove("range"); cancelAnimationFrame(countAnim); $("#scrAmt").textContent = "0%"; $("#scrSub").textContent = "Checking the buyer's list"; $("#scrChips").innerHTML = "";
+  $("#scrModel").textContent = it.model; $("#scrLabel").textContent = "Searching"; $("#scrAmt").classList.remove("range"); cancelAnimationFrame(countAnim); $("#scrAmt").textContent = "0%"; $("#scrSub").textContent = "Checking the buyer's list"; $("#scrChips").innerHTML = "";
   const start = performance.now(), ok = await loadPrices(); if (run !== matchRun) return;
   pricesFailed = !ok; held = 0; saveQuote();
   const then = () => { const f = matchThen; matchThen = null; if (!noMatchYet()) held = Date.now(); saveQuote(); f ? f() : stage(2); };
@@ -2155,27 +2193,33 @@ async function stageMatch() {
     $("#mxNo").hidden = false; $("#mxNo").textContent = `The buyer's new list doesn't take this ${out.model}. You haven't paid anything.`; return;
   }
   const checks = matchChecks(), step = again ? MATCH_AGAIN : MATCH_STEP, total = checks.length * step;
-  const line = (i, done) => { const [name, result, wait] = checks[i]; const li = list.children[i] || list.appendChild(document.createElement("li")); li.className = done ? wait ? "wait" : "done" : "now"; li.innerHTML = `<span>${esc(name)}</span>${done ? `<b>${esc(result)}</b>` : ""}`; };
-  const bar = (part, ms) => { const pct = Math.round(part * 100); $("#mxPct").textContent = $("#scrAmt").textContent = pct + "%"; $("#mxBar").setAttribute("aria-valuenow", pct); $("#mxBar i").style.width = pct + "%"; $("#mxSecs").textContent = ms == null ? "" : `${(ms / 1000).toFixed(1)} seconds`; };
-  if (reduce) { checks.forEach((_, i) => line(i, true)); bar(1); $("#mxSeeBar").hidden = false; $("#mxSee").onclick = then; return; } // no motion: all results at once, and the seller moves on
+  list.innerHTML = checks.map(c => `<li class="todo"><span>${esc(c[0])}</span></li>`).join("");
+  const money = (to, label) => { // counts to each real number as its check finishes
+    const from = amtNow, t0 = performance.now(), me = ++amtRun; amtNow = to; $("#mxAmtL").textContent = label; if (reduce) return amount.textContent = fmt(to);
+    const go = t => { if (me !== amtRun || run !== matchRun) return; const k = Math.min(1, Math.max(0, (t - t0) / 600)); amount.textContent = fmt(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go);
+  };
+  const finish = () => { const ok = !checks.at(-1)[2]; if (ok) $("#mxScan").classList.add("done"); $("#mxMatchH").textContent = ok ? "Buyer found" : "Search finished"; $("#mxSay").textContent = ok ? "Your phone is on their current list." : "We need an answer before we can match it."; if (!ok) { amtRun++; $("#mxAmtL").textContent = "Your price"; amount.textContent = "Not set yet"; } };
+  const line = (i, done) => { const [name, result, wait, say, amt, label] = checks[i]; const li = list.children[i]; if (!done) $("#mxSay").textContent = say; else if (amt != null) money(amt, label); li.className = done ? wait ? "wait" : "done" : "now"; li.innerHTML = `<span>${esc(name)}</span>${done ? `<b>${esc(result)}</b>` : ""}`; };
+  const bar = (part, ms) => { const pct = Math.round(part * 100); $("#mxPct").textContent = $("#scrAmt").textContent = pct + "%"; $("#mxBar").setAttribute("aria-valuenow", pct); $("#mxBar i").style.width = pct + "%"; $("#mxSecs").textContent = ms == null ? "" : `${(ms / 1000).toFixed(1)} seconds · `; };
+  if (reduce) { checks.forEach((_, i) => line(i, true)); bar(1); finish(); $("#mxSeeBar").hidden = false; $("#mxSee").onclick = then; return; } // no motion: all results at once, and the seller moves on
   const tick = () => {
     if (state.step !== 12 || mxStage !== 2) return clearInterval(matchTimer);
     const ms = performance.now() - start, at = Math.min(checks.length, Math.floor(ms / step));
-    while (shown < at) { if (shown >= 0) line(shown, true); shown++; if (shown < checks.length) line(shown, false); }
+    while (shown < at) { if (shown >= 0) line(shown, true); shown++; if (shown < checks.length) line(shown, false); else finish(); }
     bar(Math.min(1, ms / total), Math.min(ms, total));
-    if (ms > total + 900) { clearInterval(matchTimer); then(); } // a moment to read the last line
+    if (ms > total + 1200) { clearInterval(matchTimer); then(); } // a moment to read the last line
   };
   tick(); matchTimer = setInterval(tick, 100);
 }
 function stagePrice() {
   const box = bestBox(order); if (!box) return go(9);
   const w = priceWeek(), block = noMatchYet(), many = box.n > 1;
-  $("#mxTake").textContent = fmt(box.take); $("#mxShipAmt").textContent = fmt(box.ship); $("#mxFee2").textContent = money2(box.pay);
+  countUp($("#mxTake"), box.take); $("#mxShipAmt").textContent = fmt(box.ship); $("#mxFee2").textContent = money2(box.pay);
   $("#scrModel").textContent = many ? plural(box.n, "phone") : order[0].model; $("#scrLabel").textContent = "You take home"; $("#scrAmt").classList.remove("range"); countTo($("#scrAmt"), box.take); $("#scrSub").textContent = "After shipping and our 3%"; $("#scrChips").innerHTML = "";
   $("#mxTakeHint").textContent = `That's what you take home from the sale after shipping and our 3%, ${many ? `for ${box.n} phones going to one direct buyer in one box` : "from a direct buyer in our network"}.`;
   const lines = order.map((it, i) => [it.model + (it.storage !== "*" ? `, ${it.storage}` : ""), fmt(box.lines[i].gross)]);
   $("#mxFoundH").textContent = block ? "Your Max quote" : `We found a buyer for your ${many ? "phones" : "phone"}`;
-  $("#mxBuyer").hidden = $("#mxWorth").hidden = !!block; $("#mxBuyer").innerHTML = buyerCard(lines, false);
+  $("#mxBuyer").hidden = $("#mxWorth").hidden = !!block; $("#mxBuyer").innerHTML = buyerCard(lines, false); popIn($("#mxBuyer"), "in");
   $("#mxAccept").textContent = `Pay ${money2(box.pay)} to see your buyer`;
   $("#mxPhones").innerHTML = "";
   order.forEach((it, i) => {
@@ -2202,7 +2246,13 @@ const HIDDEN = [["Name", "Hidden until you unlock"], ["Location", "Hidden, Hidde
 const BUYER_FIELDS = [["Name", "[Buyer name]"], ["Location", "[City and state]"], ["Contact", "[Website and phone]"]]; // GoHighLevel fills these in the email
 function buyerCard(lines, open) {
   const row = (k, v, hid) => `<div><span>${k}</span><b${hid ? ' class="hid" aria-hidden="true"' : ""}>${esc(v)}</b></div>`;
-  return (open ? BUYER_FIELDS.map(([k, v]) => row(k, v)) : HIDDEN.map(([k, v]) => row(k, v, true))).join("") + lines.map(([m, p]) => row("Buying", m) + row("Their price", p)).join("") + row("Type", "Direct buyer. Buys in bulk.") + (open ? "" : `<button class="btn btn-primary" type="button" data-unlock>Pay ${money2(packageFee(order.length))} to see your buyer</button>`);
+  return (open ? BUYER_FIELDS.map(([k, v]) => row(k, v).replace("<b>", '<b class="shown">')) : HIDDEN.map(([k, v]) => row(k, v, true))).join("") + lines.map(([m, p]) => row("Buying", m) + row("Their price", p)).join("") + row("Type", "Direct buyer. Buys in bulk.") + (open ? "" : `<button class="btn btn-primary" type="button" data-unlock>Pay ${money2(packageFee(order.length))} to see your buyer</button>`);
+}
+const popIn = (el, how) => { el.classList.remove(how); void el.offsetWidth; el.classList.add(how); };
+function countUp(el, to, ms = 900) {
+  const me = el.run = (el.run || 0) + 1; if (reduce) return el.textContent = fmt(to);
+  const t0 = performance.now(), go = t => { if (el.run !== me) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(go); };
+  requestAnimationFrame(go);
 }
 const HOW_MAX = `<p><b>Step 1: We find your buyer ($4.99).</b> We search our network of direct buyers for one who's buying your phone at the best price in our network. The $4.99 pays for that information, and we guarantee it's accurate when you lock it in and ready to use.</p><p><b>Step 2: We broker the deal (3%).</b> Want to go ahead? We handle it with the buyer: you get your VIP code and our signed invoice, you ship the phone, and the buyer checks it and pays. We keep 3% and send you the rest.</p>`;
 /* Fact sheet: every answer the seller gave about each phone. They confirm it before they sign, and get a copy by email.
@@ -2318,6 +2368,7 @@ function stageBuyer() {
   $("#mxBuyerH").textContent = PREVIEW ? "Your buyer" : "Your buyer is in your email";
   $("#mxBuyerOpen").hidden = false;
   $("#mxBuyerOpen").innerHTML = (PREVIEW ? buyerCard(order.map((it, i) => [it.model + (it.storage !== "*" ? `, ${it.storage}` : ""), fmt(box.lines[i].gross)]), true) : "<div><span>Name</span><b>Sent to your email with their location and contact</b></div>") + `<ul class="max-list">${buyerFacts().map(t => `<li>${t}</li>`).join("")}</ul>`;
+  popIn($("#mxBuyerOpen"), "flip");
   $("#mxGoMath").innerHTML = row(order.length > 1 ? "Buyer's listed price for all phones" : "Buyer's listed price", fmt(box.gross)) + row("Our 3% for brokering the deal", "-" + fmt(box.fee)) + row("Shipping, about", "-" + fmt(box.ship)) + (box.credit ? row("Shipping credit from the buyer", "+" + fmt(box.credit)) : "") + row("You take home, about", fmt(box.take), "total") + (paid.take && paid.take !== box.take ? row("When you paid, it was", fmt(paid.take)) : "");
 }
 /* ---- The deal kit: built from each phone's own answers ---- */
