@@ -569,6 +569,7 @@ form.lock .mf.is-invalid input, form.lock .mf.is-invalid select { border-color: 
 .pick.max { border-color: var(--primary); background: var(--primary); color: #efe9ff; }
 .pick.max b { color: #fff; }
 .pick.max em { background: #fff; color: var(--primary); }
+.join ol { margin: 8px 0; padding-left: 20px; } .join li { margin: 4px 0; } .join p { margin: 0; } .pick .pick-mem { font-weight: 700; margin-top: 6px; }
 .pick-t { width: 100%; margin: 10px 0 14px; border-collapse: collapse; font-size: 13.5px; line-height: 1.4; }
 .pick-t th, .pick-t td { padding: 8px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
 .pick-t thead th, .pick-t thead td { border-top: 0; }
@@ -1056,18 +1057,22 @@ input:-webkit-autofill { animation-name: onautofillstart; }
               <h3>Do you want a Max quote or a cash offer today?</h3>
               <p class="hint" id="pickHint"></p>
               <div class="picks">
-                <button class="pick max" id="pickMax" type="button"><em>Pays more</em><b>Max quote</b><span>We shop your phone with our direct buyer network. You ship it from anywhere in the US and get paid in a few days.</span></button>
+                <button class="pick max" id="pickMax" type="button"><em>Pays more</em><b>Max quote</b><span>We shop your phone with our direct buyer network. You ship it from anywhere in the US and get paid in a few days.</span><span data-in="free" class="pick-mem">Members only. Join for $0 right now.</span></button>
                 <button class="pick" id="pickCash" type="button"><em>Fastest</em><b>Cash offer today</b><span>Baton Rouge area only. Meet up near you and get paid the same day.</span></button>
               </div>
               <details class="news" id="pickWhy"><summary>What's the difference?</summary>
                 <p id="pickGap"></p>
+                <div class="mx-note join" data-in="free"><b>Max is only for members. Joining is $0 right now.</b><br>How to become a member:
+                  <ol><li>Get your Max quote. Anyone can see it for free.</li><li>Like the price? Sign up with your email and a password. That makes you a member.</li><li>Your deal is locked in, and you can log in to see where it stands.</li></ol>
+                  <p class="mem-offer"></p></div>
                 <table class="pick-t"><thead><tr><td></td><th scope="col">Max quote</th><th scope="col">Cash today</th></tr></thead><tbody>
+                  <tr data-in="free"><th scope="row">Who can use it</th><td><b>Members only</b></td><td>Anyone near Baton Rouge</td></tr>
                   <tr><th scope="row">Who buys it</th><td>A direct buyer. We're the broker.</td><td>We do</td></tr>
                   <tr><th scope="row">Where</th><td>Anywhere in the US. You ship it.</td><td>Baton Rouge area. We meet you.</td></tr>
                   <tr><th scope="row">Paid</th><td>In a few days, after the buyer inspects it and pays</td><td>Same day</td></tr>
                   <tr><th scope="row">Details</th><td>Exact, including IMEI</td><td>Just the basics</td></tr>
                   <tr data-in="paid"><th scope="row">Membership</th><td><span class="mem-price"></span>, one time<span class="mem-sale"> (holiday price)</span></td><td>Not needed</td></tr>
-                  <tr data-in="free"><th scope="row">Membership</th><td class="mem-waived"></td><td>Not needed</td></tr>
+                  <tr data-in="free"><th scope="row">Membership</th><td><b>$0 right now</b><br><span class="mem-waived"></span></td><td>Not needed</td></tr>
                   <tr data-in="paid"><th scope="row">If you go ahead</th><td>We keep a 3% success fee</td><td>No fee</td></tr>
                   <tr data-in="free"><th scope="row">When it sells</th><td>We keep a 4% success fee</td><td>No fee</td></tr>
                   <tr><th scope="row">Shipping</th><td>You pay it. The cost depends on how you ship.</td><td>None</td></tr></tbody></table>
@@ -2940,6 +2945,7 @@ if (MAX_ON) {
   $("#v-faq .faq").insertAdjacentHTML("afterbegin", `
     <details><summary>Why do you offer both Max and cash?</summary><p>We're in the phone business, and our goal is to get you the best price available. Some people want cash today. Others would rather wait a few days and get more. With cash, we buy your phone, take on the risk and resell it, so we pay less. With Max, you ship it to a direct buyer <span data-in="paid">and we just earn 3% of the sale, so</span><span data-in="free">and we just earn 4% once it sells, so</span> more of the money goes to you.</p></details>
     <details><summary>What is the Max offer?</summary><p>It's a brokered sale to a buyer in our direct buyer network. Our buyers buy phones in bulk. We bring sellers together, match your exact phone with a buyer, show you the price and handle the payment. You ship the phone. We're your broker, not the buyer. We don't claim to compare every buyer in the country.</p></details>
+    <details data-in="free"><summary>How do I become a member?</summary><p>Max is only for members, and joining is $0 right now. Get your Max quote first, which is free to see. If you like the price, sign up with your email and a password, and you're a member. <span class="mem-offer"></span></p></details>
     <details><summary>What do I pay?</summary><p data-in="paid"><span class="mem-offer"></span> If you then go ahead with a sale, we keep a 3% success fee from it. Shipping is not included. You choose standard or overnight and pay for it. You see all of it before you pay anything.</p><p data-in="free"><span class="mem-offer"></span> When the buyer pays for your phone, we keep a 4% success fee and send you the rest. If it doesn't sell, you don't owe us a fee. Shipping is not included. You choose standard or overnight and pay for it, and you pay return shipping if a phone comes back.</p></details>
     <details><summary>Are the buyers real?</summary><p>Yes. We promise in the agreement that your buyer is a real business that buys phones, and that the price comes from its current price list.</p></details>
     <details><summary>Will you tell me who the buyer is?</summary><p>No. We handle the buyer for you, so we don't share their name. They buy through us, and we set up the whole sale.</p></details>
