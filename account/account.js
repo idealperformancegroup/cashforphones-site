@@ -1,0 +1,111 @@
+/* Seller accounts. Loaded by index.html (the "Become a member" step at lock-in) and by account/index.html (log in and deal status).
+   The key below is Supabase's public key. It gives access to nothing by itself: the database only shows a seller their own deals. */
+(() => {
+  const API = "https://ujbxgeppdjugzaetjnoj.supabase.co", KEY = "sb_publishable_2_1Vimy-g_EsCP5dpajzbA_fqR8uI_7", STORE = "cfpAccount";
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  let mem = null; // used when the browser blocks storage
+  const read = () => { try { return JSON.parse(localStorage.getItem(STORE)) || mem; } catch (e) { return mem; } };
+  const save = s => { mem = s; try { s ? localStorage.setItem(STORE, JSON.stringify(s)) : localStorage.removeItem(STORE); } catch (e) { /* kept in memory for this visit */ } };
+  const fail = (code, status) => Object.assign(new Error(code), { code, status });
+
+  async function call(path, { method = "POST", body, token } = {}) {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 15000);
+    try {
+      const headers = { apikey: KEY, "content-type": "application/json" };
+      if (token) headers.authorization = `Bearer ${token}`;
+      const r = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: stop.signal });
+      const text = await r.text(); let data = null; try { data = text ? JSON.parse(text) : null; } catch (e) { /* not JSON */ }
+      if (!r.ok) throw fail((data && (data.error_code || data.result || data.code)) || "failed", r.status);
+      return data;
+    } catch (e) { throw e.code && e.status ? e : fail("offline", 0); } finally { clearTimeout(t); }
+  }
+  const keep = d => { const s = { token: d.access_token, refresh: d.refresh_token, until: Date.now() + (d.expires_in - 60) * 1000, email: (d.user && d.user.email) || "" }; save(s); return s; };
+  let renewing = null;
+  async function token() {
+    const s = read(); if (!s) throw fail("log_in", 401);
+    if (Date.now() < s.until) return s.token;
+    renewing = renewing || call("/auth/v1/token?grant_type=refresh_token", { body: { refresh_token: s.refresh } }).then(keep)
+      .catch(e => { if (e.status >= 400 && e.status < 500 && e.status !== 429) { save(null); throw fail("log_in", 401); } throw e; }).finally(() => { renewing = null; });
+    return (await renewing).token;
+  }
+  const authed = async (path, opt = {}) => {
+    try { return await call(path, { ...opt, token: await token() }); }
+    catch (e) { if (e.status === 401) { save(null); throw fail("log_in", 401); } throw e; }
+  };
+  const rpc = (name, body = {}) => authed(`/rest/v1/rpc/${name}`, { body });
+
+  const logIn = async (email, password) => keep(await call("/auth/v1/token?grant_type=password", { body: { email: email.trim().toLowerCase(), password } }));
+  const signUp = async who => { await call("/functions/v1/cfp-account", { body: { action: "signup", ...who } }); return logIn(who.email, who.password); };
+  async function logOut() { const s = read(); save(null); if (s) await call("/auth/v1/logout?scope=local", { token: s.token }).catch(() => {}); }
+  async function resetPassword(hash, password) {
+    const s = keep(await call("/auth/v1/verify", { body: { type: "recovery", token_hash: hash } }));
+    await call("/auth/v1/user", { method: "PUT", body: { password }, token: s.token });
+  }
+  const say = e => ({
+    invalid_credentials: "That password doesn't match this email. Try again, or text us at 225-503-2623 for a new password link.",
+    exists: "You're already a member with this email. Enter its password to log in.",
+    bad_password: "Use a password with 8 to 72 characters that isn't easy to guess.", weak_password: "Use a password with 8 to 72 characters that isn't easy to guess.",
+    same_password: "Pick a password that's different from your old one.",
+    bad_details: "Check your name, email and mobile number, then try again.",
+    slow_down: "Too many tries from here. Wait an hour, or text us at 225-503-2623.", over_request_rate_limit: "Too many tries. Wait a few minutes, then try again.",
+    otp_expired: "This link has expired or was already used. Text us at 225-503-2623 for a new one.",
+    log_in: "Please log in again."
+  })[e.code] || "We couldn't reach your account. Check your connection and try again, or text us at 225-503-2623.";
+
+  /* Draws the account step inside box. onDone runs only once the deal is saved under the seller's account.
+     deal: { name, email, phone, ref, plan: "paid" | "free", phones: [{ device, details }], net, offer, preview, onDone }
+     offer: one line about what joining costs right now. index.html owns it, so prices live in one place */
+  function mount(box, deal) {
+    let mode = "new", busy = false;
+    const lockIn = () => rpc("cfp_lock_in", { p_ref: deal.ref, p_plan: deal.plan, p_phones: deal.phones, p_gets: deal.net });
+    const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+    const s = deal.preview ? null : read(), same = s && s.email === String(deal.email).trim().toLowerCase();
+    const run = async (btn, note, work) => {
+      if (busy) return; busy = true; const label = btn.textContent; btn.disabled = true; btn.textContent = "One moment..."; note.hidden = true;
+      try { await work(); busy = false; deal.onDone(); }
+      catch (e) {
+        busy = false;
+        if (e.code === "exists") { mode = "have"; return draw(say(e)); }
+        if (e.code === "log_in") { mode = "have"; return draw(say(e)); }
+        note.textContent = say(e); note.hidden = false;
+      }
+      finally { btn.disabled = false; btn.textContent = label; }
+    };
+    function draw(message) {
+      const form = el("form", { className: "lock", noValidate: true }), note = el("p", { className: "mx-note full", hidden: !message, textContent: message || "" });
+      note.setAttribute("role", "alert");
+      const btn = el("button", { className: "btn btn-primary lock-btn", type: "submit" }), bar = el("div", { className: "submit-bar full" }, btn);
+      if (mode === "in") {
+        btn.textContent = "Lock in this deal";
+        form.append(el("p", { className: "hint full", textContent: `You're logged in as ${deal.email}.` }), note, bar);
+        form.onsubmit = e => { e.preventDefault(); run(btn, note, lockIn); };
+        return box.replaceChildren(form);
+      }
+      const fresh = mode === "new", input = el("input", { type: "password", required: true, placeholder: " ", autocomplete: fresh ? "new-password" : "current-password", maxLength: 72 });
+      const user = el("input", { type: "email", autocomplete: "username", value: deal.email, readOnly: true, hidden: true }); // lets the phone save the login
+      const fld = el("label", { className: "fld full" }, input, el("span", { textContent: fresh ? "Make a password (8 or more characters)" : "Your password" }), el("small", { className: "fld-err", textContent: fresh ? "Use at least 8 characters." : "Enter your password." }));
+      input.oninput = () => { fld.classList.toggle("is-filled", !!input.value); fld.classList.remove("is-invalid"); };
+      btn.textContent = fresh ? "Become a member and continue" : "Log in and continue";
+      const swap = el("button", { type: "button", className: "btn btn-ghost", textContent: fresh ? "I'm already a member" : "I'm new here" });
+      swap.onclick = () => { mode = fresh ? "have" : "new"; draw(); };
+      bar.append(swap, el("p", { className: "fineprint", textContent: fresh ? "We save your name, email, mobile number and this deal, so you can log in and check its status." : "Forgot your password? Text us at 225-503-2623." }));
+      form.append(el("p", { className: "hint full", textContent: `Members can log in anytime to see where their deal stands. Your login is ${deal.email}.` }), fresh && deal.offer ? el("p", { className: "mx-note full", textContent: deal.offer }) : "", note, user, fld, bar);
+      form.onsubmit = e => {
+        e.preventDefault(); const p = input.value;
+        if (fresh ? p.length < 8 : !p) { fld.classList.add("is-invalid"); return input.focus(); }
+        if (deal.preview) return deal.onDone(); // preview saves nothing
+        run(btn, note, async () => { await (fresh ? signUp({ name: deal.name, email: deal.email, phone: deal.phone, password: p }) : logIn(deal.email, p)); await lockIn(); });
+      };
+      box.replaceChildren(form);
+    }
+    if (same) mode = "in";
+    draw();
+  }
+
+  /* A step the seller finished on the site. Quietly does nothing when they aren't logged in, so it can never block the sale */
+  const mark = (ref, step, t = {}) => read() ? rpc("cfp_mark", { p_ref: ref, p_step: step, p_carrier: t.carrier || null, p_tracking: t.tracking || null }).catch(() => {}) : Promise.resolve();
+
+  window.CFPAccount = { mount, mark, logIn, logOut, resetPassword, say, EMAIL, loggedIn: () => !!read(), email: () => (read() || {}).email || "",
+    deals: () => authed("/rest/v1/cfp_deals?select=ref,plan,phones,seller_gets,carrier,tracking,message,created_at,locked_at,signed_at,shipped_at,received_at,approved_at,paid_out_at,canceled_at&order=created_at.desc", { method: "GET" }),
+    owner: { is: () => rpc("cfp_is_owner"), list: () => rpc("cfp_owner_list"), step: (id, step, on) => rpc("cfp_owner_step", { p_id: id, p_step: step, p_on: on }), note: (id, message, gets) => rpc("cfp_owner_note", { p_id: id, p_message: message, p_gets: gets }), passwordLink: id => authed("/functions/v1/cfp-account", { body: { action: "password_link", user_id: id } }) } };
+})();
