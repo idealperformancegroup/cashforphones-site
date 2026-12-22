@@ -106,7 +106,11 @@
   /* A step the seller finished on the site. Quietly does nothing when they aren't logged in, so it can never block the sale */
   const mark = (ref, step, t = {}) => read() ? rpc("cfp_mark", { p_ref: ref, p_step: step, p_carrier: t.carrier || null, p_tracking: t.tracking || null }).catch(() => {}) : Promise.resolve();
 
-  window.CFPAccount = { mount, mark, logIn, logOut, resetPassword, say, EMAIL, loggedIn: () => !!read(), email: () => (read() || {}).email || "",
+  // Where to ship, only once this member's deal is locked and signed. Empty until the owner fills it in
+  const shipTo = ref => rpc("cfp_ship_to", { p_ref: ref });
+  const track = (ref, carrier, number) => rpc("cfp_mark", { p_ref: ref, p_step: "shipped", p_carrier: carrier, p_tracking: number });
+
+  window.CFPAccount = { mount, mark, shipTo, track, logIn, logOut, resetPassword, say, EMAIL, loggedIn: () => !!read(), email: () => (read() || {}).email || "",
     deals: () => authed("/rest/v1/cfp_deals?select=ref,plan,phones,seller_gets,carrier,tracking,message,created_at,locked_at,signed_at,shipped_at,received_at,approved_at,paid_out_at,canceled_at&order=created_at.desc", { method: "GET" }),
-    owner: { is: () => rpc("cfp_is_owner"), list: () => rpc("cfp_owner_list"), step: (id, step, on) => rpc("cfp_owner_step", { p_id: id, p_step: step, p_on: on }), member: (user, on) => rpc("cfp_owner_member", { p_user: user, p_on: on }), note: (id, message, gets) => rpc("cfp_owner_note", { p_id: id, p_message: message, p_gets: gets }), passwordLink: id => authed("/functions/v1/cfp-account", { body: { action: "password_link", user_id: id } }) } };
+    owner: { leads: () => rpc("cfp_owner_leads"), posts: key => rpc("cfp_owner_posts", { p_key: key }), settings: () => rpc("cfp_owner_settings"), saveSettings: (shipTo, waived) => rpc("cfp_owner_save_settings", { p_ship_to: shipTo, p_fee_waived: waived }), is: () => rpc("cfp_is_owner"), list: () => rpc("cfp_owner_list"), step: (id, step, on) => rpc("cfp_owner_step", { p_id: id, p_step: step, p_on: on }), member: (user, on) => rpc("cfp_owner_member", { p_user: user, p_on: on }), note: (id, message, gets) => rpc("cfp_owner_note", { p_id: id, p_message: message, p_gets: gets }), passwordLink: id => authed("/functions/v1/cfp-account", { body: { action: "password_link", user_id: id } }) } };
 })();
