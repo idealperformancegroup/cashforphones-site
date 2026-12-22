@@ -524,6 +524,8 @@ form.lock .max-own input { width: 20px; padding: 0; height: 20px; flex: none; ma
 .biz-card { width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed var(--line); background: none; text-align: left; font: inherit; font-size: 14px; line-height: 1.45; color: var(--muted); cursor: pointer; }
 .biz-card[hidden] { display: none; }
 .biz-card b { display: block; color: var(--ink); }
+.biz-card .go { display: block; margin-top: 6px; font-weight: 700; color: var(--primary); }
+.draft { display: inline-block; margin-bottom: 6px; padding: 3px 9px; border-radius: 999px; background: #ffe9b8; color: #5c3d00; font: 700 12px/1.3 Figtree, sans-serif; }
 .biz-card:hover { border-color: var(--primary); }
 .max-list { margin: 0 0 14px; padding-left: 20px; font-size: 14px; line-height: 1.5; }
 .max-list li + li { margin-top: 4px; }
@@ -887,7 +889,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
               <div class="submit-bar"><p class="policy-note"><b>We do not buy blacklisted, lost, or stolen phones.</b> The phone must belong to you and pass a clean IMEI check. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p>
               <button class="btn btn-primary lock-btn" id="toLock" type="button">Lock in my price</button>
               <p class="fineprint">Takes 20 seconds · No obligation</p></div>
-              <button class="biz-card" data-biz id="bizOffer" hidden type="button"><b>Want to buy phones yourself?</b>We can set you up as a phone buyer, with a website and buyer connections. Ask about it.</button>
+              <button class="biz-card" data-biz id="bizOffer" hidden type="button"><em class="draft">Draft, not live</em><b>Want to buy phones yourself?</b>We'll set you up as a phone buyer in your city: your own quote website, introductions to phone buyers, a lead inbox and your first ad. One buyer per area.<span class="go">See if my area is open</span></button>
             </div>
             <div class="step details" data-step="12">
               <div id="maxView">
@@ -922,7 +924,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                   <p class="fineprint">One-time charge. <a class="privacy-link" href="#privacy" id="privacyFromMax">Privacy Policy</a></p></div>
                 </form>
                 <div style="margin-top:12px"><button class="btn btn-ghost" id="maxToCash" type="button">Take cash now instead</button></div>
-                <button class="biz-card" data-biz type="button"><b>Want to buy phones yourself?</b>We can set you up as a phone buyer, with a website and buyer connections. Ask about it.</button>
+                <button class="biz-card" data-biz type="button"><em class="draft">Draft, not live</em><b>Want to buy phones yourself?</b>We'll set you up as a phone buyer in your city: your own quote website, introductions to phone buyers, a lead inbox and your first ad. One buyer per area.<span class="go">See if my area is open</span></button>
               </div>
               <div class="done-card" id="maxDone" hidden>
                 <h3>Preview: this is where the seller pays $4.99.</h3>
@@ -932,17 +934,17 @@ input:-webkit-autofill { animation-name: onautofillstart; }
             </div>
             <div class="step details" data-step="13">
               <div id="bizView">
-                <div class="lock-head"><div><h3>Become a phone buyer</h3><p class="hint">Run your own phone-buying business. We set up the website, the buyer connections and the rest.</p></div></div>
+                <div class="lock-head"><div><em class="draft">Draft, not live</em><h3>Become a phone buyer</h3><p class="hint">Tell us your city and we'll check if your area is open.</p></div></div>
                 <form class="lock" id="bizForm" novalidate>
                   <label class="fld" id="fld-bname"><input id="b-name" name="name" required autocomplete="name" placeholder=" "><span>Your name</span><small class="fld-err">Enter your name.</small></label>
                   <label class="fld" id="fld-bemail"><input id="b-email" name="email" required type="email" inputmode="email" autocomplete="email" placeholder=" "><span>Email</span><small class="fld-err">Enter a valid email address.</small></label>
                   <label class="fld" id="fld-bphone"><input id="b-phone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Mobile number</span><small class="fld-err">Enter a 10-digit mobile number.</small></label>
                   <label class="fld" id="fld-bcity"><input id="b-city" name="city" required autocomplete="address-level2" placeholder=" "><span>City and state</span><small class="fld-err">Enter your city and state.</small></label>
-                  <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Send me the details</button>
-                  <p class="fineprint">No charge to ask. We'll contact you with what's included and the price.</p></div>
+                  <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">See if my area is open</button>
+                  <p class="fineprint">No charge to ask. We'll contact you about your area.</p></div>
                 </form>
               </div>
-              <div class="done-card" id="bizDone" hidden><h3 id="bizDoneTitle">Thanks. We'll be in touch.</h3><p class="fineprint" id="bizDoneNote">We'll send what's included and the price.</p></div>
+              <div class="done-card" id="bizDone" hidden><h3 id="bizDoneTitle">Thanks. We'll be in touch.</h3><p class="fineprint" id="bizDoneNote">We'll contact you about your area.</p></div>
             </div>
             <div class="step details" data-step="10">
               <div id="offerView">
@@ -1200,6 +1202,10 @@ const MARGIN = { pct: 0.3, min: 50, max: Infinity }; // opening offer: 30% under
    Open the page with ?preview=max to see it before then; preview mode sends no leads and no pixel events. */
 const MAX = { unlock: 4.99, fee: 0.03, ship: 20, minExtra: 20, payUrl: "", webhook: "" }; // ship: typical cost to mail one phone; minExtra: Max only shows when it leaves the seller at least this much more than cash after the unlock fee and shipping
 const PREVIEW = new URLSearchParams(globalThis.location?.search).get("preview") === "max";
+/* "Become a phone buyer" has its own switch, separate from Max. Keep it off until the legal steps for selling a business setup are done
+   (Louisiana appears to want a bond filed before it is advertised, and an interest form may count). Preview shows it marked as a draft. */
+const BIZ_LIVE = false;
+const BIZ_ON = BIZ_LIVE || PREVIEW;
 const MAX_ON = PREVIEW || !!(MAX.payUrl && MAX.webhook);
 const WALKAWAY_MARGIN = { pct: 0.2, min: 50, max: Infinity }; // the most the chat bot may go up to when haggling: 20% under, $50 floor
 const LOCKED_FALLBACK = 0.8; // no carrier-locked prices on the sheets (iPads): unlocked price x this
@@ -1593,7 +1599,7 @@ function go(n) {
   if (n === 9) showOffer();
   if (n === 10) showDetails();
   if (n === 12) showMax();
-  if (n === 13) { $("#bizView").hidden = false; $("#bizDone").hidden = true; }
+  if (n === 13 && BIZ_ON) { $("#bizView").hidden = false; $("#bizDone").hidden = true; }
 }
 
 /* The big device's screen: the offer counts to each new number as answers come in */
@@ -1635,7 +1641,7 @@ function showOffer() {
   $("#maxCard").hidden = !mx; $("#offerStep").classList.toggle("has-max", !!mx);
   $("#offerEyebrow").textContent = mx ? "Cash now, Baton Rouge only" : "Your offer";
   $("#toLock").textContent = mx ? (mx.cash ? `Take ${fmt(mx.cash)} cash now` : "Ask for a cash offer") : "Lock in my price";
-  $("#bizOffer").hidden = !mx;
+  if (BIZ_ON) $("#bizOffer").hidden = !mx;
   $("#cashGap").hidden = !(mx && mx.cash);
   if (mx) {
     $("#maxAmt").textContent = fmt(mx.net); $("#maxSummary").textContent = [state.model, ...answerLabels()].join(" · ");
@@ -1737,6 +1743,8 @@ $("#pausedBack").addEventListener("click", hidePaused);
 $("#toLock").addEventListener("click", () => go(10));
 $("#toMax").addEventListener("click", () => go(12));
 $("#maxToCash").addEventListener("click", () => go(10));
+if (BIZ_LIVE) document.querySelectorAll(".draft").forEach(x => x.remove());
+if (BIZ_ON) {
 document.querySelectorAll("[data-biz]").forEach(b => b.addEventListener("click", () => { go(13); track("biz-open", null); }));
 ["#b-name", "#b-email", "#b-phone", "#b-city"].forEach(sel => $(sel).addEventListener("input", e => { syncFilled(e.target); setInvalid(e.target.closest(".fld"), false); }));
 $("#bizForm").addEventListener("submit", e => {
@@ -1745,10 +1753,11 @@ $("#bizForm").addEventListener("submit", e => {
   const bad = [[name, !name.value.trim()], [email, !/^\S+@\S+\.\S+$/.test(email.value.trim())], [ph, ph.value.replace(/\D/g, "").length < 10], [city, !city.value.trim()]];
   bad.forEach(([el, b]) => setInvalid(el.closest(".fld"), b));
   const first = bad.find(x => x[1]); if (first) { first[0].focus(); return; }
-  if (PREVIEW) { $("#bizDoneTitle").textContent = "Preview: their interest gets saved here."; $("#bizDoneNote").textContent = "Nothing was sent. The package details and price come next."; }
+  if (PREVIEW) { $("#bizDoneTitle").textContent = "Preview: their interest gets saved here."; $("#bizDoneNote").textContent = "Nothing was sent. This offer stays off the live site until it's approved."; }
   else { sendMax({ name: name.value.trim(), email: email.value.trim(), phone: ph.value.trim(), city: city.value.trim(), tags: "funnel:cashforphones,interest:become-a-buyer", page: location.origin + location.pathname }); track("biz-interest", "Lead"); }
   $("#bizView").hidden = true; $("#bizDone").hidden = false;
 });
+} else document.querySelectorAll('[data-biz], [data-step="13"]').forEach(x => x.remove());
 function sendMax(data) {
   const body = new URLSearchParams(data);
   if (!(navigator.sendBeacon && navigator.sendBeacon(MAX.webhook, body))) fetch(MAX.webhook, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => {});
@@ -1920,7 +1929,7 @@ if (MAX_ON) {
     <article class="pcard"><h3>Cash now: Baton Rouge</h3><p>Meet us at a safe public spot within about 15 miles of the city. We check the phone, reset it with you there and pay you before you leave.</p></article>`;
   $("#v-faq .faq").insertAdjacentHTML("afterbegin", `
     <details><summary>What is the Max offer?</summary><p>It's the best price we find for your exact phone across the buyers we work with. We compare their price lists, so it isn't every buyer in the country. You pay $4.99 to unlock your Max details, then ship the phone c/o Cash for Phones Louisiana with our order number.</p></details>
-    <details><summary>Can I use the address without your order number?</summary><p>No. Phones go in under our buyer account, so a phone without our order number may not be accepted. We handle every Max sale. If you want to buy and sell phones yourself, ask us about becoming a phone buyer.</p></details>
+    <details><summary>Can I use the address without your order number?</summary><p>No. Phones go in under our buyer account, so a phone without our order number may not be accepted. We handle every Max sale.</p></details>
     <details><summary>Is the Max price guaranteed?</summary><p>No. The buyer sets the final price when the phone arrives and is inspected. If the condition matches and the price list hasn't changed, it should match your quote. We confirm the current price before you ship.</p></details>
     <details><summary>When do I get the $4.99 back?</summary><p>If we can't match your phone with a buyer, we refund it. It isn't refunded if you change your mind after we send the details.</p></details>`);
   document.querySelectorAll("#v-faq summary").forEach(s => { if (s.textContent === "Can I mail my phone in?") s.nextElementSibling.textContent = "Yes, from anywhere in the US with the Max offer. If Max isn't available for your phone, choose Mail in when you lock in your price."; });

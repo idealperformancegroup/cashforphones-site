@@ -28,7 +28,7 @@ After the quote, sellers can see two prices: Cash now (the offer above) and Max 
 - Max is not offered on financed, account-locked or unverified-storage phones. It shows only when the seller ends up at least `MAX.minExtra` ahead of cash after the $4.99 and typical shipping (`MAX.ship`).
 
 - We handle every Max sale. The phone ships c/o Cash for Phones Louisiana with our order number (`ref`), the buyer pays us and we pay the seller less 3%. There is no sell-direct option.
-- "Become a phone buyer" is an interest form. It posts to `MAX.webhook` with the tag `interest:become-a-buyer`.
+- "Become a phone buyer" has its own switch, `BIZ_LIVE`, and is off even when Max is on. Leave it off until the legal steps are done. It is an interest form. It posts to `MAX.webhook` with the tag `interest:become-a-buyer`.
 
 - `TEXT_TO` is the number that leads text. `LEAD_WEBHOOK` can be set to a GoHighLevel inbound webhook URL. `META_PIXEL_ID` is the Meta Pixel on `index.html` and `book/index.html`.
 - `CNAME` sets the custom domain.
