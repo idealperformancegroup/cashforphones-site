@@ -521,8 +521,10 @@ body { overflow: hidden; }
 .max-math .total { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 7px; color: var(--ink); font-weight: 800; }
 form.lock .max-own { display: flex; flex-direction: row; font-weight: 500; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; }
 form.lock .max-own input { width: 20px; padding: 0; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--primary); }
-.max-self summary { cursor: pointer; font-size: 14px; color: var(--muted); text-decoration: underline; }
-.max-self .max-own { margin-top: 10px; }
+.biz-card { width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1.5px dashed var(--line); background: none; text-align: left; font: inherit; font-size: 14px; line-height: 1.45; color: var(--muted); cursor: pointer; }
+.biz-card[hidden] { display: none; }
+.biz-card b { display: block; color: var(--ink); }
+.biz-card:hover { border-color: var(--primary); }
 .max-list { margin: 0 0 14px; padding-left: 20px; font-size: 14px; line-height: 1.5; }
 .max-list li + li { margin-top: 4px; }
 .max-sample { text-align: left; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 14px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
@@ -885,6 +887,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
               <div class="submit-bar"><p class="policy-note"><b>We do not buy blacklisted, lost, or stolen phones.</b> The phone must belong to you and pass a clean IMEI check. We verify every IMEI before meetup, and we ask for a valid photo ID when we meet.</p>
               <button class="btn btn-primary lock-btn" id="toLock" type="button">Lock in my price</button>
               <p class="fineprint">Takes 20 seconds · No obligation</p></div>
+              <button class="biz-card" data-biz id="bizOffer" hidden type="button"><b>Want to buy phones yourself?</b>We can set you up as a phone buyer, with a website and buyer connections. Ask about it.</button>
             </div>
             <div class="step details" data-step="12">
               <div id="maxView">
@@ -896,12 +899,12 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                   <div><dt>Cash now would pay</dt><dd id="mCash"></dd></div>
                   <div><dt>Extra with Max, after $4.99 and about <span id="mShip"></span> shipping</dt><dd id="mExtra"></dd></div>
                 </dl>
-                <ol class="max-steps" id="maxSteps"><li><b>Unlock</b>Address and order number by email</li><li><b>Ship</b>From anywhere in the US</li><li><b>Inspect</b>The buyer checks the phone</li><li><b>Get paid</b><span id="mPaid"></span></li></ol>
+                <ol class="max-steps" id="maxSteps"><li><b>Unlock</b>We email the address and order number</li><li><b>Ship</b>From anywhere in the US</li><li><b>Inspect</b>The buyer checks the phone</li><li><b>Get paid</b>The buyer pays us, we pay you</li></ol>
                 <p class="fld-l">What $4.99 gets you</p>
                 <ul class="max-list">
-                  <li>Your Max details for this exact phone by email: the address to ship to, your order number, packing steps and how you get paid.</li>
+                  <li>Your Max details for this exact phone, emailed within 1 business day: the address to ship to, your order number, packing steps and how you get paid.</li>
                   <li>We run the sale. Your phone ships c/o Cash for Phones Louisiana under our buyer account, so it needs our order number to be accepted.</li>
-                  <li>It doesn't give you your own account with the buyer. You'd have to set that up with them yourself, and they decide who they work with.</li>
+                  <li>The address only works with our order number. The $4.99 doesn't include your own account with the buyer.</li>
                 </ul>
                 <p class="fld-l">Before you pay</p>
                 <ul class="max-list">
@@ -915,18 +918,31 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                   <label class="fld full" id="fld-mphone"><input id="m-phone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Mobile number</span><small class="fld-err">Enter a 10-digit mobile number.</small></label>
                   <label class="max-own full"><input type="checkbox" id="m-own"><span>This phone is mine, it's paid off, and it isn't lost, stolen or blacklisted. I'll send the IMEI and a photo ID before it ships.</span></label>
                   <small class="fld-err full" id="err-own">Please confirm this before you continue.</small>
-                  <details class="max-self full"><summary>Rather deal with the buyer yourself?</summary>
-                    <label class="max-own"><input type="checkbox" id="m-self"><span>I'll set up my own account with the buyer and handle shipping, payment and returns with them. No 3% fee. Our order number won't cover this sale, and the buyer may say no.</span></label></details>
                   <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Unlock my Max offer for $4.99</button>
                   <p class="fineprint">One-time charge. <a class="privacy-link" href="#privacy" id="privacyFromMax">Privacy Policy</a></p></div>
                 </form>
                 <div style="margin-top:12px"><button class="btn btn-ghost" id="maxToCash" type="button">Take cash now instead</button></div>
+                <button class="biz-card" data-biz type="button"><b>Want to buy phones yourself?</b>We can set you up as a phone buyer, with a website and buyer connections. Ask about it.</button>
               </div>
               <div class="done-card" id="maxDone" hidden>
                 <h3>Preview: this is where the seller pays $4.99.</h3>
                 <p class="fineprint">Payment isn't connected yet and nothing was sent. After payment, this email goes out:</p>
                 <div class="max-sample" id="maxSample"></div>
               </div>
+            </div>
+            <div class="step details" data-step="13">
+              <div id="bizView">
+                <div class="lock-head"><div><h3>Become a phone buyer</h3><p class="hint">Run your own phone-buying business. We set up the website, the buyer connections and the rest.</p></div></div>
+                <form class="lock" id="bizForm" novalidate>
+                  <label class="fld" id="fld-bname"><input id="b-name" name="name" required autocomplete="name" placeholder=" "><span>Your name</span><small class="fld-err">Enter your name.</small></label>
+                  <label class="fld" id="fld-bemail"><input id="b-email" name="email" required type="email" inputmode="email" autocomplete="email" placeholder=" "><span>Email</span><small class="fld-err">Enter a valid email address.</small></label>
+                  <label class="fld" id="fld-bphone"><input id="b-phone" name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><span>Mobile number</span><small class="fld-err">Enter a 10-digit mobile number.</small></label>
+                  <label class="fld" id="fld-bcity"><input id="b-city" name="city" required autocomplete="address-level2" placeholder=" "><span>City and state</span><small class="fld-err">Enter your city and state.</small></label>
+                  <div class="submit-bar full"><button class="btn btn-primary lock-btn" type="submit">Send me the details</button>
+                  <p class="fineprint">No charge to ask. We'll contact you with what's included and the price.</p></div>
+                </form>
+              </div>
+              <div class="done-card" id="bizDone" hidden><h3 id="bizDoneTitle">Thanks. We'll be in touch.</h3><p class="fineprint" id="bizDoneNote">We'll send what's included and the price.</p></div>
             </div>
             <div class="step details" data-step="10">
               <div id="offerView">
@@ -1269,7 +1285,7 @@ const ICONS = {
   lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   unlock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>'
 };
-const STEP_NAMES = { 1: "Series", 2: "Model", 3: "Storage", 4: "New or used", 5: "Condition", 6: "Damage", 11: "Parts and battery", 7: "Lock status", 8: "Blacklist", 9: "Your offer", 10: "Your details", 12: "Max offer" };
+const STEP_NAMES = { 1: "Series", 2: "Model", 3: "Storage", 4: "New or used", 5: "Condition", 6: "Damage", 11: "Parts and battery", 7: "Lock status", 8: "Blacklist", 9: "Your offer", 10: "Your details", 12: "Max offer", 13: "Become a phone buyer" };
 const ANSWERS = { usage: USAGE_OPTS, cond: COND_OPTS, damage: DAMAGE_OPTS, parts: PARTS_OPTS, lock: LOCK_OPTS, black: BLACK_OPTS };
 const BLANK = { family: null, model: null, storage: null, storageUnknown: false, usage: null, cond: null, damage: null, parts: null, lock: null, black: null };
 const state = { step: 0, brand: null, ...BLANK };
@@ -1552,13 +1568,13 @@ function go(n) {
   state.step = n;
   const pnl = $("#panel"); if (pnl) pnl.scrollTop = 0;
   document.querySelectorAll(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === n));
-  const fl = flow(), pos = n === 12 ? fl.length : fl.indexOf(n) + 1, bar = $("#bar");
+  const fl = flow(), pos = n > 11 ? fl.length : fl.indexOf(n) + 1, bar = $("#bar");
   bar.style.setProperty("--n", fl.length);
   if (bar.children.length !== fl.length) bar.innerHTML = "<i></i>".repeat(fl.length);
   bar.querySelectorAll("i").forEach((b, i) => b.classList.toggle("on", i < pos));
-  $("#stepLabel").textContent = `Step ${pos} of ${fl.length} · ${STEP_NAMES[n]}`;
+  $("#stepLabel").textContent = n === 13 ? STEP_NAMES[13] : `Step ${pos} of ${fl.length} · ${STEP_NAMES[n]}`;
   focusEl.classList.toggle("offer-on", n >= 9);
-  focusEl.classList.toggle("details-on", n === 10 || n === 12);
+  focusEl.classList.toggle("details-on", n === 10 || n > 11);
   $("#back").setAttribute("aria-label", n === 1 ? "Start over" : "Back");
   if (n === 1) renderSeries();
   if (n === 2) renderModels();
@@ -1577,6 +1593,7 @@ function go(n) {
   if (n === 9) showOffer();
   if (n === 10) showDetails();
   if (n === 12) showMax();
+  if (n === 13) { $("#bizView").hidden = false; $("#bizDone").hidden = true; }
 }
 
 /* The big device's screen: the offer counts to each new number as answers come in */
@@ -1618,6 +1635,7 @@ function showOffer() {
   $("#maxCard").hidden = !mx; $("#offerStep").classList.toggle("has-max", !!mx);
   $("#offerEyebrow").textContent = mx ? "Cash now, Baton Rouge only" : "Your offer";
   $("#toLock").textContent = mx ? (mx.cash ? `Take ${fmt(mx.cash)} cash now` : "Ask for a cash offer") : "Lock in my price";
+  $("#bizOffer").hidden = !mx;
   $("#cashGap").hidden = !(mx && mx.cash);
   if (mx) {
     $("#maxAmt").textContent = fmt(mx.net); $("#maxSummary").textContent = [state.model, ...answerLabels()].join(" · ");
@@ -1637,21 +1655,14 @@ function maxOffer() {
   const net = Math.floor(gross * (1 - MAX.fee)), extra = Math.floor(net - cash - MAX.unlock - MAX.ship);
   return extra >= MAX.minExtra ? { cash, gross, fee: gross - net, net, extra } : null;
 }
-function showMaxHow() {
-  const mx = maxOffer(); if (!mx) return;
-  const ours = !$("#m-self").checked;
-  $("#maxHead").textContent = $("#mNet").textContent = fmt(ours ? mx.net : mx.gross);
-  $("#mFee").textContent = ours ? "-" + fmt(mx.fee) : "$0";
-  $("#mExtra").textContent = "+" + fmt(mx.extra + (ours ? 0 : mx.fee));
-  $("#mPaid").textContent = ours ? "The buyer pays us, we pay you" : "The buyer pays you";
-}
 function showMax() {
   const mx = maxOffer(); if (!mx) return go(9);
   $("#maxView").hidden = false; $("#maxDone").hidden = true;
   $("#maxModel").textContent = [state.model, ...answerLabels()].join(" · ");
   $("#mBuyer").textContent = fmt(mx.gross); $("#mCash").textContent = mx.cash ? fmt(mx.cash) : "No cash offer"; $("#mShip").textContent = fmt(MAX.ship);
   $("#maxToCash").hidden = !mx.cash;
-  showMaxHow(); track("max-open", null, mx.net);
+  $("#maxHead").textContent = $("#mNet").textContent = fmt(mx.net); $("#mFee").textContent = "-" + fmt(mx.fee); $("#mExtra").textContent = "+" + fmt(mx.extra);
+  track("max-open", null, mx.net);
 }
 /* Details: a screen of its own, so the form is never hidden below the offer */
 function showDetails() {
@@ -1684,7 +1695,7 @@ document.addEventListener("animationstart", e => {
 $("#back").addEventListener("click", () => {
   if (state.step === 8 && state.black === 2 && !$("#blackDecline").hidden) { state.black = null; $("#blackDecline").hidden = true; $("#blackOpts").hidden = false; focusEl.classList.remove("decline-on"); renderList("#blackOpts", BLACK_OPTS, "black"); updateStage(); return; }
   if (state.step <= 1) return startOver();
-  if (state.step === 12) return go(9);
+  if (state.step > 11) return go(9);
   const fl = flow(); go(fl[fl.indexOf(state.step) - 1] || 1);
 });
 $("#blackDeclineReset").addEventListener("click", startOver);
@@ -1726,7 +1737,22 @@ $("#pausedBack").addEventListener("click", hidePaused);
 $("#toLock").addEventListener("click", () => go(10));
 $("#toMax").addEventListener("click", () => go(12));
 $("#maxToCash").addEventListener("click", () => go(10));
-$("#m-self").addEventListener("change", showMaxHow);
+document.querySelectorAll("[data-biz]").forEach(b => b.addEventListener("click", () => { go(13); track("biz-open", null); }));
+["#b-name", "#b-email", "#b-phone", "#b-city"].forEach(sel => $(sel).addEventListener("input", e => { syncFilled(e.target); setInvalid(e.target.closest(".fld"), false); }));
+$("#bizForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const [name, email, ph, city] = ["#b-name", "#b-email", "#b-phone", "#b-city"].map($);
+  const bad = [[name, !name.value.trim()], [email, !/^\S+@\S+\.\S+$/.test(email.value.trim())], [ph, ph.value.replace(/\D/g, "").length < 10], [city, !city.value.trim()]];
+  bad.forEach(([el, b]) => setInvalid(el.closest(".fld"), b));
+  const first = bad.find(x => x[1]); if (first) { first[0].focus(); return; }
+  if (PREVIEW) { $("#bizDoneTitle").textContent = "Preview: their interest gets saved here."; $("#bizDoneNote").textContent = "Nothing was sent. The package details and price come next."; }
+  else { sendMax({ name: name.value.trim(), email: email.value.trim(), phone: ph.value.trim(), city: city.value.trim(), tags: "funnel:cashforphones,interest:become-a-buyer", page: location.origin + location.pathname }); track("biz-interest", "Lead"); }
+  $("#bizView").hidden = true; $("#bizDone").hidden = false;
+});
+function sendMax(data) {
+  const body = new URLSearchParams(data);
+  if (!(navigator.sendBeacon && navigator.sendBeacon(MAX.webhook, body))) fetch(MAX.webhook, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => {});
+}
 ["#m-name", "#m-email", "#m-phone"].forEach(sel => $(sel).addEventListener("input", e => { syncFilled(e.target); setInvalid(e.target.closest(".fld"), false); }));
 $("#m-own").addEventListener("change", () => { $("#err-own").style.display = ""; });
 $("#maxForm").addEventListener("submit", e => {
@@ -1737,29 +1763,29 @@ $("#maxForm").addEventListener("submit", e => {
   bad.forEach(([el, b]) => setInvalid(el.closest(".fld"), b));
   $("#err-own").style.display = own.checked ? "" : "block";
   const first = bad.find(x => x[1]); if (first || !own.checked) { (first ? first[0] : own).focus(); return; }
-  const ours = !$("#m-self").checked, ref = "MAX-" + Date.now().toString(36).toUpperCase();
-  const lead = { ref, name: name.value.trim(), email: email.value.trim(), phone: ph.value.trim(), device: state.model, details: answerLabels().join(", "), handling: ours ? "We handle it" : "Seller handles it", buyer_price: mx.gross, fee: ours ? mx.fee : 0, seller_gets: ours ? mx.net : mx.gross, cash_offer: mx.cash, prices_dated: PRICES.source_date, tags: "website-quote,funnel:cashforphones,step:max-unlock", page: location.origin + location.pathname };
+  const ref = "MAX-" + Date.now().toString(36).toUpperCase();
+  const lead = { ref, name: name.value.trim(), email: email.value.trim(), phone: ph.value.trim(), device: state.model, details: answerLabels().join(", "), buyer_price: mx.gross, fee: mx.fee, seller_gets: mx.net, cash_offer: mx.cash, prices_dated: PRICES.source_date, tags: "website-quote,funnel:cashforphones,step:max-unlock", page: location.origin + location.pathname };
   if (PREVIEW) {
-    $("#maxSample").textContent = maxEmail(lead, ours); $("#maxView").hidden = true; $("#maxDone").hidden = false; $("#panel").scrollTop = 0; return;
+    $("#maxSample").textContent = maxEmail(lead); $("#maxView").hidden = true; $("#maxDone").hidden = false; $("#panel").scrollTop = 0; return;
   }
   // Saved as unpaid first; the details are only emailed once Stripe confirms the payment for this ref
-  const body = new URLSearchParams(lead);
-  if (!(navigator.sendBeacon && navigator.sendBeacon(MAX.webhook, body))) fetch(MAX.webhook, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => {});
+  sendMax(lead);
   track("max-checkout", "InitiateCheckout", MAX.unlock);
   const pay = new URL(MAX.payUrl); pay.searchParams.set("client_reference_id", ref); pay.searchParams.set("prefilled_email", lead.email);
   location.href = pay;
 });
 /* Preview of the paid email. The real one is sent by GoHighLevel after payment, so no buyer name or address is ever in this page. */
-function maxEmail(l, ours) {
+function maxEmail(l) {
   return `Subject: Your Max details for your ${l.device} (order ${l.ref})
 
 Hi ${l.name.split(/\s+/)[0]},
 
 Phone: ${l.device}, ${l.details}
 Buyer's price: ${fmt(l.buyer_price)} (price list dated ${l.prices_dated})
-${ours ? `Our 3% fee: ${fmt(l.fee)}\n` : ""}You get: ${fmt(l.seller_gets)}, before shipping
+Our 3% fee: ${fmt(l.fee)}
+You get: ${fmt(l.seller_gets)}, before shipping
 
-${ours ? `1. Reply with your IMEI, a photo of your ID and photos of the phone. Please don't ship yet. We check the phone and confirm the current price first.
+1. Reply with your IMEI, a photo of your ID and photos of the phone. Please don't ship yet. We check the phone and confirm the current price first.
 
 2. When we reply "OK to ship", send it to:
 [Buyer name]
@@ -1770,13 +1796,7 @@ Write the order number on the box and on a note inside. The phone goes in under 
 
 3. The buyer inspects the phone. If they offer less, we ask you first: take the new price or get the phone back (you pay return shipping).
 
-4. The buyer pays us. We pay you by Zelle, Cash App or PayPal within 1 business day after their payment clears.` : `You chose to sell directly. Your buyer:
-[Buyer name and contact]
-[Buyer street address]
-
-Contact them and set up your own seller account before you ship. They decide who they work with, and they'll tell you what they need. Don't use our order number. Payment, price changes and returns are between you and them.
-
-Changed your mind? Reply "handle it" and we'll run the sale for 3%.`}
+4. The buyer pays us. We pay you by Zelle, Cash App or PayPal within 1 business day after their payment clears.
 
 Before you ship: turn off Find My, sign out of iCloud or Google, erase the phone, and take photos of the front, back and screen. Use UPS or FedEx with tracking and insurance.`;
 }
@@ -1900,7 +1920,7 @@ if (MAX_ON) {
     <article class="pcard"><h3>Cash now: Baton Rouge</h3><p>Meet us at a safe public spot within about 15 miles of the city. We check the phone, reset it with you there and pay you before you leave.</p></article>`;
   $("#v-faq .faq").insertAdjacentHTML("afterbegin", `
     <details><summary>What is the Max offer?</summary><p>It's the best price we find for your exact phone across the buyers we work with. We compare their price lists, so it isn't every buyer in the country. You pay $4.99 to unlock your Max details, then ship the phone c/o Cash for Phones Louisiana with our order number.</p></details>
-    <details><summary>Can I use the address and sell to the buyer directly?</summary><p>Not with our order number. Phones are accepted under our buyer account. To sell directly, you'd need to set up your own account with the buyer, and they decide who they work with. The $4.99 doesn't include that access.</p></details>
+    <details><summary>Can I use the address without your order number?</summary><p>No. Phones go in under our buyer account, so a phone without our order number may not be accepted. We handle every Max sale. If you want to buy and sell phones yourself, ask us about becoming a phone buyer.</p></details>
     <details><summary>Is the Max price guaranteed?</summary><p>No. The buyer sets the final price when the phone arrives and is inspected. If the condition matches and the price list hasn't changed, it should match your quote. We confirm the current price before you ship.</p></details>
     <details><summary>When do I get the $4.99 back?</summary><p>If we can't match your phone with a buyer, we refund it. It isn't refunded if you change your mind after we send the details.</p></details>`);
   document.querySelectorAll("#v-faq summary").forEach(s => { if (s.textContent === "Can I mail my phone in?") s.nextElementSibling.textContent = "Yes, from anywhere in the US with the Max offer. If Max isn't available for your phone, choose Mail in when you lock in your price."; });

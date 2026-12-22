@@ -19,7 +19,7 @@ Offer = the safe buyer price for the grade the answers map to, minus cracked-bac
 
 ## Cash now and Max offer
 
-After the quote, sellers can see two prices: Cash now (the offer above) and Max offer (the full buyer price from `prices.js` with no margin). Sellers pay $4.99 to get the buyer details by email. If we handle the sale we also keep 3%. The rules are in `MAX` at the top of the script in `index.html`.
+After the quote, sellers can see two prices: Cash now (the offer above) and Max offer (the full buyer price from `prices.js` with no margin). Sellers pay $4.99 to get their Max details by email, and we keep 3% of the sale. The rules are in `MAX` at the top of the script in `index.html`.
 
 - Max is hidden until both `MAX.payUrl` (Stripe Payment Link) and `MAX.webhook` (a GoHighLevel webhook used only for Max) are set. Use a separate webhook, because the normal one texts the cash-offer verification link. Preview it with `?preview=max`, which sends no leads and no pixel events.
 - The page sends the lead as unpaid with a `ref`, then opens Stripe with the same value as `client_reference_id`. Only email the buyer details after Stripe confirms payment for that `ref`.
@@ -27,7 +27,8 @@ After the quote, sellers can see two prices: Cash now (the offer above) and Max 
 - Max is the lead offer and is open to the whole US. Cash now is a Baton Rouge meetup only while Max is on.
 - Max is not offered on financed, account-locked or unverified-storage phones. It shows only when the seller ends up at least `MAX.minExtra` ahead of cash after the $4.99 and typical shipping (`MAX.ship`).
 
-- "We handle it" is the main path. The phone ships c/o Cash for Phones Louisiana with our order number (`ref`). Selling directly is a small secondary option.
+- We handle every Max sale. The phone ships c/o Cash for Phones Louisiana with our order number (`ref`), the buyer pays us and we pay the seller less 3%. There is no sell-direct option.
+- "Become a phone buyer" is an interest form. It posts to `MAX.webhook` with the tag `interest:become-a-buyer`.
 
 - `TEXT_TO` is the number that leads text. `LEAD_WEBHOOK` can be set to a GoHighLevel inbound webhook URL. `META_PIXEL_ID` is the Meta Pixel on `index.html` and `book/index.html`.
 - `CNAME` sets the custom domain.
