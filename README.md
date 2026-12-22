@@ -53,3 +53,16 @@ The Max steps: phone details, matching, exact quote, pay to lock in the match, t
 
 - `TEXT_TO` is the number that leads text. `LEAD_WEBHOOK` can be set to a GoHighLevel inbound webhook URL. `META_PIXEL_ID` is the Meta Pixel on `index.html` and `book/index.html`.
 - `CNAME` sets the custom domain.
+
+## Member accounts
+
+To lock in a Max deal, a seller becomes a member: they set a password and can log in at `/account/` to see where the deal stands. The owner logs in at the same address and gets a page to change each deal's steps.
+
+- `account/account.js` draws the "Become a member" step (`CFPAccount.mount`) and talks to Supabase. `account/index.html` is the login, the status page and the owner's page. Preview with `?demo=login`, `?demo=seller` or `?demo=owner` on a local copy; the live site ignores it.
+- `supabase/` holds the database setup and the sign-up function. All names start with `cfp_` because the Supabase project is shared.
+- **Who sees what.** Row level security lets a seller read only their own rows. Nobody writes to a table directly. A seller's browser can only report "signed" and "shipped"; every other step is set by an owner. Owners are the logins listed in `cfp_owners`, added by hand.
+- **What is saved:** name, email, mobile number, model, short description, what the seller gets, and tracking. Never save an IMEI, payout details or anything about the buyer.
+- The price comes from the seller's browser, so check it against GoHighLevel before paying anyone.
+- We don't email a confirmation, so an email isn't proven. A deal belongs to the login that made it, never to whoever types the same email.
+- **Forgot password:** the owner makes a one-time link on the owner's page and texts it to the number on the account.
+- Don't add the Meta Pixel or other tracking to `/account/`.

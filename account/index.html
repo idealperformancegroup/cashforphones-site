@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Member Login · Cash for Phones</title>
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* No Meta Pixel or other tracking on this page: it shows people's own deals. */
+:root {
+  --bg: #f6f5fa; --surface: #fff; --tint: #efeaf9; --ink: #18132a; --body: #4a4560; --muted: #6b6680; --line: #e4e0ee; --line-strong: #d3cde3;
+  --primary: #5a2dd2; --primary-hover: #4a21b8; --primary-soft: #ece5ff; --good: #15803d; --good-soft: #e3f5e9; --bad: #b42318; --bad-soft: #fde8e6; --warn: #8a5300; --warn-soft: #fdf1d6;
+  --f-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --f-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 16px/1.5 var(--f-body); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 17px var(--f-display); }
+.brand img { width: 40px; height: 40px; border-radius: 50%; }
+main { max-width: 640px; margin: 0 auto; padding: 28px 16px 56px; }
+h1, h2 { margin: 0; color: var(--ink); font-family: var(--f-display); letter-spacing: -.02em; line-height: 1.15; }
+h1 { font-size: clamp(26px, 7vw, 34px); font-weight: 800; }
+h2 { font-size: 20px; font-weight: 700; }
+p { margin: 0; }
+.lead { margin: 8px 0 20px; }
+a { color: var(--primary); font-weight: 600; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+.btn { border: 0; border-radius: 12px; padding: 12px 18px; min-height: 48px; font-weight: 700; }
+.btn-primary { background: var(--primary); color: #fff; width: 100%; } .btn-primary:hover { background: var(--primary-hover); }
+.btn-ghost { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); } .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+form.card, .deal { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.deal + .deal { margin-top: 16px; }
+label { display: grid; gap: 6px; color: var(--ink); font-weight: 600; font-size: 14.5px; }
+input, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font: 16px/1.4 var(--f-body); }
+input:focus, textarea:focus { border-color: var(--primary); outline: none; }
+.note { padding: 11px 13px; border-radius: 12px; background: var(--bad-soft); color: var(--bad); font-weight: 600; font-size: 14.5px; }
+.note.ok { background: var(--good-soft); color: var(--good); }
+.small { font-size: 14px; color: var(--muted); }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.pill { flex: none; padding: 4px 11px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); font-size: 13px; font-weight: 700; }
+.pill.done { background: var(--good-soft); color: var(--good); } .pill.stop { background: var(--bad-soft); color: var(--bad); } .pill.wait { background: var(--warn-soft); color: var(--warn); }
+.phones { margin: 0; padding: 0; list-style: none; } .phones b { color: var(--ink); }
+.gets { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 14px; border-radius: 12px; background: var(--tint); }
+.gets b { color: var(--ink); font: 800 22px var(--f-display); font-variant-numeric: tabular-nums; }
+.steps { margin: 0; padding: 0; list-style: none; }
+.steps li { position: relative; padding: 0 0 16px 34px; color: var(--muted); }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); }
+.steps li::after { content: ""; position: absolute; left: 9px; top: 24px; bottom: 0; width: 2px; background: var(--line); }
+.steps li:last-child::after { display: none; }
+.steps li.done { color: var(--ink); font-weight: 600; }
+.steps li.done::before { border-color: var(--good); background: var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.steps li.next { color: var(--ink); } .steps li.next::before { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); }
+.steps small { display: block; font-weight: 500; color: var(--muted); font-size: 13.5px; }
+.msg { padding: 12px 14px; border-left: 3px solid var(--primary); background: var(--primary-soft); border-radius: 0 12px 12px 0; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.toggles button { border: 1.5px solid var(--line-strong); background: var(--surface); border-radius: 12px; padding: 10px; min-height: 48px; font-weight: 600; font-size: 14.5px; }
+.toggles button[aria-pressed=true] { background: var(--good); border-color: var(--good); color: #fff; }
+.toggles button.stop[aria-pressed=true] { background: var(--bad); border-color: var(--bad); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.foot { margin-top: 24px; text-align: center; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header><a class="brand" href="../"><img src="../logo.webp" alt="">Cash for Phones</a><button class="btn btn-ghost" id="out" type="button" hidden>Log out</button></header>
+<main id="main" aria-live="polite"></main>
+<script src="account.js"></script>
+<script>
+const A = window.CFPAccount, main = document.getElementById("main"), out = document.getElementById("out");
+const LIVE = /(^|\.)cashforphones\.us$/.test(location.hostname);
+const DEMO = !LIVE && (new URLSearchParams(location.search).get("demo") || ""); // "seller" or "owner": made-up deals for the preview, never on the live site
+// The one-time password link is taken out of the address bar right away
+const RESET = (location.hash.match(/^#reset=([\w-]+)$/) || [])[1]; if (RESET) history.replaceState(null, "", location.pathname);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; }; // text only, never HTML: names and notes come from people
+const money = n => Number(n).toLocaleString("en-US", { style: "currency", currency: "USD" });
+const day = t => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const STEPS = [["locked", "Deal locked in"], ["signed", "Agreement signed"], ["shipped", "Phone shipped"], ["received", "Buyer has your phone"], ["approved", "Phone checked and approved"], ["paid_out", "You got paid"]];
+const NEXT = { locked: "We're waiting for your payment to lock this in.", signed: "Confirm your fact sheet and sign. The link is in your email.", shipped: "Ship your phone, then send us the tracking number from the link in your deal kit email.", received: "Your phone is on its way to the buyer.", approved: "The buyer is checking that your phone matches your fact sheet.", paid_out: "The buyer pays us, then we send your money." };
+const show = (...kids) => main.replaceChildren(...kids.filter(Boolean));
+const note = (text, ok) => { const n = el("p", { className: "note" + (ok ? " ok" : ""), hidden: !text, textContent: text || "" }); n.setAttribute("role", "alert"); return n; };
+const help = () => { const p = el("p", { className: "foot" }, "Questions? Text us at "); p.append(el("a", { href: "sms:+12255032623", textContent: "225-503-2623" }), "."); return p; };
+async function busy(btn, n, work) { btn.disabled = true; n.hidden = true; try { await work(); } catch (e) { if (e.code === "log_in") return logInView(A.say(e)); n.className = "note"; n.textContent = A.say(e); n.hidden = false; } finally { btn.disabled = false; } }
+
+function logInView(message) {
+  out.hidden = true;
+  const email = el("input", { type: "email", autocomplete: "username", inputMode: "email", required: true }), pass = el("input", { type: "password", autocomplete: "current-password", required: true, maxLength: 72 });
+  const n = note(message), btn = el("button", { className: "btn btn-primary", type: "submit", textContent: "Log in" });
+  const form = el("form", { className: "card", noValidate: true }, el("label", {}, "Email", email), el("label", {}, "Password", pass), n, btn, el("p", { className: "small", textContent: "Forgot your password? Text us at 225-503-2623 and we'll send a link to the number on your account." }));
+  form.onsubmit = e => { e.preventDefault(); if (!A.EMAIL.test(email.value.trim()) || !pass.value) { n.className = "note"; n.textContent = "Enter your email and password."; n.hidden = false; return; } busy(btn, n, async () => { await A.logIn(email.value, pass.value); await home(); }); };
+  show(el("h1", { textContent: "Member login" }), el("p", { className: "lead", textContent: "See where your deal stands. Use the email and password you made when you joined." }), form, help());
+}
+function resetView() {
+  const pass = el("input", { type: "password", autocomplete: "new-password", required: true, maxLength: 72 }), n = note(), btn = el("button", { className: "btn btn-primary", type: "submit", textContent: "Save my new password" });
+  const form = el("form", { className: "card", noValidate: true }, el("label", {}, "New password (8 or more characters)", pass), n, btn);
+  form.onsubmit = e => { e.preventDefault(); if (pass.value.length < 8) { n.textContent = "Use at least 8 characters."; n.hidden = false; return; } busy(btn, n, async () => { await A.resetPassword(RESET, pass.value); await home(); }); };
+  show(el("h1", { textContent: "Make a new password" }), el("p", { className: "lead", textContent: "This link works once." }), form, help());
+}
+function dealCard(d) {
+  const next = STEPS.find(([k]) => !d[k + "_at"]), off = !!d.canceled_at;
+  const pill = off ? ["stop", "Canceled"] : d.paid_out_at ? ["done", "Paid"] : !d.locked_at && d.plan === "paid" ? ["wait", "Waiting for payment"] : ["", "In progress"];
+  const list = el("ol", { className: "steps" });
+  STEPS.forEach(([k, label]) => { const at = d[k + "_at"], isNext = !off && next && next[0] === k; list.append(el("li", { className: at ? "done" : isNext ? "next" : "" }, label, at ? el("small", { textContent: day(at) }) : isNext ? el("small", { textContent: NEXT[k] }) : null)); });
+  const phones = el("ul", { className: "phones" }); d.phones.forEach(p => phones.append(el("li", {}, el("b", { textContent: p.device }), p.details ? ` ${p.details}` : "")));
+  return el("article", { className: "deal" },
+    el("div", { className: "top" }, el("div", {}, el("h2", { textContent: d.ref }), el("p", { className: "small", textContent: `Started ${day(d.created_at)}` })), el("span", { className: `pill ${pill[0]}`, textContent: pill[1] })),
+    phones,
+    d.seller_gets != null ? el("div", { className: "gets" }, el("span", { textContent: d.paid_out_at ? "You got" : "You get, once the phone is approved" }), el("b", { textContent: money(d.seller_gets) })) : null,
+    d.message ? el("p", { className: "msg", textContent: d.message }) : null,
+    off ? null : list,
+    d.tracking ? el("p", { className: "small", textContent: `Tracking: ${[d.carrier, d.tracking].filter(Boolean).join(" ")}` }) : null);
+}
+function sellerView(deals) {
+  out.hidden = false;
+  show(el("h1", { textContent: "Your deals" }), el("p", { className: "lead", textContent: deals.length ? "This page updates as your deal moves along." : "You don't have a deal yet." }), ...deals.map(dealCard), deals.length ? null : el("a", { href: "../", textContent: "Get a price for your phone" }), help());
+}
+/* The owner's page: tap a step to turn it on or off. The seller sees it the next time they open their account */
+function ownerView(deals, api = A.owner) {
+  out.hidden = false;
+  const reload = async () => ownerView(await api.list(), api);
+  const cards = deals.map(d => {
+    const n = note(), grid = el("div", { className: "toggles" });
+    [...STEPS, ["canceled", "Canceled"]].forEach(([k, label]) => {
+      const on = !!d[k + "_at"], b = el("button", { type: "button", textContent: k === "locked" && d.plan === "paid" ? "Fee paid, locked in" : label, className: k === "canceled" ? "stop" : "" });
+      b.setAttribute("aria-pressed", on); b.onclick = () => busy(b, n, async () => { await api.step(d.id, k, !on); await reload(); }); grid.append(b);
+    });
+    const msg = el("textarea", { rows: 2, maxLength: 500, value: d.message || "" }), gets = el("input", { type: "number", min: 0, step: "0.01", inputMode: "decimal", value: d.seller_gets ?? "" });
+    const saveBtn = el("button", { className: "btn btn-ghost", type: "button", textContent: "Save message and amount" }), linkBtn = el("button", { className: "btn btn-ghost", type: "button", textContent: "Make a new password link" });
+    saveBtn.onclick = () => busy(saveBtn, n, async () => { await api.note(d.id, msg.value, gets.value === "" ? null : Number(gets.value)); await reload(); });
+    linkBtn.onclick = () => busy(linkBtn, n, async () => { const { link } = await api.passwordLink(d.user_id); n.className = "note ok"; n.textContent = `Text this only to ${d.phone}. It works once and lasts about an hour: ${link}`; n.style.overflowWrap = "anywhere"; n.hidden = false; });
+    return el("article", { className: "deal" },
+      el("div", {}, el("h2", { textContent: d.name }), el("p", { className: "small", textContent: `${d.ref} · ${d.plan === "paid" ? "$4.99 + 3%" : "Free + 4%"} · ${day(d.created_at)}` }), el("p", { className: "small", textContent: `${d.phone} · ${d.email}` })),
+      el("p", { textContent: d.phones.map(p => `${p.device} ${p.details || ""}`.trim()).join(", ") }),
+      d.tracking ? el("p", { className: "small", textContent: `Tracking: ${[d.carrier, d.tracking].filter(Boolean).join(" ")}` }) : null,
+      grid, el("label", {}, "Message the seller sees (never name the buyer)", msg), el("label", {}, "Seller gets", gets), n, el("div", { className: "row" }, saveBtn, linkBtn));
+  });
+  show(el("h1", { textContent: "Seller deals" }), el("p", { className: "lead", textContent: deals.length ? "Tap a step when it happens. Tap it again to undo it. Check the price against GoHighLevel before you pay anyone." : "No sellers have locked in a deal yet." }), ...cards);
+}
+async function home() { if (await A.owner.is()) ownerView(await A.owner.list()); else sellerView(await A.deals()); }
+async function start() {
+  if (DEMO) return demo();
+  if (RESET) return resetView();
+  if (!A.loggedIn()) return logInView();
+  show(el("p", { textContent: "Loading your deals..." }));
+  try { await home(); } catch (e) { if (e.code === "log_in") return logInView(A.say(e)); const b = el("button", { className: "btn btn-primary", type: "button", textContent: "Try again" }); b.onclick = start; out.hidden = false; show(el("h1", { textContent: "We couldn't load your deals" }), note(A.say(e)), b, help()); }
+}
+function demo() {
+  const ago = h => new Date(Date.now() - h * 36e5).toISOString();
+  const rows = [
+    { id: 1, name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-7K4QX9", plan: "free", phones: [{ device: "iPhone 18 Pro", details: "256GB, like new, unlocked" }], seller_gets: 792, carrier: "UPS", tracking: "1Z999AA10123456784", message: "Your phone is due to arrive tomorrow by noon.", created_at: ago(30), locked_at: ago(30), signed_at: ago(29), shipped_at: ago(22) },
+    { id: 2, name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-3MR2TC", plan: "paid", phones: [{ device: "iPhone 16", details: "128GB, good, carrier locked" }], seller_gets: 291, created_at: ago(2) }];
+  const api = { list: async () => rows, step: async (id, k, on) => { rows.find(r => r.id === id)[k + "_at"] = on ? new Date().toISOString() : null; }, note: async (id, m, g) => Object.assign(rows.find(r => r.id === id), { message: m, seller_gets: g }), passwordLink: async () => ({ link: "https://cashforphones.us/account/#reset=sample" }) };
+  DEMO === "owner" ? ownerView(rows, api) : DEMO === "login" ? logInView() : sellerView(rows);
+}
+out.onclick = async () => { if (DEMO) return logInView(); await A.logOut(); logInView(); };
+start();
+</script>
+</body>
+</html>
