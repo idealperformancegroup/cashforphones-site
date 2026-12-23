@@ -166,9 +166,9 @@ function peopleView(people, api) {
 function settingsView(s, api) {
   const ship = el("textarea", { rows: 4, maxLength: 400, value: s.ship_to || "" }), free = el("input", { type: "checkbox", checked: s.fee_waived }), n = note(), btn = el("button", { className: "btn btn-primary", type: "submit", textContent: "Save" });
   free.style.width = "22px"; free.style.height = "22px";
-  const form = el("form", { className: "card", noValidate: true }, el("label", {}, "Where sellers ship (shown only after they sign, so never put the buyer's name here)", ship), el("label", {}, "Membership is free right now", free), n, btn);
+  const form = el("form", { className: "card", noValidate: true }, el("label", {}, "Where sellers ship (shown only after they sign, so never put the buyer's name here)", ship), el("label", {}, "Waive the membership fee right now", free), n, btn);
   form.onsubmit = e => { e.preventDefault(); busy(btn, n, async () => { await api.saveSettings(ship.value, free.checked); n.className = "note ok"; n.textContent = "Saved."; n.hidden = false; }); };
-  show(ownerTabs("settings", api), el("h1", { textContent: "Settings" }), el("p", { className: "lead", textContent: "The prices on the site change separately, so tell Claude before you turn free membership off." }), form);
+  show(ownerTabs("settings", api), el("h1", { textContent: "Settings" }), el("p", { className: "lead", textContent: "The prices on the site change separately, so tell Claude before you stop waiving the fee." }), form);
 }
 /* The owner's page: tap a step to turn it on or off. The seller sees it the next time they open their account */
 function ownerView(deals, api = A.owner) {
@@ -187,7 +187,7 @@ function ownerView(deals, api = A.owner) {
     saveBtn.onclick = () => busy(saveBtn, n, async () => { await api.note(d.id, msg.value, gets.value === "" ? null : Number(gets.value)); await reload(); });
     linkBtn.onclick = () => busy(linkBtn, n, async () => { const { link } = await api.passwordLink(d.user_id); n.className = "note ok"; n.textContent = `Text this only to ${d.phone}. It works once and lasts about an hour: ${link}`; n.style.overflowWrap = "anywhere"; n.hidden = false; });
     return el("article", { className: "deal" },
-      el("div", {}, el("h2", { textContent: d.name }), el("p", { className: "small", textContent: `${d.ref} · ${d.plan === "paid" ? "Paid membership + 3%" : "Free holiday membership + 4%"} · ${day(d.created_at)}` }), el("p", { className: "small", textContent: `${d.phone} · ${d.email}` })),
+      el("div", {}, el("h2", { textContent: d.name }), el("p", { className: "small", textContent: `${d.ref} · ${d.plan === "paid" ? "Paid membership + 3%" : "Membership fee waived + 4%"} · ${day(d.created_at)}` }), el("p", { className: "small", textContent: `${d.phone} · ${d.email}` })),
       el("p", { textContent: d.phones.map(p => `${p.device} ${p.details || ""}`.trim()).join(", ") }),
       d.tracking ? el("p", { className: "small", textContent: `Tracking: ${[d.carrier, d.tracking].filter(Boolean).join(" ")}` }) : null,
       grid, el("label", {}, "Message the seller sees (never name the buyer)", msg), el("label", {}, "Seller gets", gets), n, el("div", { className: "row" }, saveBtn, linkBtn));
