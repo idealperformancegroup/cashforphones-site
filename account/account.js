@@ -35,6 +35,9 @@
   const rpc = (name, body = {}) => authed(`/rest/v1/rpc/${name}`, { body });
 
   const logIn = async (email, password) => keep(await call("/auth/v1/token?grant_type=password", { body: { email: email.trim().toLowerCase(), password } }));
+  const profile = async () => { const [me] = await authed("/rest/v1/cfp_sellers?select=name,phone", { method: "GET" }) || []; return me ? { ...me, email: (read() || {}).email || "" } : null; };
+  // An email can have a login from another of our apps. Logging in with it here makes them a member too
+  const beMember = async who => { if (!await profile()) await authed("/functions/v1/cfp-account", { body: { action: "enroll", name: who.name, phone: who.phone } }); };
   const signUp = async who => { await call("/functions/v1/cfp-account", { body: { action: "signup", ...who } }); return logIn(who.email, who.password); };
   async function logOut() { const s = read(); save(null); if (s) await call("/auth/v1/logout?scope=local", { token: s.token }).catch(() => {}); }
   async function resetPassword(hash, password) {
@@ -43,7 +46,7 @@
   }
   const say = e => ({
     invalid_credentials: "That password doesn't match this email. Try again, or text us at 225-503-2623 for a new password link.",
-    exists: "You're already a member with this email. Enter its password to log in.",
+    exists: "This email already has a login with us. Enter its password. Forgot it? Text us at 225-503-2623, or start over with another email.",
     bad_password: "Use a password with 8 to 72 characters that isn't easy to guess.", weak_password: "Use a password with 8 to 72 characters that isn't easy to guess.",
     same_password: "Pick a password that's different from your old one.",
     bad_details: "Check your name, email and mobile number, then try again.",
@@ -58,7 +61,7 @@
      offer: one line about what joining costs right now. index.html owns it, so prices live in one place */
   function mount(box, deal) {
     let mode = "new", busy = false;
-    const lockIn = () => rpc("cfp_lock_in", { p_ref: deal.ref, p_plan: deal.plan, p_phones: deal.phones, p_gets: deal.net });
+    const lockIn = async () => { await beMember(deal); return rpc("cfp_lock_in", { p_ref: deal.ref, p_plan: deal.plan, p_phones: deal.phones, p_gets: deal.net }); };
     const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
     const s = deal.preview ? null : read(), typed = String(deal.email).trim().toLowerCase(); // someone already logged in keeps one account, even if they typed another email for this quote
     let loginEmail = typed;
@@ -117,7 +120,6 @@
 
   // Joining without a deal, from join/index.html. direct tells the server to list them for the owner
   const join = who => signUp({ ...who, direct: true });
-  const profile = async () => { const [me] = await authed("/rest/v1/cfp_sellers?select=name,phone", { method: "GET" }) || []; return me ? { ...me, email: (read() || {}).email || "" } : null; };
 
   window.CFPAccount = { mount, mark, shipTo, track, join, profile, logIn, logOut, resetPassword, say, EMAIL, loggedIn: () => !!read(), email: () => (read() || {}).email || "",
     deals: () => authed("/rest/v1/cfp_deals?select=ref,plan,phones,seller_gets,carrier,tracking,message,created_at,locked_at,signed_at,shipped_at,received_at,approved_at,paid_out_at,canceled_at&order=created_at.desc", { method: "GET" }),

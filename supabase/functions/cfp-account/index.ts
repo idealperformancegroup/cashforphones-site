@@ -16,23 +16,39 @@ async function signUp(req: Request, b: Record<string, unknown>) {
   const { data: ok, error: limitError } = await admin.rpc("cfp_signup_ok", { p_ip_hash: await sha("cfp:" + ip) });
   if (limitError) throw limitError;
   if (!ok) return [429, "slow_down"];
+  const addSeller = async (id: string) => {
+    // Whoever joins while the fee is waived stays a member, even if their first deal comes after it starts
+    const { data: set, error } = await admin.from("cfp_settings").select("fee_waived").single();
+    if (error) return error;
+    return (await admin.from("cfp_sellers").insert({ user_id: id, name, phone, member_since: set.fee_waived ? new Date().toISOString() : null })).error;
+  };
   // The email isn't proven to be theirs. That's safe because a deal belongs to the login that made it, never to whoever types the same email.
   const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, app_metadata: { app: "cfp" } });
   if (error) {
-    if (error.code === "email_exists") return [409, "exists"];
+    if (error.code === "email_exists") return [409, "exists"]; // may be a login from another app in this shared project: see enroll
     if (error.code === "weak_password") return [400, "bad_password"];
     throw error;
   }
-  // Whoever joins while the fee is waived stays a member, even if their first deal comes after it starts
-  const { data: set, error: setError } = await admin.from("cfp_settings").select("fee_waived").single();
-  const { error: insertError } = setError ? { error: null } : await admin.from("cfp_sellers").insert({ user_id: data.user.id, name, phone, member_since: set.fee_waived ? new Date().toISOString() : null });
-  const rowError = setError ?? insertError;
+  const rowError = await addSeller(data.user.id);
   if (rowError) { await admin.auth.admin.deleteUser(data.user.id); throw rowError; }
   // Joined from the join page, with no quote: put them on the owner's People page. A miss here never undoes the sign-up
   if (b.direct === true) {
     const { data: saved, error: listError } = await admin.rpc("cfp_save_post", { p_ref: null, p_progress: "joined", p_name: name, p_email: email, p_phone: phone, p_body: { name, email, phone, member_emails: "yes", source: "join page" }, p_ip_hash: await sha("cfp:" + ip) });
     if (listError || !saved) console.warn("cfp-account: joined, but not listed", listError?.message ?? "limit");
   }
+  return [200, "ok"];
+}
+
+// This Supabase project is shared, so an email can already have a login from another app. Once they log in with it, this makes them a member too.
+async function enroll(req: Request, b: Record<string, unknown>) {
+  const { data: me } = await admin.auth.getUser((req.headers.get("authorization") ?? "").replace(/^Bearer /i, ""));
+  if (!me?.user) return [401, "log_in"];
+  const name = String(b.name ?? "").trim().slice(0, 80), phone = String(b.phone ?? "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  if (!name || !/^\d{10}$/.test(phone)) return [400, "bad_details"];
+  const { data: set, error: setError } = await admin.from("cfp_settings").select("fee_waived").single();
+  if (setError) throw setError;
+  const { error } = await admin.from("cfp_sellers").upsert({ user_id: me.user.id, name, phone, member_since: set.fee_waived ? new Date().toISOString() : null }, { onConflict: "user_id", ignoreDuplicates: true });
+  if (error) throw error;
   return [200, "ok"];
 }
 
@@ -60,7 +76,7 @@ Deno.serve(async (req) => {
   try {
     if (req.method === "POST") {
       const b = await req.json().catch(() => ({}));
-      out = b.action === "signup" ? await signUp(req, b) : b.action === "password_link" ? await passwordLink(req, b) : [400, "bad_action"];
+      out = b.action === "signup" ? await signUp(req, b) : b.action === "enroll" ? await enroll(req, b) : b.action === "password_link" ? await passwordLink(req, b) : [400, "bad_action"];
     }
   } catch (e) {
     console.error("cfp-account", (e as Error)?.message ?? e); // never log the request: it holds a password

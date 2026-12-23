@@ -156,7 +156,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
     <label>Mobile number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required><small>We text this number about your deals, or if you need a new password.</small></label>
     <label>Make a password<input id="pass" type="password" autocomplete="new-password" maxlength="72" required><small>8 or more characters.</small></label>
     <p class="note" id="note" role="alert" hidden></p>
-    <button class="btn" id="go" type="submit">Join free</button>
+    <button class="btn" id="go" type="button">Join free</button>
     <p class="fine">We save your name, email and mobile number for your account, and email you member deals and ways to make money. You can unsubscribe from the emails anytime and keep your membership.</p>
   </form>
   <div class="in" id="in" hidden><p id="inT"></p><a class="btn" id="inA" href="../account/">Go to my account</a></div>
@@ -176,8 +176,9 @@ function closed() { $("open").hidden = true; instead("Free joining has ended", "
 const say = (text, link) => { $("note").textContent = text; if (link) $("note").append(" ", Object.assign(document.createElement("a"), { href: "../account/", textContent: "Log in" })); $("note").hidden = false; };
 if (!isFree()) closed();
 else if (LIVE && A && A.loggedIn()) { instead("You're already a member", `You're logged in as ${A.email()}.`, "Go to my account", "../account/"); $("have").hidden = true; }
-$("form").onsubmit = async e => {
-  e.preventDefault();
+/* A plain button, not a form submit: the preview's frame blocks submits */
+async function join() {
+  if ($("go").disabled) return;
   if (!isFree()) return closed();
   if (!A) return say("We couldn't load the sign-up. Check your connection, then reload this page.");
   const name = $("name").value.trim(), email = $("email").value.trim(), phone = $("phone").value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""), password = $("pass").value;
@@ -190,9 +191,12 @@ $("form").onsubmit = async e => {
     await A.join({ name, email, phone, password });
     try { sessionStorage.setItem("cfpJoined", first); } catch (x) { /* no welcome line, that's all */ }
     location.href = "../account/";
-  } catch (x) { x.code === "exists" ? say("You're already a member with this email.", true) : say(A.say(x)); }
+  } catch (x) { x.code === "exists" ? say("This email already has a login with us. Log in with its password, or join with another email.", true) : say(A.say(x)); }
   finally { $("go").disabled = false; $("go").textContent = "Join free"; }
-};
+}
+$("go").onclick = join;
+$("form").onsubmit = e => { e.preventDefault(); join(); };
+$("form").onkeydown = e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); join(); } };
 </script>
 </body>
 </html>
