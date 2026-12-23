@@ -329,6 +329,13 @@ footer.site .cols a:hover { color: var(--primary); }
 .intro.show-paused .kinds .kind.off, .intro.show-paused .foot { display: none; }
 .intro.show-paused .kinds { margin-bottom: 4px; }
 .peek-tag .paused-note { font-size: 13px; color: var(--muted); }
+.quick-line { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 10px; font-size: 15px; }
+.quick-line .ql-what { display: none; color: var(--body); font-weight: 600; }
+.text-us { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-radius: 10px; color: var(--body); text-decoration: none; white-space: nowrap; }
+.text-us b { color: var(--primary); } .text-us:hover { background: var(--primary-soft); }
+@media (max-width: 380px) { .quick-line .ql-what { display: none !important; } }
+.ql-short { display: none; } .site-foot a.foot-tel { display: inline; min-height: 0; }
+@media (max-width: 560px) { .quick-line { gap: 0 4px; font-size: 14.5px; } .quick-line .ql-what { display: inline; } .ql-ask, .text-us svg { display: none; } .ql-short { display: inline; } .text-us { min-height: 36px; padding: 0 4px; font-weight: 600; } .intro .eyebrow { display: none; } }
 .intro .foot { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
 .focus { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 16px 8px; }
 .slot { position: relative; height: 540px; display: grid; place-items: center; }
@@ -984,6 +991,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
         <span class="status"><i></i>Buying today in Baton Rouge</span>
         <h1>Sell your phone in <span class="hl">Baton Rouge today.</span></h1>
         <p class="lede">Cracked, financed, or carrier-locked phones with a clean IMEI are accepted. Data wiped in front of you. Paid before you leave.</p>
+        <p class="quick-line"><span class="ql-what">Cash today in Baton Rouge ·</span> <a class="text-us" id="textUs" href="sms:+12255032623?&amp;body=Hi%2C%20I%20want%20to%20sell%20my%20phone.%20It%27s%20a%20" data-track="text"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.7A8 8 0 1 1 21 12z"/></svg><span><span class="ql-ask">Rather text? </span><span class="ql-short">Text </span><b>225-503-2623</b></span></a></p>
         <p class="trust-strip">Instant quote in ~60s · Paid same day in Cash, Cash App, or Zelle · Safe public meetup in Baton Rouge</p>
       </div>
       <div class="arena" id="arena">
@@ -1414,7 +1422,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
   </section>
 </main>
 <footer class="site-foot">
-  <span>Baton Rouge + 15 miles · 225-503-2623</span>
+  <span>Baton Rouge + 15 miles · <a class="foot-tel" href="sms:+12255032623" data-track="text">225-503-2623</a></span>
   <a class="join-link" href="join/" hidden>Become a member</a>
     <a class="member-link" href="account/" hidden>Member login</a>
   <a href="#privacy" id="privacyFromFooter">Privacy Policy</a>
@@ -2977,7 +2985,7 @@ if (MAX_ON) {
   const put = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
   ["iphone", "samsung", "ipad"].forEach(k => {
     let top = 0; for (const n of PRICES.network) for (const m in n[k] || {}) for (const st in n[k][m].P) top = Math.max(top, ...Object.values(n[k][m].P[st].U || {}));
-    if (top) KIND_RANGE[k] = "Max up to " + fmt(top);
+    if (top) KIND_RANGE[k] = "Up to " + fmt(top);
   });
   put("#v-quote .status", ""); $("#v-quote .status").innerHTML = "<i></i>Sellers from all 50 states welcome";
   $("#v-quote h1").innerHTML = 'Get the most for your phone, <span class="hl">from anywhere in the US.</span>';
@@ -3005,6 +3013,8 @@ if (MAX_ON) {
   document.querySelectorAll(".qfoot span").forEach(s => { const t = [...s.childNodes].find(n => n.nodeType === 3); if (/Baton Rouge/.test(t.data)) t.data = "Max ships US-wide · cash in Baton Rouge"; else if (/same day/.test(t.data)) t.data = "Cash paid same day"; });
 }
 renderKinds();
+/* "Rather text?": count it, so we can see how many visitors pick texting over the quote */
+document.querySelectorAll("[data-track=text]").forEach(a => a.addEventListener("click", () => { try { if (window.fbq) fbq("track", "Contact", { content_name: "text us" }); if (window.goatcounter?.count) goatcounter.count({ path: "text-us", title: "Text us", event: true }); } catch (e) {} }));
 
 /* Device switcher + reset: test as many devices as you like without leaving the page */
 function renderSwitch() {
