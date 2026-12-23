@@ -47,7 +47,8 @@ section .lead { margin: 12px 0 28px; max-width: 62ch; }
 .hero :focus-visible { outline-color: #fff; }
 .pass { justify-self: center; width: min(100%, 390px); aspect-ratio: 1.586; padding: 24px; border-radius: 22px; background: var(--primary); color: #fff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 0 0 1px rgba(255,255,255,.22) inset, 0 26px 50px rgba(0,0,0,.35); transform: rotate(-4deg); }
 .pass div { display: flex; align-items: center; gap: 12px; font: 700 17px var(--f-display); } .pass img { width: 46px; height: 46px; border-radius: 50%; }
-.pass strong { display: block; font: 800 46px/1 var(--f-display); letter-spacing: -.03em; } .pass span { font-size: 15px; }
+.pass strong { display: block; font: 800 46px/1 var(--f-display); letter-spacing: -.03em; } .pass strong s { margin-right: 12px; font-size: .5em; font-weight: 700; opacity: .85; text-decoration-thickness: 2px; } .pass strong { font-size: 68px; margin-bottom: 8px; } .pass span { font-size: 15px; }
+.cost s { font-weight: 500; color: #6b6680; }
 /* what members get */
 .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 48px; margin: 0; padding: 0; list-style: none; }
 .perks li { padding-left: 42px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='14' fill='%2315803d'/%3E%3Cpath d='M8 14.5l4 4 8-9' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 28px no-repeat; }
@@ -79,7 +80,7 @@ input:focus { border-color: var(--primary); } input[aria-invalid=true] { border-
 .join .wrap > p { margin-top: 12px; } .after { text-align: center; }
 footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-top: 1px solid var(--line); }
 @media (max-width: 820px) {
-  .hero .wrap, .cost .wrap, .perks { grid-template-columns: 1fr; } .hero .wrap { gap: 38px; } .pass { width: min(94%, 340px); } .pass strong { font-size: 40px; }
+  .hero .wrap, .cost .wrap, .perks { grid-template-columns: 1fr; } .hero .wrap { gap: 38px; } .pass { width: min(94%, 340px); } .pass strong { font-size: 58px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -95,7 +96,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
     <a class="btn" href="#join">Become a member</a>
     <small>Already a member? <a href="../account/">Log in</a></small>
   </div>
-  <div class="pass" aria-hidden="true"><div><img src="../logo.webp" alt="">Cash for Phones Member</div><div style="display:block"><strong class="price"></strong><span>Holiday special: the fee is waived until <span class="until"></span></span></div></div>
+  <div class="pass" aria-hidden="true"><div><img src="../logo.webp" alt="">Cash for Phones Member</div><div style="display:block"><strong><s class="price"></s>$0</strong><span>Holiday special: $0 membership fee until <span class="until"></span></span></div></div>
 </div></section>
 
 <section><div class="wrap">
@@ -113,7 +114,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
   <div>
     <h2>What it costs</h2>
     <ul>
-      <li><b>Membership is <span class="price"></span>.</b> Holiday special: the fee is waived until <span class="until"></span>. Join before then and you stay a member.</li>
+      <li><b>Membership fee: <s class="price"></s> $0.</b> That's our holiday special until <span class="until"></span>. Join before then and you stay a member.</li>
       <li><b>We keep 4% when your phone sells.</b> It comes out of the buyer's payment. If your phone doesn't sell, you don't owe us a fee.</li>
       <li><b>You pay for shipping.</b> You choose standard or overnight. If a phone comes back, you pay return shipping too.</li>
     </ul>
@@ -149,7 +150,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
 
 <section class="join" id="join"><div class="wrap">
   <h2 id="joinH" tabindex="-1">Become a member</h2>
-  <p id="joinP">The <span class="price"></span> fee is waived until <span class="until"></span>. No card needed.</p>
+  <p id="joinP">Holiday special: $0 membership fee until <span class="until"></span>. No card needed.</p>
   <form id="form" novalidate>
     <label>Your full name<input id="name" autocomplete="name" maxlength="80" required></label>
     <label>Email<input id="email" type="email" inputmode="email" autocomplete="username" maxlength="200" required></label>
@@ -166,7 +167,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
 <footer>Questions? Text us at <a href="sms:+12255032623">225-503-2623</a></footer>
 <script src="../account/account.js"></script>
 <script>
-/* The membership fee is waived until this moment. Keep both in step with MEMBER in ../index.html. After it, the page stops offering to join */
+/* The membership fee is $0 until this moment. Keep both in step with MEMBER in ../index.html. After it, the page stops offering to join */
 const JOIN = { price: "$49.99", freeTo: "2027-01-01T00:00-06:00" };
 const A = window.CFPAccount, $ = id => document.getElementById(id), LIVE = /(^|\.)cashforphones\.us$/.test(location.hostname); // anywhere else is a preview that saves nothing
 const isFree = () => Date.now() < Date.parse(JOIN.freeTo), until = new Date(JOIN.freeTo).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });

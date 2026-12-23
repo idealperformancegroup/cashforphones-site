@@ -73,5 +73,5 @@ To lock in a Max deal, a seller becomes a member: they set a password and can lo
 - **Forgot password:** the owner makes a one-time link on the owner's page and texts it to the number on the account.
 - **Max intake.** `cfp-max` saves every post the Max steps send into `cfp_max_posts`, which only an owner can read (People tab). Set the secret `GHL_MAX_WEBHOOK` to send a copy to GoHighLevel. A new `progress` value must be added to `STEPS` in that function and `GOT_TO` in `account/index.html`.
 - **Shipping address.** The owner types it under Settings. `CFPAccount.shipTo(ref)` returns it only to a member whose deal is locked and signed. Never put it in this repo, and never include the buyer's name.
-- **Waived fee.** Never write "Join free" or "$0": the fee is $49.99 and waived for now. Whoever joins while `fee_waived` is on stays a member after the fee starts.
+- **Holiday special.** Write "Holiday special: $0 membership fee until January 1". The $49.99 only shows crossed out beside $0. Never write "Join free". Whoever joins while `fee_waived` is on stays a member after the fee starts.
 - Don't add the Meta Pixel or other tracking to `/account/`.
