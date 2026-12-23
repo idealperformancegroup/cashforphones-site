@@ -948,7 +948,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
     </nav>
     <div class="nav-right">
       <a class="nav-text member-link" href="account/" hidden>Member login</a>
-      <a class="btn btn-ghost join-link" href="join/" hidden>Join free</a>
+      <a class="btn btn-ghost join-link" href="join/" hidden>Become a member</a>
       <a class="btn btn-primary" href="#quote" data-v="quote">Get my offer</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -962,7 +962,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
     <a href="#promise" data-v="promise">Our promise</a>
     <a href="#compare" data-v="compare">Why us</a>
     <a href="#faq" data-v="faq">FAQ</a>
-    <a class="join-link" href="join/" hidden>Join free</a>
+    <a class="join-link" href="join/" hidden>Become a member</a>
     <a class="member-link" href="account/" hidden>Member login</a>
 </div>
 
@@ -1072,14 +1072,13 @@ input:-webkit-autofill { animation-name: onautofillstart; }
               <h3>Do you want a Max quote or a cash offer today?</h3>
               <p class="hint" id="pickHint"></p>
               <div class="picks">
-                <button class="pick max" id="pickMax" type="button"><em>Pays more</em><b>Max quote</b><span>We shop your phone with our direct buyer network. You ship it from anywhere in the US and get paid in a few days.</span><span data-in="free" class="pick-mem">Members only. Join for $0 right now.</span></button>
+                <button class="pick max" id="pickMax" type="button"><em>Pays more</em><b>Max quote</b><span>We shop your phone with our direct buyer network. You ship it from anywhere in the US and get paid in a few days.</span><span data-in="free" class="pick-mem">Members only. Membership: <span class="mem-waived"></span></span></button>
                 <button class="pick" id="pickCash" type="button"><em>Fastest</em><b>Cash offer today</b><span>Baton Rouge area only. Meet up near you and get paid the same day.</span></button>
               </div>
               <details class="news" id="pickWhy"><summary>What's the difference?</summary>
                 <p id="pickGap"></p>
-                <div class="mx-note join" data-in="free"><b>Max is only for members. Joining is $0 right now.</b><br>How to become a member:
-                  <ol><li>Get your Max quote. Anyone can see it for free.</li><li>Like the price? Sign up with your email and a password. That makes you a member. You can also <a href="join/" target="_blank" rel="noopener">see what members get and join first</a>.</li><li>Your deal is locked in, and you can log in to see where it stands.</li></ol>
-                  <p class="mem-offer"></p></div>
+                <div class="mx-note join" data-in="free"><b>Max is only for members.</b> <span class="mem-offer"></span><br>How to become a member:
+                  <ol><li>Get your Max quote. Anyone can see it for free.</li><li>Like the price? Sign up with your email and a password. That makes you a member. You can also <a href="join/" target="_blank" rel="noopener">see what members get and join first</a>.</li><li>Your deal is locked in, and you can log in to see where it stands.</li></ol></div>
                 <table class="pick-t"><thead><tr><td></td><th scope="col">Max quote</th><th scope="col">Cash today</th></tr></thead><tbody>
                   <tr data-in="free"><th scope="row">Who can use it</th><td><b>Members only</b></td><td>Anyone near Baton Rouge</td></tr>
                   <tr><th scope="row">Who buys it</th><td>A direct buyer. We're the broker.</td><td>We do</td></tr>
@@ -1087,7 +1086,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
                   <tr><th scope="row">Paid</th><td>In a few days, after the buyer inspects it and pays</td><td>Same day</td></tr>
                   <tr><th scope="row">Details</th><td>Exact, including IMEI</td><td>Just the basics</td></tr>
                   <tr data-in="paid"><th scope="row">Membership</th><td><span class="mem-price"></span>, one time<span class="mem-sale"> (holiday price)</span></td><td>Not needed</td></tr>
-                  <tr data-in="free"><th scope="row">Membership</th><td><b>$0 right now</b><br><span class="mem-waived"></span></td><td>Not needed</td></tr>
+                  <tr data-in="free"><th scope="row">Membership</th><td><b class="mem-waived"></b></td><td>Not needed</td></tr>
                   <tr data-in="paid"><th scope="row">If you go ahead</th><td>We keep a 3% success fee</td><td>No fee</td></tr>
                   <tr data-in="free"><th scope="row">When it sells</th><td>We keep a 4% success fee</td><td>No fee</td></tr>
                   <tr><th scope="row">Shipping</th><td>You pay it. The cost depends on how you ship.</td><td>None</td></tr></tbody></table>
@@ -1407,7 +1406,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
 </main>
 <footer class="site-foot">
   <span>Baton Rouge + 15 miles · 225-503-2623</span>
-  <a class="join-link" href="join/" hidden>Join free</a>
+  <a class="join-link" href="join/" hidden>Become a member</a>
     <a class="member-link" href="account/" hidden>Member login</a>
   <a href="#privacy" id="privacyFromFooter">Privacy Policy</a>
 </footer>
@@ -1526,7 +1525,7 @@ const MARGIN = { pct: 0.25, min: 50, max: Infinity }; // opening offer: 25% unde
    People already in a deal can still send tracking and log in (DEALS_ON).
    Max stays hidden on the live site until webhook (where Max records are saved) is filled in, and payUrls too for the paid plan.
    Open the page with ?preview=max to see it before then; preview mode sends no leads and no pixel events. */
-const MAX = { plan: "free", most: 20, minExtra: 20, payUrls: {}, webhook: "https://ujbxgeppdjugzaetjnoj.supabase.co/functions/v1/cfp-max", terms: "broker-12", sheet: "facts-4", feeTerms: "fee-7" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
+const MAX = { plan: "free", most: 20, minExtra: 20, payUrls: {}, webhook: "https://ujbxgeppdjugzaetjnoj.supabase.co/functions/v1/cfp-max", terms: "broker-13", sheet: "facts-4", feeTerms: "fee-8" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
 const PREVIEW = !/(^|\.)cashforphones\.us$/.test(globalThis.location?.hostname) && new URLSearchParams(globalThis.location?.search).get("preview") === "max"; // never on the live site
 // The join page keeps its own copy of the regular price and saleTo: change JOIN in join/index.html with these
 const MEMBER = { sale: 3.99, regular: 49.99, saleTo: "2027-01-01T00:00-06:00" };
@@ -1534,7 +1533,7 @@ const onSale = (t = Date.now()) => t < Date.parse(MEMBER.saleTo), memberPrice = 
 const chiDate = t => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });
 const saleEnd = chiDate(Date.parse(MEMBER.saleTo) - 1), saleNext = chiDate(Date.parse(MEMBER.saleTo));
 /* One line on what joining costs right now, used everywhere */
-const memberOffer = () => free() ? `Holiday special: the ${usd(MEMBER.regular)} membership fee is waived until ${saleNext}. Join free.` : `Membership is ${usd(memberPrice())}${onSale() ? `, our holiday price through ${saleEnd}. It goes to ${usd(MEMBER.regular)} on ${saleNext}` : ""}. You pay once, and it covers all your phones.`;
+const memberOffer = () => free() ? `Membership is ${usd(MEMBER.regular)}. Holiday special: the fee is waived until ${saleNext}.` : `Membership is ${usd(memberPrice())}${onSale() ? `, our holiday price through ${saleEnd}. It goes to ${usd(MEMBER.regular)} on ${saleNext}` : ""}. You pay once, and it covers all your phones.`;
 const payLink = () => MAX.payUrls[onSale() ? "sale" : "regular"];
 const DEALS_ON = PREVIEW || !!MAX.webhook, MAX_ON = PREVIEW || !!(MAX.webhook && (MAX.plan === "free" ? onSale() : payLink()));
 let plan = MAX.plan; // the plan this seller is on
@@ -2324,7 +2323,7 @@ async function stageMatch() {
   };
   tick(); matchTimer = setInterval(tick, 100);
 }
-const goLabel = box => free() ? "Become a member and lock in: $0" : `Become a member and lock in: ${money2(box.pay)}`;
+const goLabel = box => free() ? "Become a member and lock in" : `Become a member and lock in: ${money2(box.pay)}`;
 function stagePrice() {
   const box = bestBox(order); if (!box) return go(9);
   const w = priceWeek(), block = noMatchYet(), many = box.n > 1;
@@ -2366,7 +2365,7 @@ function countUp(el, to, ms = 900) {
   const t0 = performance.now(), go = t => { if (el.run !== me) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(go); };
   requestAnimationFrame(go);
 }
-const HOW_MAX = `<div data-in="paid"><p><b>Step 1: We find your match.</b> We search our network of direct buyers for one who's buying your phone at the best price in our network. We handle the buyer for you, so we don't share their name.</p><p><b>Step 2: You become a member.</b> That locks in your match. <span class="mem-offer"></span></p><p><b>Step 3: We broker the deal (3%).</b> Want to go ahead? You confirm your phone's details and sign. You get your VIP code and our signed invoice, you ship the phone and send us the tracking number, and the buyer checks it and pays. We take our 3% success fee out of that payment and send you the rest. You pay for shipping, standard or overnight.</p></div><div data-in="free"><p><b>Step 1: We find your match.</b> We search our network of direct buyers for one who's buying your phone at the best price in our network. We handle the buyer for you, so we don't share their name.</p><p><b>Step 2: You become a member.</b> That locks in your match. <span class="mem-offer"></span></p><p><b>Step 3: We broker the deal (4%).</b> Want to go ahead? You confirm your phone's details and sign. You get your VIP code and our signed invoice, you ship the phone and send us the tracking number, and the buyer checks it and pays. We take our 4% success fee out of that payment and send you the rest. You pay for shipping, standard or overnight.</p></div>`;
+const HOW_MAX = `<div data-in="paid"><p><b>Step 1: We find your match.</b> We search our network of direct buyers for one who's buying your phone at the best price in our network. You deal with us the whole way.</p><p><b>Step 2: You become a member.</b> That locks in your match. <span class="mem-offer"></span></p><p><b>Step 3: We broker the deal (3%).</b> Want to go ahead? You confirm your phone's details and sign. You get your VIP code and our signed invoice, you ship the phone and send us the tracking number, and the buyer checks it and pays. We take our 3% success fee out of that payment and send you the rest. You pay for shipping, standard or overnight.</p></div><div data-in="free"><p><b>Step 1: We find your match.</b> We search our network of direct buyers for one who's buying your phone at the best price in our network. You deal with us the whole way.</p><p><b>Step 2: You become a member.</b> That locks in your match. <span class="mem-offer"></span></p><p><b>Step 3: We broker the deal (4%).</b> Want to go ahead? You confirm your phone's details and sign. You get your VIP code and our signed invoice, you ship the phone and send us the tracking number, and the buyer checks it and pays. We take our 4% success fee out of that payment and send you the rest. You pay for shipping, standard or overnight.</p></div>`;
 /* Fact sheet: every answer the seller gave about each phone. They confirm it before they sign, and get a copy by email.
    It must not try to waive our duty to pass on money we collect. */
 function factRows(it) {
@@ -2424,7 +2423,7 @@ const promiseFields = (at, n, imeis = []) => ({ not_stolen_promise: "yes", not_s
 /* This says what we do. What the buyer does with a box that lacks these needs the buyer's agreement first */
 const boxRule = () => "Your box must have three things: your VIP seller code on the outside, the \"c/o Cash for Phones Louisiana\" line in the address, and our signed invoice inside. If any of them is missing, the box isn't part of this deal: we won't claim it with the buyer, collect a payment for you, or step in if something goes wrong. Once you ship, send us the UPS or FedEx tracking number the same day. We share it with the buyer so they know your box is coming. Until we have it, the box isn't part of this deal.";
 const termsVersion = () => MAX.terms + (free() ? "-free" : "");
-const PAY_LINE = n => `Your ${money2(joinFee())} membership covers your search and locks in this match. You pay it once, and it covers all your phones. We handle the buyer for you, so we don't share their name. It isn't a payment for the sale of your phone${n > 1 ? "s" : ""}. No refunds.`;
+const PAY_LINE = n => `Your ${money2(joinFee())} membership covers your search and locks in this match. You pay it once, and it covers all your phones. You deal with us the whole way. It isn't a payment for the sale of your phone${n > 1 ? "s" : ""}. No refunds.`;
 const REVEAL = "I agree. Make me a member and lock in my match now.";
 const feeTerms = () => `${PAY_LINE(order.length)} ${REVEAL}`;
 /* The broker agreement. Change MAX.terms whenever the text changes, because the version is saved with each signature */
@@ -2433,7 +2432,7 @@ function termsHtml() {
   const sec = [
     ["1. What we are", "Cash for Phones Louisiana (\"we\") is your broker. We are not buying your phone. The sale is between you and the direct buyer, and you own the phone until the buyer accepts it."],
     ["2. Your phones and price", `${phones}<br>Prices are from the buyer's list dated ${esc(PRICES.source_date)}. The fact sheet you confirmed for order ${esc(vip)} is part of this agreement.`],
-    ["3. " + (free() ? "What you asked us to do" : "The two parts"), free() ? "We searched our network and found a direct buyer whose current list has your phone. We guarantee the match and price were accurate when we showed them to you. You are asking us to go ahead and broker the sale to that buyer. Your membership was free when you joined." : `Part 1 is done. We searched our network, found a direct buyer whose current list has your phone, and you became a member for ${pay} to lock in that match. The membership is one time and covers all your phones. We guarantee the match and price were accurate when you locked them in. No refunds. Part 2 is this agreement. You are asking us to go ahead and broker the sale to that buyer, and we keep 3%. The two are separate.`],
+    ["3. " + (free() ? "What you asked us to do" : "The two parts"), free() ? "We searched our network and found a direct buyer whose current list has your phone. We guarantee the match and price were accurate when we showed them to you. You are asking us to go ahead and broker the sale to that buyer. The membership fee was waived when you joined." : `Part 1 is done. We searched our network, found a direct buyer whose current list has your phone, and you became a member for ${pay} to lock in that match. The membership is one time and covers all your phones. We guarantee the match and price were accurate when you locked them in. No refunds. Part 2 is this agreement. You are asking us to go ahead and broker the sale to that buyer, and we keep 3%. The two are separate.`],
     ["4. What we do", "We matched your phone to a buyer at the price on their current list. Before you ship, we check that price again. We handle the buyer for you, so we don't share their name or contact details. The match is not a promise that the buyer has seen, approved or reserved your phone. We give you shipping instructions made for your phone, share your tracking number with the buyer and have the box received under our account with them. Then we collect the payment and pay you."],
     ["5. We collect the payment for you", "You appoint us as your agent to collect the buyer's payment, and you authorize us to tell buyers that we accept payment for you. When the buyer pays us, the buyer has paid you and owes you nothing more, even if we failed to pay you. We would still owe you the money."],
     ["6. What the sale costs", `${free() ? "You owe us no fee unless the buyer pays. When they do, we keep 4%" : "We keep 3%"} of the final sale price. Shipping is not included. You choose how to ship and pay for it, and for return shipping if a phone comes back. If the buyer gives a shipping credit, we pass it on to you.`],
@@ -2546,7 +2545,7 @@ function packageHtml(p) {
 /* The same deal kit as plain text, saved with the signature so it can be sent again. The shipping address is never in this page, and no email names the buyer */
 function packageText(p) {
   const num = x => x.map((t, i) => `${i + 1}. ${t}`).join("\n");
-  return [`YOU SAID GO AHEAD\n${free() ? "Your match is locked in, and your membership is free. We broker the sale and keep 4% once your phone sells." : "Step 1 is done: your match is locked in. This is step 2: we broker the sale and keep 3%."} Everything you need to ship is below.`, `YOUR VIP SELLER CODE: ${p.code}\nIt's private and made for this order only. Write it on the box. It tells the buyer whose phone it is and which price you accepted.\n${boxRule()}`, `BEFORE YOU SHIP\n${num(p.first)}`, ...p.phones.map(x => `${x.title.toUpperCase()} (${x.code})\n${x.line}\nIMEI or serial ${x.imei}. Buyer's price ${fmt(x.gross)}, you get ${money2(x.net)}.${x.notes ? `\nYour note to the buyer: ${x.notes}` : ""}\n\nReset it\n${num(x.reset)}\n\nPack it\n${num(x.pack)}`), `CLOSE AND SEND THE BOX\n${num(p.box)}`, `WHEN TO SHIP\n${p.timing.join("\n")}`, `AFTER YOU SHIP\nSend us your tracking number here: ${trackUrl()}\nWe share it with the buyer, then update you at each step.`, `HOW YOU GET PAID\n${p.paid.join("\n")}`].join("\n\n");
+  return [`YOU SAID GO AHEAD\n${free() ? "Your match is locked in, and your membership fee is waived. We broker the sale and keep 4% once your phone sells." : "Step 1 is done: your match is locked in. This is step 2: we broker the sale and keep 3%."} Everything you need to ship is below.`, `YOUR VIP SELLER CODE: ${p.code}\nIt's private and made for this order only. Write it on the box. It tells the buyer whose phone it is and which price you accepted.\n${boxRule()}`, `BEFORE YOU SHIP\n${num(p.first)}`, ...p.phones.map(x => `${x.title.toUpperCase()} (${x.code})\n${x.line}\nIMEI or serial ${x.imei}. Buyer's price ${fmt(x.gross)}, you get ${money2(x.net)}.${x.notes ? `\nYour note to the buyer: ${x.notes}` : ""}\n\nReset it\n${num(x.reset)}\n\nPack it\n${num(x.pack)}`), `CLOSE AND SEND THE BOX\n${num(p.box)}`, `WHEN TO SHIP\n${p.timing.join("\n")}`, `AFTER YOU SHIP\nSend us your tracking number here: ${trackUrl()}\nWe share it with the buyer, then update you at each step.`, `HOW YOU GET PAID\n${p.paid.join("\n")}`].join("\n\n");
 }
 let signSaved = true; // false when the signature didn't reach us
 function stagePackage() {
@@ -2746,7 +2745,7 @@ $("#mxAdd").addEventListener("click", () => { path = "max"; Object.assign(state,
 $("#mxRecheck").addEventListener("click", recheck);
 $("#mxBuyer").addEventListener("click", e => { if (e.target.closest("[data-unlock]")) $("#mxAccept").click(); });
 setInterval(holdTick, 1000); document.addEventListener("visibilitychange", holdTick);
-/* Someone already logged in: no "Join free", and their quote starts with the name, number and email on their account */
+/* Someone already logged in: no "Become a member" link, and their quote starts with the name, number and email on their account */
 let member = null;
 const fillMember = () => { if (member && !who) [["#c-name", member.name], ["#c-phone", member.phone], ["#c-email", member.email]].forEach(([q, t]) => { if (!$(q).value) { $(q).value = t; syncFilled($(q)); } }); };
 function memberHere() {
@@ -2984,10 +2983,10 @@ if (MAX_ON) {
   $("#v-faq .faq").insertAdjacentHTML("afterbegin", `
     <details><summary>Why do you offer both Max and cash?</summary><p>We're in the phone business, and our goal is to get you the best price available. Some people want cash today. Others would rather wait a few days and get more. With cash, we buy your phone, take on the risk and resell it, so we pay less. With Max, you ship it to a direct buyer <span data-in="paid">and we just earn 3% of the sale, so</span><span data-in="free">and we just earn 4% once it sells, so</span> more of the money goes to you.</p></details>
     <details><summary>What is the Max offer?</summary><p>It's a brokered sale to a buyer in our direct buyer network. Our buyers buy phones in bulk. We bring sellers together, match your exact phone with a buyer, show you the price and handle the payment. You ship the phone. We're your broker, not the buyer. We don't claim to compare every buyer in the country.</p></details>
-    <details data-in="free"><summary>How do I become a member?</summary><p>Max is only for members, and joining is $0 right now. You can <a href="join/">see what members get and join</a> anytime, or get your Max quote first, which is free to see, and sign up when you like the price. <span class="mem-offer"></span></p></details>
+    <details data-in="free"><summary>How do I become a member?</summary><p>Max is only for members. You can <a href="join/">see what members get and join</a> anytime, or get your Max quote first, which is free to see, and sign up when you like the price. <span class="mem-offer"></span></p></details>
     <details><summary>What do I pay?</summary><p data-in="paid"><span class="mem-offer"></span> If you then go ahead with a sale, we keep a 3% success fee from it. Shipping is not included. You choose standard or overnight and pay for it. You see all of it before you pay anything.</p><p data-in="free"><span class="mem-offer"></span> When the buyer pays for your phone, we keep a 4% success fee and send you the rest. If it doesn't sell, you don't owe us a fee. Shipping is not included. You choose standard or overnight and pay for it, and you pay return shipping if a phone comes back.</p></details>
     <details><summary>Are the buyers real?</summary><p>Yes. We promise in the agreement that your buyer is a real business that buys phones, and that the price comes from its current price list.</p></details>
-    <details><summary>Will you tell me who the buyer is?</summary><p>No. We handle the buyer for you, so we don't share their name. They buy through us, and we set up the whole sale.</p></details>
+    <details><summary>Who is the buyer?</summary><p>You deal with us the whole way. We match your phone with a direct buyer in our network, set up the deal and pay you once it's done.</p></details>
     <details><summary>Is the Max price guaranteed?</summary><p>No. The buyer decides the final price when the phone arrives. It should match if your details are right and the buyer's price list hasn't changed. If the buyer offers less, you choose: take it, or get the phone back and pay the return shipping.</p></details>
     <details><summary>What is the VIP seller code?</summary><p>It's a private code made for your order. Our buyers buy in bulk, so the code on your box tells them whose phone it is and which price you accepted. Your box also needs the c/o line and our signed invoice inside. If any of the three is missing, the box isn't part of the deal, and we won't claim it or collect a payment for you.</p></details>
     <details data-in="paid"><summary>Can I get my membership payment back?</summary><p>No refunds. It covers your search and locks in your match. It isn't a payment for the sale of your phone.</p></details>`);

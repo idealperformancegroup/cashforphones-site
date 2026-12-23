@@ -63,7 +63,7 @@ The Max steps: phone details, matching, exact quote, pay to lock in the match, t
 To lock in a Max deal, a seller becomes a member: they set a password and can log in at `/account/` to see where the deal stands. The owner logs in at the same address and gets a page to change each deal's steps.
 
 - `account/account.js` draws the "Become a member" step (`CFPAccount.mount`) and talks to Supabase. `account/index.html` is the login, the status page and the owner's page. Preview with `?demo=login`, `?demo=new`, `?demo=seller` or `?demo=owner` on a local copy; the live site ignores it.
-- **Joining without a quote.** `/join/` explains the membership and lets anyone join free with a name, email, mobile number and password. They show up in the People tab as "Joined, no quote yet". The page stops offering free joining at `JOIN.freeTo` in `join/index.html`, which must match `MEMBER.saleTo` in `index.html`. Its form saves nothing on a local copy or preview. A member who is logged in locks in later deals with that same account.
+- **Joining without a quote.** `/join/` explains the membership and lets anyone join with a name, email, mobile number and password. They show up in the People tab as "Joined, no quote yet". The page closes at `JOIN.freeTo` in `join/index.html`, which must match `MEMBER.saleTo` in `index.html`. Its form saves nothing on a local copy or preview. A member who is logged in locks in later deals with that same account.
 - `supabase/` holds the database setup and the sign-up function. All names start with `cfp_` because the Supabase project is shared.
 - **Who sees what.** Row level security lets a seller read only their own rows. Nobody writes to a table directly. A seller's browser can only report "signed" and "shipped"; every other step is set by an owner. Owners are the logins listed in `cfp_owners`, added by hand.
 - **What is saved:** name, email, mobile number, model, short description, what the seller gets, and tracking. The member tables never hold an IMEI or payout details. Those are only in `cfp_max_posts` (below).
@@ -73,5 +73,5 @@ To lock in a Max deal, a seller becomes a member: they set a password and can lo
 - **Forgot password:** the owner makes a one-time link on the owner's page and texts it to the number on the account.
 - **Max intake.** `cfp-max` saves every post the Max steps send into `cfp_max_posts`, which only an owner can read (People tab). Set the secret `GHL_MAX_WEBHOOK` to send a copy to GoHighLevel. A new `progress` value must be added to `STEPS` in that function and `GOT_TO` in `account/index.html`.
 - **Shipping address.** The owner types it under Settings. `CFPAccount.shipTo(ref)` returns it only to a member whose deal is locked and signed. Never put it in this repo, and never include the buyer's name.
-- **Free membership.** Whoever joins while `fee_waived` is on stays a member after the fee starts.
+- **Waived fee.** Never write "Join free" or "$0": the fee is $49.99 and waived for now. Whoever joins while `fee_waived` is on stays a member after the fee starts.
 - Don't add the Meta Pixel or other tracking to `/account/`.
