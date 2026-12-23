@@ -199,7 +199,19 @@ function ownerView(deals, api = A.owner) {
   });
   show(ownerTabs("deals", api), el("h1", { textContent: "Seller deals" }), el("p", { className: "lead", textContent: deals.length ? "Tap a step when it happens. Tap it again to undo it. Check the price in People before you pay anyone." : "No sellers have locked in a deal yet." }), ...cards);
 }
-async function home() { if (await A.owner.is()) ownerView(await A.owner.list()); else sellerView(await A.deals()); }
+/* Someone who logged in with a login from another of our apps isn't a member yet, so ask for the two things we need */
+function finishView() {
+  out.hidden = false;
+  const name = el("input", { autocomplete: "name", maxLength: 80, required: true }), phone = el("input", { type: "tel", inputMode: "tel", autocomplete: "tel", maxLength: 30, required: true }), n = note(), btn = el("button", { className: "btn btn-primary", type: "submit", textContent: "Become a member" });
+  const form = el("form", { className: "card", noValidate: true }, el("label", {}, "Your full name", name), el("label", {}, "Mobile number", phone), n, btn);
+  form.onsubmit = e => {
+    e.preventDefault(); const digits = phone.value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, ""), bad = !/\S+\s+\S+/.test(name.value.trim()) ? [name, "Enter your first and last name."] : !/^\d{10}$/.test(digits) ? [phone, "Enter a 10-digit mobile number."] : null;
+    if (bad) { n.className = "note"; n.textContent = bad[1]; n.hidden = false; return bad[0].focus(); }
+    busy(btn, n, async () => { await A.beMember({ name: name.value.trim(), phone: digits }); sellerView(await A.deals(), name.value.trim().split(/\s+/)[0]); });
+  };
+  show(el("h1", { textContent: "Finish becoming a member" }), el("p", { className: "lead", textContent: "Your login works. We just need your name and mobile number." }), form, help());
+}
+async function home() { if (await A.owner.is()) return ownerView(await A.owner.list()); if (!await A.profile()) return finishView(); sellerView(await A.deals()); }
 async function start() {
   if (DEMO) return demo();
   if (RESET) return resetView();
