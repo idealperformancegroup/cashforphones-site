@@ -3008,9 +3008,19 @@ function show(id) {
   $(".sweep").animate([{ left: dir > 0 ? "100%" : "0%", opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .85 }, { left: dir > 0 ? "0%" : "100%", opacity: 0 }], { duration: ms, easing: ease });
   anim.onfinish = () => { from.getAnimations().forEach(a => a.cancel()); done(); };
 }
+/* "Get my offer" and "Get a quote": bring the phone picker to the seller, or their open quote if they already started one */
+function startQuote() {
+  closeMenu();
+  if (busy) return;
+  if (cur !== "quote") { show("quote"); return; }
+  const box = state.brand ? $("#panel") : intro;
+  box.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  if (!state.brand) { hidePaused(); if (peeked) unpeek(); $("#kinds .kind").focus({ preventScroll: true }); }
+  if (!reduce) box.animate([{ boxShadow: "0 0 0 0 rgba(90,45,210,.55)" }, { boxShadow: "0 0 0 18px rgba(90,45,210,0)" }], { duration: 700, iterations: 2 });
+}
 function openMenu() { const m = $("#mnav"); m.hidden = false; if (!reduce) m.animate([{ opacity: 0, transform: "scale(1.03)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); }
 function closeMenu() { $("#mnav").hidden = true; }
-document.addEventListener("click", e => { const a = e.target.closest("[data-v]"); if (a) { e.preventDefault(); show(a.dataset.v); } });
+document.addEventListener("click", e => { const a = e.target.closest("[data-v]"); if (a) { e.preventDefault(); a.dataset.v === "quote" && !a.classList.contains("brand") ? startQuote() : show(a.dataset.v); } });
 $("#menuBtn").addEventListener("click", openMenu);
 $("#menuClose").addEventListener("click", closeMenu);
 addEventListener("resize", moveInd);
