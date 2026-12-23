@@ -398,6 +398,10 @@ body { overflow: hidden; }
 .nav-links a.on { color: var(--primary); }
 .nav-ind { position: absolute; bottom: -2px; left: 0; width: 0; height: 3px; border-radius: 3px; background: var(--primary); transition: left .5s cubic-bezier(.7,0,.3,1), width .5s cubic-bezier(.7,0,.3,1); pointer-events: none; }
 .nav-right { display: flex; gap: 10px; align-items: center; }
+.nav-text { padding: 11px 6px; font-weight: 600; font-size: 15px; color: var(--body); text-decoration: none; white-space: nowrap; } .nav-text:hover { color: var(--primary); }
+.nav-right .btn { white-space: nowrap; }
+@media (max-width: 1100px) { .nav-right .nav-text { display: none; } }
+@media (max-width: 1000px) { .nav-right .join-link { display: none; } } /* no room beside Get my offer: it's in the phone menu and the footer */
 .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); place-items: center; }
 .mnav { position: fixed; inset: 0; z-index: 30; background: rgba(246,245,250,.97); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 24px max(24px, env(safe-area-inset-right, 0px)) 24px max(24px, env(safe-area-inset-left, 0px)); }
 .mnav a { font-family: var(--f-display); font-weight: 800; font-size: 30px; color: var(--ink); text-decoration: none; padding: 8px 0; }
@@ -943,6 +947,8 @@ input:-webkit-autofill { animation-name: onautofillstart; }
       <span class="nav-ind" aria-hidden="true"></span>
     </nav>
     <div class="nav-right">
+      <a class="nav-text member-link" href="account/" hidden>Member login</a>
+      <a class="btn btn-ghost join-link" href="join/" hidden>Join free</a>
       <a class="btn btn-primary" href="#quote" data-v="quote">Get my offer</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -956,6 +962,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
     <a href="#promise" data-v="promise">Our promise</a>
     <a href="#compare" data-v="compare">Why us</a>
     <a href="#faq" data-v="faq">FAQ</a>
+    <a class="join-link" href="join/" hidden>Join free</a>
     <a class="member-link" href="account/" hidden>Member login</a>
 </div>
 
@@ -1071,7 +1078,7 @@ input:-webkit-autofill { animation-name: onautofillstart; }
               <details class="news" id="pickWhy"><summary>What's the difference?</summary>
                 <p id="pickGap"></p>
                 <div class="mx-note join" data-in="free"><b>Max is only for members. Joining is $0 right now.</b><br>How to become a member:
-                  <ol><li>Get your Max quote. Anyone can see it for free.</li><li>Like the price? Sign up with your email and a password. That makes you a member.</li><li>Your deal is locked in, and you can log in to see where it stands.</li></ol>
+                  <ol><li>Get your Max quote. Anyone can see it for free.</li><li>Like the price? Sign up with your email and a password. That makes you a member. You can also <a href="join/" target="_blank" rel="noopener">see what members get and join first</a>.</li><li>Your deal is locked in, and you can log in to see where it stands.</li></ol>
                   <p class="mem-offer"></p></div>
                 <table class="pick-t"><thead><tr><td></td><th scope="col">Max quote</th><th scope="col">Cash today</th></tr></thead><tbody>
                   <tr data-in="free"><th scope="row">Who can use it</th><td><b>Members only</b></td><td>Anyone near Baton Rouge</td></tr>
@@ -1400,7 +1407,8 @@ input:-webkit-autofill { animation-name: onautofillstart; }
 </main>
 <footer class="site-foot">
   <span>Baton Rouge + 15 miles · 225-503-2623</span>
-  <a class="member-link" href="account/" hidden>Member login</a>
+  <a class="join-link" href="join/" hidden>Join free</a>
+    <a class="member-link" href="account/" hidden>Member login</a>
   <a href="#privacy" id="privacyFromFooter">Privacy Policy</a>
 </footer>
 </div>
@@ -1520,6 +1528,7 @@ const MARGIN = { pct: 0.25, min: 50, max: Infinity }; // opening offer: 25% unde
    Open the page with ?preview=max to see it before then; preview mode sends no leads and no pixel events. */
 const MAX = { plan: "free", most: 20, minExtra: 20, payUrls: {}, webhook: "https://ujbxgeppdjugzaetjnoj.supabase.co/functions/v1/cfp-max", terms: "broker-12", sheet: "facts-4", feeTerms: "fee-7" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
 const PREVIEW = !/(^|\.)cashforphones\.us$/.test(globalThis.location?.hostname) && new URLSearchParams(globalThis.location?.search).get("preview") === "max"; // never on the live site
+// The join page keeps its own copy of the regular price and saleTo: change JOIN in join/index.html with these
 const MEMBER = { sale: 3.99, regular: 49.99, saleTo: "2027-01-01T00:00-06:00" };
 const onSale = (t = Date.now()) => t < Date.parse(MEMBER.saleTo), memberPrice = () => onSale() ? MEMBER.sale : MEMBER.regular, usd = n => "$" + n.toFixed(2);
 const chiDate = t => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });
@@ -2196,7 +2205,7 @@ function stage(n, match = false) {
 const colorCuts = () => [...new Set((PRICES.network || []).flatMap(b => Object.keys(b[state.brand]?.[state.model]?.colors || {})))];
 function stageDetails() {
   const used = state.usage === 2, iphone = state.brand === "iphone", cuts = state.lock ? colorCuts() : [], tablet = state.brand === "ipad";
-  $("#mxDetails").reset(); $("#mxWho").hidden = !!who; document.querySelectorAll("#mxDetails .is-invalid").forEach(x => setInvalid(x, false)); $("#mxNo").hidden = true;
+  $("#mxDetails").reset(); fillMember(); $("#mxWho").hidden = !!who; document.querySelectorAll("#mxDetails .is-invalid").forEach(x => setInvalid(x, false)); $("#mxNo").hidden = true;
   $("#mxModel").textContent = [state.model, ...answerLabels()].join(" · ");
   $("#mxCarrierF").hidden = !state.lock; $("#mxCarrierL").textContent = state.lock === 2 ? "Which carrier is it on?" : "Locked to which carrier?"; $("#mxOwe").hidden = state.lock !== 2;
   $("#mxColorF").hidden = !cuts.length; $("#mxColorTextF").hidden = !!cuts.length;
@@ -2737,9 +2746,17 @@ $("#mxAdd").addEventListener("click", () => { path = "max"; Object.assign(state,
 $("#mxRecheck").addEventListener("click", recheck);
 $("#mxBuyer").addEventListener("click", e => { if (e.target.closest("[data-unlock]")) $("#mxAccept").click(); });
 setInterval(holdTick, 1000); document.addEventListener("visibilitychange", holdTick);
+/* Someone already logged in: no "Join free", and their quote starts with the name, number and email on their account */
+let member = null;
+const fillMember = () => { if (member && !who) [["#c-name", member.name], ["#c-phone", member.phone], ["#c-email", member.email]].forEach(([q, t]) => { if (!$(q).value) { $(q).value = t; syncFilled($(q)); } }); };
+function memberHere() {
+  if (PREVIEW || !window.CFPAccount?.loggedIn()) return;
+  document.querySelectorAll(".join-link").forEach(x => x.hidden = true); document.querySelectorAll(".member-link").forEach(x => x.textContent = "My account");
+  CFPAccount.profile().then(p => { member = p; fillMember(); }).catch(() => {}); // the form still works by hand
+}
 /* The seller account. account.js draws the form in #mxAccount and calls onDone once they have an account and the deal is saved.
    It runs when a seller locks in their match, on both plans. It never gets the IMEI, the buyer's price or the shipping address. While ACCOUNT_JS is empty, sellers go straight on */
-if (DEALS_ON && ACCOUNT_JS) { const el = document.createElement("script"); el.src = ACCOUNT_JS; document.head.appendChild(el); }
+if (DEALS_ON && ACCOUNT_JS) { const el = document.createElement("script"); el.src = ACCOUNT_JS; el.onload = memberHere; document.head.appendChild(el); }
 function accountStep(next) {
   if (!ACCOUNT_JS && !window.CFPAccount) return next();
   document.querySelectorAll(".mx-stage").forEach(x => x.hidden = x.dataset.mx !== "8"); $("#panel").scrollTop = 0; $("#stepLabel").textContent = "Max sale \u00b7 Your account"; $("#mxAccountH").focus({ preventScroll: true });
@@ -2945,6 +2962,7 @@ document.querySelectorAll(".pills").forEach(g => g.addEventListener("click", e =
 ["iphone", "samsung", "ipad"].forEach(k => { if (window.PRICES?.[k]) { CATALOG[k].models = Object.keys(PRICES[k]).map(n => [n, bestQuote(k, n)]); KIND_RANGE[k] = "Up to " + fmt(Math.max(...CATALOG[k].models.map(m => m[1]))); } });
 /* Site copy that only applies once Max is on. The page text stays as it is until then. */
 if (DEALS_ON && ACCOUNT_JS && !PREVIEW) document.querySelectorAll(".member-link").forEach(x => x.hidden = false);
+if (MAX_ON && ACCOUNT_JS && !PREVIEW && free() && onSale()) document.querySelectorAll(".join-link").forEach(x => x.hidden = false); // free joining ends with the holiday price
 if (MAX_ON) {
   $("#privacyClose").insertAdjacentHTML("beforebegin", "<p>If you sell through Max, we share your phone's details, IMEI and fact sheet with the direct buyer, and we use your contact and payment details to run the sale and pay you. Your open quote is kept in this browser tab until you close it.</p><p>When you become a member, we save your name, email, mobile number and deal details so you can log in and check your deal's status. We also email you member deals and ways to make money. You can unsubscribe anytime.</p><p>If you sign up for our newsletter, we email you ways to make money, phone deals and updates until you unsubscribe with the link in any email.</p>");
   const put = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
@@ -2966,7 +2984,7 @@ if (MAX_ON) {
   $("#v-faq .faq").insertAdjacentHTML("afterbegin", `
     <details><summary>Why do you offer both Max and cash?</summary><p>We're in the phone business, and our goal is to get you the best price available. Some people want cash today. Others would rather wait a few days and get more. With cash, we buy your phone, take on the risk and resell it, so we pay less. With Max, you ship it to a direct buyer <span data-in="paid">and we just earn 3% of the sale, so</span><span data-in="free">and we just earn 4% once it sells, so</span> more of the money goes to you.</p></details>
     <details><summary>What is the Max offer?</summary><p>It's a brokered sale to a buyer in our direct buyer network. Our buyers buy phones in bulk. We bring sellers together, match your exact phone with a buyer, show you the price and handle the payment. You ship the phone. We're your broker, not the buyer. We don't claim to compare every buyer in the country.</p></details>
-    <details data-in="free"><summary>How do I become a member?</summary><p>Max is only for members, and joining is $0 right now. Get your Max quote first, which is free to see. If you like the price, sign up with your email and a password, and you're a member. <span class="mem-offer"></span></p></details>
+    <details data-in="free"><summary>How do I become a member?</summary><p>Max is only for members, and joining is $0 right now. You can <a href="join/">see what members get and join</a> anytime, or get your Max quote first, which is free to see, and sign up when you like the price. <span class="mem-offer"></span></p></details>
     <details><summary>What do I pay?</summary><p data-in="paid"><span class="mem-offer"></span> If you then go ahead with a sale, we keep a 3% success fee from it. Shipping is not included. You choose standard or overnight and pay for it. You see all of it before you pay anything.</p><p data-in="free"><span class="mem-offer"></span> When the buyer pays for your phone, we keep a 4% success fee and send you the rest. If it doesn't sell, you don't owe us a fee. Shipping is not included. You choose standard or overnight and pay for it, and you pay return shipping if a phone comes back.</p></details>
     <details><summary>Are the buyers real?</summary><p>Yes. We promise in the agreement that your buyer is a real business that buys phones, and that the price comes from its current price list.</p></details>
     <details><summary>Will you tell me who the buyer is?</summary><p>No. We handle the buyer for you, so we don't share their name. They buy through us, and we set up the whole sale.</p></details>

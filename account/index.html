@@ -72,6 +72,8 @@ input:focus, textarea:focus { border-color: var(--primary); outline: none; }
 .toggles button[aria-pressed=true] { background: var(--good); border-color: var(--good); color: #fff; }
 .toggles button.stop[aria-pressed=true] { background: var(--bad); border-color: var(--bad); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
+a.btn { display: grid; place-items: center; text-align: center; text-decoration: none; }
+.swap { margin-top: 18px; text-align: center; color: var(--ink); }
 .foot { margin-top: 24px; text-align: center; font-size: 14px; color: var(--muted); }
 </style>
 </head>
@@ -82,7 +84,7 @@ input:focus, textarea:focus { border-color: var(--primary); outline: none; }
 <script>
 const A = window.CFPAccount, main = document.getElementById("main"), out = document.getElementById("out");
 const LIVE = /(^|\.)cashforphones\.us$/.test(location.hostname);
-const DEMO = !LIVE && (new URLSearchParams(location.search).get("demo") || ""); // "seller" or "owner": made-up deals for the preview, never on the live site
+const DEMO = !LIVE && (new URLSearchParams(location.search).get("demo") || ""); // "login", "new", "seller" or "owner": made-up deals for the preview, never on the live site
 // The one-time password link is taken out of the address bar right away
 const RESET = (location.hash.match(/^#reset=([\w-]+)$/) || [])[1]; if (RESET) history.replaceState(null, "", location.pathname);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; }; // text only, never HTML: names and notes come from people
@@ -101,7 +103,7 @@ function logInView(message) {
   const n = note(message), btn = el("button", { className: "btn btn-primary", type: "submit", textContent: "Log in" });
   const form = el("form", { className: "card", noValidate: true }, el("label", {}, "Email", email), el("label", {}, "Password", pass), n, btn, el("p", { className: "small", textContent: "Forgot your password? Text us at 225-503-2623 and we'll send a link to the number on your account." }));
   form.onsubmit = e => { e.preventDefault(); if (!A.EMAIL.test(email.value.trim()) || !pass.value) { n.className = "note"; n.textContent = "Enter your email and password."; n.hidden = false; return; } busy(btn, n, async () => { await A.logIn(email.value, pass.value); await home(); }); };
-  show(el("h1", { textContent: "Member login" }), el("p", { className: "lead", textContent: "See where your deal stands. Use the email and password you made when you joined." }), form, help());
+  show(el("h1", { textContent: "Member login" }), el("p", { className: "lead", textContent: "See where your deal stands. Use the email and password you made when you joined." }), form, el("p", { className: "swap" }, "Not a member yet? ", el("a", { href: "../join/", textContent: "See what members get and join" })), help());
 }
 function resetView() {
   const pass = el("input", { type: "password", autocomplete: "new-password", required: true, maxLength: 72 }), n = note(), btn = el("button", { className: "btn btn-primary", type: "submit", textContent: "Save my new password" });
@@ -140,9 +142,12 @@ function dealCard(d) {
     shipBox(d),
     d.tracking ? el("p", { className: "small", textContent: `Tracking: ${[d.carrier, d.tracking].filter(Boolean).join(" ")}` }) : null);
 }
-function sellerView(deals) {
+// The join page leaves the first name here, for one welcome
+const welcome = () => { try { const n = sessionStorage.getItem("cfpJoined"); sessionStorage.removeItem("cfpJoined"); return n; } catch (e) { return null; } };
+function sellerView(deals, joined = welcome()) {
   out.hidden = false;
-  show(el("h1", { textContent: "Your deals" }), el("p", { className: "lead", textContent: deals.length ? "This page updates as your deal moves along." : "You don't have a deal yet." }), ...deals.map(dealCard), deals.length ? null : el("a", { href: "../", textContent: "Get a price for your phone" }), help());
+  const start = deals.length ? null : el("section", { className: "deal" }, el("h2", { textContent: "Sell a phone with Max" }), el("p", { textContent: "Tell us about your phone and see your price. If you like it, lock it in with this account. Your deal then shows up here, so you can follow it until you're paid." }), el("a", { className: "btn btn-primary", href: "../#quote", textContent: "Get my Max quote" }));
+  show(el("h1", { textContent: joined ? `Welcome, ${joined}. You're a member.` : "Your deals" }), el("p", { className: "lead", textContent: deals.length ? "This page updates as your deal moves along." : "You don't have a deal yet." }), ...deals.map(dealCard), start, help());
 }
 /* The owner's other two pages: everyone who started a Max quote, and the settings */
 function ownerTabs(now, api) {
@@ -150,7 +155,7 @@ function ownerTabs(now, api) {
   Object.entries({ deals: "Deals", people: "People", settings: "Settings" }).forEach(([k, label]) => { const b = el("button", { className: "btn btn-ghost", type: "button", textContent: label }); b.setAttribute("aria-pressed", k === now); b.onclick = () => busy(b, n, go[k]); bar.append(b); });
   return el("div", {}, bar, n);
 }
-const GOT_TO = { "max-quoted": "Saw a price", "max-needs-buyer-answer": "Needs a buyer answer", "max-no-match": "No match", "max-saw-match": "Saw the match", "max-unlock-clicked": "Wants to lock in", "max-account": "Became a member", "max-checkout": "Went to pay", "max-paid": "Back from paying", "max-go-ahead": "Said go ahead", "max-fact-sheet": "Confirmed the fact sheet", "max-signed": "Signed", "max-tracking": "Sent tracking", newsletter: "Newsletter only" };
+const GOT_TO = { "max-quoted": "Saw a price", "max-needs-buyer-answer": "Needs a buyer answer", "max-no-match": "No match", "max-saw-match": "Saw the match", "max-unlock-clicked": "Wants to lock in", "max-account": "Became a member", "max-checkout": "Went to pay", "max-paid": "Back from paying", "max-go-ahead": "Said go ahead", "max-fact-sheet": "Confirmed the fact sheet", "max-signed": "Signed", "max-tracking": "Sent tracking", newsletter: "Newsletter only", joined: "Joined, no quote yet" };
 function peopleView(people, api) {
   const cards = people.map(p => {
     const n = note(), more = el("div"), btn = el("button", { className: "btn btn-ghost", type: "button", textContent: "Show everything saved" });
@@ -161,7 +166,7 @@ function peopleView(people, api) {
     return el("article", { className: "deal" }, el("div", { className: "top" }, el("h2", { textContent: p.name || p.email || "No name" }), el("span", { className: "pill" + (p.progress === "max-signed" || p.progress === "max-tracking" ? " done" : ""), textContent: GOT_TO[p.progress] || p.progress })),
       p.device ? el("p", { textContent: p.device }) : null, el("p", { className: "small", textContent: [p.ref, p.phone, p.email].filter(Boolean).join(" · ") }), el("p", { className: "small", textContent: `Last seen ${day(p.last_at)}` }), n, btn, more);
   });
-  show(ownerTabs("people", api), el("h1", { textContent: "Everyone who started" }), el("p", { className: "lead", textContent: people.length ? "Newest first, with people who stopped before joining. This has private details, so don't share it." : "Nobody has started a Max quote yet." }), ...cards);
+  show(ownerTabs("people", api), el("h1", { textContent: "Everyone who started" }), el("p", { className: "lead", textContent: people.length ? "Newest first, with people who stopped before joining. This has private details, so don't share it." : "Nobody has joined or started a Max quote yet." }), ...cards);
 }
 function settingsView(s, api) {
   const ship = el("textarea", { rows: 4, maxLength: 400, value: s.ship_to || "" }), free = el("input", { type: "checkbox", checked: s.fee_waived }), n = note(), btn = el("button", { className: "btn btn-primary", type: "submit", textContent: "Save" });
@@ -208,7 +213,7 @@ function demo() {
     { id: 1, user_id: 1, name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-7K4QX9", plan: "free", phones: [{ device: "iPhone 18 Pro", details: "256GB, like new, unlocked" }], seller_gets: 792, carrier: "UPS", tracking: "1Z999AA10123456784", message: "Your phone is due to arrive tomorrow by noon.", created_at: ago(30), locked_at: ago(30), signed_at: ago(29), shipped_at: ago(22) },
     { id: 2, user_id: 2, name: "Sample Seller", phone: "2255550100", email: "sample@example.com", ref: "VIP-3MR2TC", plan: "free", phones: [{ device: "iPhone 16", details: "128GB, good, carrier locked" }], seller_gets: 291, created_at: ago(2), locked_at: ago(2) }];
   const api = { leads: async () => [{ key: "a", ref: "VIP-7K4QX9", name: "Sample Seller", phone: "2255550100", email: "sample@example.com", device: "iPhone 18 Pro", progress: "max-signed", last_at: ago(20) }, { key: "b", ref: "VIP-9QXA47", name: "Sample Shopper", phone: "2255550101", email: "shopper@example.com", device: "iPhone 17", progress: "max-saw-match", last_at: ago(26) }], posts: async () => [{ at: ago(20), progress: "max-signed", body: { imei: "000000000000000", payout_method: "Zelle" } }], settings: async () => ({ ship_to: "", fee_waived: true }), saveSettings: async () => {}, list: async () => rows, step: async (id, k, on) => { rows.find(r => r.id === id)[k + "_at"] = on ? new Date().toISOString() : null; }, member: async (u, on) => rows.filter(r => r.user_id === u).forEach(r => { r.member_paid_at = on ? new Date().toISOString() : null; if (on) r.locked_at = r.locked_at || r.member_paid_at; }), note: async (id, m, g) => Object.assign(rows.find(r => r.id === id), { message: m, seller_gets: g }), passwordLink: async () => ({ link: "https://cashforphones.us/account/#reset=sample" }) };
-  DEMO === "owner" ? ownerView(rows, api) : DEMO === "login" ? logInView() : sellerView(rows);
+  DEMO === "owner" ? ownerView(rows, api) : DEMO === "login" ? logInView() : DEMO === "new" ? sellerView([], "Sample") : sellerView(rows);
 }
 out.onclick = async () => { if (DEMO) return logInView(); await A.logOut(); logInView(); };
 start();

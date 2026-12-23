@@ -1,4 +1,4 @@
-/* Seller accounts. Loaded by index.html (the "Become a member" step at lock-in) and by account/index.html (log in and deal status).
+/* Seller accounts. Loaded by index.html (the "Become a member" step at lock-in) and by account/index.html (log in and deal status) and join/index.html (membership page).
    The key below is Supabase's public key. It gives access to nothing by itself: the database only shows a seller their own deals. */
 (() => {
   const API = "https://ujbxgeppdjugzaetjnoj.supabase.co", KEY = "sb_publishable_2_1Vimy-g_EsCP5dpajzbA_fqR8uI_7", STORE = "cfpAccount";
@@ -60,14 +60,15 @@
     let mode = "new", busy = false;
     const lockIn = () => rpc("cfp_lock_in", { p_ref: deal.ref, p_plan: deal.plan, p_phones: deal.phones, p_gets: deal.net });
     const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-    const s = deal.preview ? null : read(), same = s && s.email === String(deal.email).trim().toLowerCase();
+    const s = deal.preview ? null : read(), typed = String(deal.email).trim().toLowerCase(); // someone already logged in keeps one account, even if they typed another email for this quote
+    let loginEmail = typed;
     const run = async (btn, note, work) => {
       if (busy) return; busy = true; const label = btn.textContent; btn.disabled = true; btn.textContent = "One moment..."; note.hidden = true;
       try { const locked = await work(); busy = false; deal.onDone({ locked: locked === true }); }
       catch (e) {
         busy = false;
         if (e.code === "exists") { mode = "have"; return draw(say(e)); }
-        if (e.code === "log_in") { mode = "have"; return draw(say(e)); }
+        if (e.code === "log_in") { if (mode === "in") loginEmail = s.email; mode = "have"; return draw(say(e)); }
         note.textContent = say(e); note.hidden = false;
       }
       finally { btn.disabled = false; btn.textContent = label; }
@@ -78,28 +79,32 @@
       const btn = el("button", { className: "btn btn-primary lock-btn", type: "submit" }), bar = el("div", { className: "submit-bar full" }, btn);
       if (mode === "in") {
         btn.textContent = "Lock in this deal";
-        form.append(el("p", { className: "hint full", textContent: `You're logged in as ${deal.email}.` }), note, bar);
+        form.append(el("p", { className: "hint full", textContent: `You're logged in as ${s.email}. This deal goes in that account.` }), note, bar);
+        if (s.email !== typed) { const other = el("button", { type: "button", className: "btn btn-ghost", textContent: "Use a different account" }); other.onclick = () => { mode = "new"; draw(); }; bar.append(other); }
         form.onsubmit = e => { e.preventDefault(); run(btn, note, lockIn); };
         return box.replaceChildren(form);
       }
       const fresh = mode === "new", input = el("input", { type: "password", required: true, placeholder: " ", autocomplete: fresh ? "new-password" : "current-password", maxLength: 72 });
-      const user = el("input", { type: "email", autocomplete: "username", value: deal.email, readOnly: true, hidden: true }); // lets the phone save the login
+      const user = el("input", { type: "email", autocomplete: "username", inputMode: "email", placeholder: " ", maxLength: 200, value: fresh ? typed : loginEmail, readOnly: fresh, hidden: fresh }); // hidden for a new member, so the phone can save the login
+      const who = fresh ? user : el("label", { className: "fld full is-filled" }, user, el("span", { textContent: "Your member email" }), el("small", { className: "fld-err", textContent: "Enter a valid email address." }));
+      if (!fresh) user.oninput = () => { loginEmail = user.value; who.classList.toggle("is-filled", !!user.value); who.classList.remove("is-invalid"); };
       const fld = el("label", { className: "fld full" }, input, el("span", { textContent: fresh ? "Make a password (8 or more characters)" : "Your password" }), el("small", { className: "fld-err", textContent: fresh ? "Use at least 8 characters." : "Enter your password." }));
       input.oninput = () => { fld.classList.toggle("is-filled", !!input.value); fld.classList.remove("is-invalid"); };
       btn.textContent = fresh ? "Become a member and continue" : "Log in and continue";
       const swap = el("button", { type: "button", className: "btn btn-ghost", textContent: fresh ? "I'm already a member" : "I'm new here" });
       swap.onclick = () => { mode = fresh ? "have" : "new"; draw(); };
       bar.append(swap, el("p", { className: "fineprint", textContent: fresh ? "We save your name, email, mobile number and this deal, so you can log in and check its status." : "Forgot your password? Text us at 225-503-2623." }));
-      form.append(el("p", { className: "hint full", textContent: `Members can log in anytime to see where their deal stands. Your login is ${deal.email}.` }), fresh && deal.offer ? el("p", { className: "mx-note full", textContent: deal.offer }) : "", note, user, fld, bar);
+      form.append(el("p", { className: "hint full", textContent: "Members can log in anytime to see where their deal stands." + (fresh ? ` Your login is ${typed}.` : "") }), fresh && deal.offer ? el("p", { className: "mx-note full", textContent: deal.offer }) : "", note, who, fld, bar);
       form.onsubmit = e => {
         e.preventDefault(); const p = input.value;
+        if (!fresh && !EMAIL.test(user.value.trim())) { who.classList.add("is-invalid"); return user.focus(); }
         if (fresh ? p.length < 8 : !p) { fld.classList.add("is-invalid"); return input.focus(); }
         if (deal.preview) return deal.onDone({ locked: deal.plan === "free" }); // preview saves nothing
-        run(btn, note, async () => { await (fresh ? signUp({ name: deal.name, email: deal.email, phone: deal.phone, password: p }) : logIn(deal.email, p)); return lockIn(); });
+        run(btn, note, async () => { await (fresh ? signUp({ name: deal.name, email: deal.email, phone: deal.phone, password: p }) : logIn(user.value, p)); return lockIn(); });
       };
       box.replaceChildren(form);
     }
-    if (same) mode = "in";
+    if (s) mode = "in";
     draw();
   }
 
@@ -110,7 +115,11 @@
   const shipTo = ref => rpc("cfp_ship_to", { p_ref: ref });
   const track = (ref, carrier, number) => rpc("cfp_mark", { p_ref: ref, p_step: "shipped", p_carrier: carrier, p_tracking: number });
 
-  window.CFPAccount = { mount, mark, shipTo, track, logIn, logOut, resetPassword, say, EMAIL, loggedIn: () => !!read(), email: () => (read() || {}).email || "",
+  // Joining without a deal, from join/index.html. direct tells the server to list them for the owner
+  const join = who => signUp({ ...who, direct: true });
+  const profile = async () => { const [me] = await authed("/rest/v1/cfp_sellers?select=name,phone", { method: "GET" }) || []; return me ? { ...me, email: (read() || {}).email || "" } : null; };
+
+  window.CFPAccount = { mount, mark, shipTo, track, join, profile, logIn, logOut, resetPassword, say, EMAIL, loggedIn: () => !!read(), email: () => (read() || {}).email || "",
     deals: () => authed("/rest/v1/cfp_deals?select=ref,plan,phones,seller_gets,carrier,tracking,message,created_at,locked_at,signed_at,shipped_at,received_at,approved_at,paid_out_at,canceled_at&order=created_at.desc", { method: "GET" }),
     owner: { leads: () => rpc("cfp_owner_leads"), posts: key => rpc("cfp_owner_posts", { p_key: key }), settings: () => rpc("cfp_owner_settings"), saveSettings: (shipTo, waived) => rpc("cfp_owner_save_settings", { p_ship_to: shipTo, p_fee_waived: waived }), is: () => rpc("cfp_is_owner"), list: () => rpc("cfp_owner_list"), step: (id, step, on) => rpc("cfp_owner_step", { p_id: id, p_step: step, p_on: on }), member: (user, on) => rpc("cfp_owner_member", { p_user: user, p_on: on }), note: (id, message, gets) => rpc("cfp_owner_note", { p_id: id, p_message: message, p_gets: gets }), passwordLink: id => authed("/functions/v1/cfp-account", { body: { action: "password_link", user_id: id } }) } };
 })();

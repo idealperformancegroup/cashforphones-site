@@ -23,8 +23,16 @@ async function signUp(req: Request, b: Record<string, unknown>) {
     if (error.code === "weak_password") return [400, "bad_password"];
     throw error;
   }
-  const { error: rowError } = await admin.from("cfp_sellers").insert({ user_id: data.user.id, name, phone });
+  // Whoever joins while the fee is waived stays a member, even if their first deal comes after it starts
+  const { data: set, error: setError } = await admin.from("cfp_settings").select("fee_waived").single();
+  const { error: insertError } = setError ? { error: null } : await admin.from("cfp_sellers").insert({ user_id: data.user.id, name, phone, member_since: set.fee_waived ? new Date().toISOString() : null });
+  const rowError = setError ?? insertError;
   if (rowError) { await admin.auth.admin.deleteUser(data.user.id); throw rowError; }
+  // Joined from the join page, with no quote: put them on the owner's People page. A miss here never undoes the sign-up
+  if (b.direct === true) {
+    const { data: saved, error: listError } = await admin.rpc("cfp_save_post", { p_ref: null, p_progress: "joined", p_name: name, p_email: email, p_phone: phone, p_body: { name, email, phone, member_emails: "yes", source: "join page" }, p_ip_hash: await sha("cfp:" + ip) });
+    if (listError || !saved) console.warn("cfp-account: joined, but not listed", listError?.message ?? "limit");
+  }
   return [200, "ok"];
 }
 
