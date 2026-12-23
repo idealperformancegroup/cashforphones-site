@@ -441,6 +441,14 @@ body { overflow: hidden; }
 .switch .reset:hover { background: var(--primary); }
 
 .mdev.peek { box-shadow: 0 0 0 3px var(--primary), 0 18px 30px -12px rgba(90,45,210,.55); }
+/* "Get my offer": the ring drops back and the picker comes forward, until a phone is picked or the seller taps outside it */
+.orbit, .qhead { transition: filter .5s, opacity .5s; }
+.intro { transition: transform .6s cubic-bezier(.2,1.5,.4,1), box-shadow .5s, border-color .5s; }
+.arena.front .orbit { filter: blur(2.5px); }
+.is-front .qhead { opacity: .35; }
+.arena.front .intro { z-index: 5; background: var(--surface); border-color: var(--primary); box-shadow: 0 0 0 6px rgba(90,45,210,.14), 0 40px 80px -24px rgba(24,19,42,.5); transform: translate(-50%, -50%) scale(var(--front, 1.12)); }
+@media (max-width: 980px) { .arena.front .intro { --front: 1.03; } }
+@media (prefers-reduced-motion: reduce) { .orbit, .qhead, .intro { transition: none; } }
 .orbit.peeking .mdev:not(.peek) { filter: grayscale(.6) opacity(.45); }
 .peek-tag { position: absolute; z-index: 5; transform: translate(-50%, -100%); width: max-content; max-width: 260px; display: grid; justify-items: center; gap: 2px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lg); text-align: center; }
 .peek-tag.below { transform: translate(-50%, 0); }
@@ -448,7 +456,7 @@ body { overflow: hidden; }
 .peek-tag small { font-size: 13px; font-weight: 700; color: var(--primary); }
 .peek-tag .btn { margin-top: 8px; padding: 10px 14px; font-size: 14px; min-height: 44px; }
 @media (max-height: 760px) { .qhead .status { display: none; } }
-@media (max-width: 880px) { .menu-btn { display: grid; } .nav .btn-primary { display: none; } }
+@media (max-width: 880px) { .menu-btn { display: grid; } .nav .btn-primary { padding: 10px 12px; font-size: 14px; white-space: nowrap; } .nav .brand b { font-size: 15px; line-height: 1.15; } }
 @media (max-width: 980px) {
   .focus { grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
   .slot { height: auto; padding-block: 6px 14px; }
@@ -1643,22 +1651,24 @@ const devs = ORBIT.map((k, i) => {
   b.addEventListener("click", e => { e.stopPropagation(); peeked === b ? choose(k, b) : peek(b); });
   orbitEl.appendChild(b); return b;
 });
-let spin = 0, running = true, last = performance.now();
+let spin = 0, running = true, last = performance.now(), push = 0; // push: 0 = ring around the picker, 1 = ring pushed into the background
 function layoutOrbit() {
   const w = arena.clientWidth, h = arena.clientHeight, cx = w / 2, cy = h / 2;
-  const rx = Math.min(470, w * 0.45), ry = Math.min(245, h * 0.4), k = w < 600 ? 0.8 : 1;
+  const far = 1 + 0.06 * push, rx = Math.min(470, w * 0.45) * far, ry = Math.min(245, h * 0.4) * far, k = (w < 600 ? 0.8 : 1) * (1 - 0.38 * push);
   devs.forEach((d, i) => {
     const a = spin + i * 2 * Math.PI / devs.length, depth = (Math.sin(a) + 1) / 2;
     const x = cx + rx * Math.cos(a) - d.offsetWidth / 2, y = cy + ry * Math.sin(a) - d.offsetHeight / 2;
     d.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.cos(a) * -10).toFixed(1)}deg) scale(${((0.66 + 0.5 * depth) * k).toFixed(3)})`;
-    d.style.opacity = (0.3 + 0.7 * depth).toFixed(2);
-    d.style.zIndex = d.classList.contains("peek") ? 4 : (depth > 0.85 && w >= 600 ? 3 : 1);
+    d.style.opacity = ((0.3 + 0.7 * depth) * (1 - 0.45 * push)).toFixed(2);
+    d.style.zIndex = d.classList.contains("peek") ? 4 : (depth > 0.85 && w >= 600 && !push ? 3 : 1);
     d._depth = depth;
   });
 }
 function tick(now) {
   const dt = Math.min(50, now - last); last = now;
-  if (running) { if (!reduce) spin += dt * 0.00022; layoutOrbit(); }
+  const to = arena.classList.contains("front") ? 1 : 0;
+  push = reduce || Math.abs(to - push) < 0.004 ? to : push + (to - push) * Math.min(1, dt / 170);
+  if (running) { if (!reduce) spin += dt * (0.00022 + 0.0022 * Math.abs(to - push)); layoutOrbit(); } // a quick swirl while it moves
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -1694,6 +1704,17 @@ function unpeek(keepStopped) {
 }
 arena.addEventListener("click", e => { if (peeked && !e.target.closest(".peek-tag, .intro")) unpeek(); });
 
+function bringForward() {
+  hidePaused(); if (peeked) unpeek();
+  const again = arena.classList.contains("front"); arena.classList.add("front"); $("#v-quote").classList.add("is-front");
+  intro.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  if (!reduce) $("#kinds").querySelectorAll(".kind").forEach((b, i) => b.animate([{ transform: again ? "scale(.95)" : "translateY(26px) scale(.88)", opacity: again ? 1 : 0 }, { transform: "scale(1.04)", opacity: 1, offset: .7 }, { transform: "none" }], { duration: 420, delay: (again ? 0 : 180) + i * 80, easing: "ease-out", fill: "backwards" }));
+  $("#kinds .kind").focus({ preventScroll: true });
+}
+function sendBack() { arena.classList.remove("front"); $("#v-quote").classList.remove("is-front"); }
+$("#v-quote").addEventListener("click", e => { if (!e.target.closest(".intro")) sendBack(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") sendBack(); });
+
 function renderKinds() {
   const box = $("#kinds"); box.innerHTML = "";
   Object.entries(CATALOG).forEach(([k, c]) => {
@@ -1709,7 +1730,7 @@ function choose(k, src, then) {
   if (state.brand) return;
   if (CATALOG[k].paused) return showPaused();
   track("start", null);
-  hidePaused();
+  hidePaused(); sendBack();
   if (peeked) { peeked.classList.remove("peek"); orbitEl.classList.remove("peeking"); peeked = null; tag.hidden = true; }
   src = src || devs.filter(d => d.dataset.k === k).sort((a, b) => b._depth - a._depth)[0];
   running = false;
@@ -1736,7 +1757,7 @@ function showPaused() {
 function hidePaused() { intro.classList.remove("show-paused"); $("#paused").hidden = true; }
 function startOver() {
   if (mxStage === 7) { order = []; vip = ""; paid = null; changed(); }
-  mxStage = 0;
+  mxStage = 0; sendBack();
   if (peeked) unpeek(true);
   Object.assign(state, { step: 0, brand: null, ...BLANK });
   const decline = $("#blackDecline"), opts = $("#blackOpts");
@@ -2991,14 +3012,14 @@ function moveInd() {
   if (!a || !a.offsetParent) return;
   ind.style.left = a.offsetLeft + "px"; ind.style.width = a.offsetWidth + "px";
 }
-function show(id) {
+function show(id, then) {
   if (!VIEWS.includes(id) || id === cur || busy) return;
   const from = $("#v-" + cur), to = $("#v-" + id), dir = VIEWS.indexOf(id) > VIEWS.indexOf(cur) ? 1 : -1;
   cur = id;
   document.querySelectorAll("[data-v]").forEach(a => a.classList.toggle("on", a.dataset.v === id));
   moveInd(); closeMenu();
   to.hidden = false; to.scrollTop = 0;
-  const done = () => { from.hidden = true; busy = false; const h = to.querySelector("h1, h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } if (id === "quote") { last = performance.now(); } };
+  const done = () => { from.hidden = true; busy = false; const h = to.querySelector("h1, h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } if (id === "quote") { last = performance.now(); } if (then) then(); };
   if (reduce) return done();
   busy = true;
   const ease = "cubic-bezier(.7,0,.3,1)", ms = 720;
@@ -3008,15 +3029,14 @@ function show(id) {
   $(".sweep").animate([{ left: dir > 0 ? "100%" : "0%", opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .85 }, { left: dir > 0 ? "0%" : "100%", opacity: 0 }], { duration: ms, easing: ease });
   anim.onfinish = () => { from.getAnimations().forEach(a => a.cancel()); done(); };
 }
-/* "Get my offer" and "Get a quote": bring the phone picker to the seller, or their open quote if they already started one */
+/* "Get my offer" and "Get a quote": bring the phone picker forward, or show their open quote if they already started one */
 function startQuote() {
   closeMenu();
   if (busy) return;
-  if (cur !== "quote") { show("quote"); return; }
-  const box = state.brand ? $("#panel") : intro;
-  box.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-  if (!state.brand) { hidePaused(); if (peeked) unpeek(); $("#kinds .kind").focus({ preventScroll: true }); }
-  if (!reduce) box.animate([{ boxShadow: "0 0 0 0 rgba(90,45,210,.55)" }, { boxShadow: "0 0 0 18px rgba(90,45,210,0)" }], { duration: 700, iterations: 2 });
+  if (cur !== "quote") return show("quote", startQuote);
+  if (!state.brand) return bringForward();
+  const box = $("#panel"); box.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  if (!reduce) box.animate([{ transform: "none" }, { transform: "scale(1.02)" }, { transform: "none" }], { duration: 420, easing: "ease-out" });
 }
 function openMenu() { const m = $("#mnav"); m.hidden = false; if (!reduce) m.animate([{ opacity: 0, transform: "scale(1.03)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" }); }
 function closeMenu() { $("#mnav").hidden = true; }
