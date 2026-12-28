@@ -18,7 +18,7 @@ const PRICES = window.PRICES;
 
 // Same extraction as tools/audit.js: price with the page's live code
 const pick = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); if (i < 0 || j < 0) throw new Error("offers: can't find " + a); return html.slice(i, j); };
-const code = [pick("const MARGIN", "const TEXT_TO"), pick("const GRADES =", "function estimate()")].join("\n").replace(/^const /gm, "var ");
+const code = [pick("const MARGIN", "/* Max offer:"), pick("const WALKAWAY_MARGIN", "/* Meetup spots:"), pick("const GRADES =", "function estimate()")].join("\n").replace(/^const /gm, "var ");
 const { quote, WALKAWAY_MARGIN } = new Function("PRICES", "window", code + "\nreturn { quote, WALKAWAY_MARGIN };")(PRICES, window);
 
 // open = the site's quote (25% under the buyer), max = walk-away (20% under), counter = halfway
