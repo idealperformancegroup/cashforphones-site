@@ -13,7 +13,7 @@ Buyer sheet prices are left out on purpose, so the bot can't leak them.
 const fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(process.argv[2] || path.join(root, "index.html"), "utf8");
-global.window = {}; eval(fs.readFileSync(process.argv[3] || path.join(root, "prices.js"), "utf8"));
+global.window = {}; global.document = { documentElement: { dataset: {} } }; eval(fs.readFileSync(process.argv[3] || path.join(root, "prices.js"), "utf8"));
 const PRICES = window.PRICES;
 
 // Same extraction as tools/audit.js: price with the page's live code
