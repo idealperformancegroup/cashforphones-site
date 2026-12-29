@@ -96,7 +96,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
     <a class="btn" href="#join">Become a member</a>
     <small>Already a member? <a href="../account/">Log in</a></small>
   </div>
-  <div class="pass" aria-hidden="true"><div><img src="../logo.webp" alt="">Cash for Phones Member</div><div style="display:block"><strong><s class="price"></s>$0</strong><span>Holiday special: $0 membership fee until <span class="until"></span></span></div></div>
+  <div class="pass" aria-hidden="true"><div><img src="../logo.webp" alt="">Cash for Phones Member</div><div style="display:block"><strong><s class="price"></s>$0</strong><span>New Year special: $0 membership fee until <span class="until"></span></span></div></div>
 </div></section>
 
 <section><div class="wrap">
@@ -114,7 +114,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
   <div>
     <h2>What it costs</h2>
     <ul>
-      <li><b>Membership fee: <s class="price"></s> $0.</b> That's our holiday special until <span class="until"></span>. Join before then and you stay a member.</li>
+      <li><b>Membership fee: <s class="price"></s> $0.</b> That's our New Year special until <span class="until"></span>. Join before then and you stay a member.</li>
       <li><b>We keep 4% when your phone sells.</b> It comes out of the buyer's payment. If your phone doesn't sell, you don't owe us a fee.</li>
       <li><b>You pay for shipping.</b> You choose standard or overnight. If a phone comes back, you pay return shipping too.</li>
     </ul>
@@ -150,7 +150,7 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
 
 <section class="join" id="join"><div class="wrap">
   <h2 id="joinH" tabindex="-1">Become a member</h2>
-  <p id="joinP">Holiday special: $0 membership fee until <span class="until"></span>. No card needed.</p>
+  <p id="joinP">New Year special: $0 membership fee until <span class="until"></span>. No card needed.</p>
   <form id="form" novalidate>
     <label>Your full name<input id="name" autocomplete="name" maxlength="80" required></label>
     <label>Email<input id="email" type="email" inputmode="email" autocomplete="username" maxlength="200" required></label>
@@ -168,12 +168,12 @@ footer { padding: 26px 18px 40px; text-align: center; font-size: 15px; border-to
 <script src="../account/account.js"></script>
 <script>
 /* The membership fee is $0 until this moment. Keep both in step with MEMBER in ../index.html. After it, the page stops offering to join */
-const JOIN = { price: "$49.99", freeTo: "2027-01-01T00:00-06:00" };
+const JOIN = { price: "$49.99", freeTo: "2027-02-01T00:00-06:00" };
 const A = window.CFPAccount, $ = id => document.getElementById(id), LIVE = /(^|\.)cashforphones\.us$/.test(location.hostname); // anywhere else is a preview that saves nothing
 const isFree = () => Date.now() < Date.parse(JOIN.freeTo), until = new Date(JOIN.freeTo).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });
 document.querySelectorAll(".until").forEach(x => x.textContent = until); document.querySelectorAll(".price").forEach(x => x.textContent = JOIN.price);
 function instead(title, text, link, href) { $("joinH").textContent = title; $("joinP").hidden = $("form").hidden = true; $("inT").textContent = text; $("inA").textContent = link; $("inA").href = href; $("in").hidden = false; }
-function closed() { $("open").hidden = true; instead("The holiday special has ended", "Already a member? Your account and your deals are still here.", "Log in", "../account/"); $("have").hidden = true; }
+function closed() { $("open").hidden = true; instead("The New Year special has ended", "Already a member? Your account and your deals are still here.", "Log in", "../account/"); $("have").hidden = true; }
 const say = (text, link) => { $("note").textContent = text; if (link) $("note").append(" ", Object.assign(document.createElement("a"), { href: "../account/", textContent: "Log in" })); $("note").hidden = false; };
 if (!isFree()) closed();
 else if (LIVE && A && A.loggedIn()) { instead("You're already a member", `You're logged in as ${A.email()}.`, "Go to my account", "../account/"); $("have").hidden = true; }

@@ -1545,12 +1545,12 @@ const MARGIN = { pct: 0.25, min: 50, max: Infinity }; // opening offer: 25% unde
 const MAX = { plan: "free", most: 20, minExtra: 20, payUrls: {}, webhook: "https://ujbxgeppdjugzaetjnoj.supabase.co/functions/v1/cfp-max", terms: "broker-14", sheet: "facts-4", feeTerms: "fee-8" }; // minExtra: Max only shows when it leaves the seller at least this much more than cash, before shipping, which the seller pays
 const PREVIEW = !/(^|\.)cashforphones\.us$/.test(globalThis.location?.hostname) && new URLSearchParams(globalThis.location?.search).get("preview") === "max"; // never on the live site
 // The join page keeps its own copy of the regular price and saleTo: change JOIN in join/index.html with these
-const MEMBER = { sale: 3.99, regular: 49.99, saleTo: "2027-01-01T00:00-06:00" };
+const MEMBER = { sale: 3.99, regular: 49.99, saleTo: "2027-02-01T00:00-06:00" };
 const onSale = (t = Date.now()) => t < Date.parse(MEMBER.saleTo), memberPrice = () => onSale() ? MEMBER.sale : MEMBER.regular, usd = n => "$" + n.toFixed(2);
 const chiDate = t => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });
 const saleEnd = chiDate(Date.parse(MEMBER.saleTo) - 1), saleNext = chiDate(Date.parse(MEMBER.saleTo));
 /* One line on what joining costs right now, used everywhere */
-const memberOffer = () => free() ? `Holiday special: $0 membership fee until ${saleNext}.` : `Membership is ${usd(memberPrice())}${onSale() ? `, our holiday price through ${saleEnd}. It goes to ${usd(MEMBER.regular)} on ${saleNext}` : ""}. You pay once, and it covers all your phones.`;
+const memberOffer = () => free() ? `New Year special: $0 membership fee until ${saleNext}.` : `Membership is ${usd(memberPrice())}${onSale() ? `, our holiday price through ${saleEnd}. It goes to ${usd(MEMBER.regular)} on ${saleNext}` : ""}. You pay once, and it covers all your phones.`;
 const payLink = () => MAX.payUrls[onSale() ? "sale" : "regular"];
 const DEALS_ON = PREVIEW || !!MAX.webhook, MAX_ON = PREVIEW || !!(MAX.webhook && (MAX.plan === "free" ? onSale() : payLink()));
 let plan = MAX.plan; // the plan this seller is on
